@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "상황별 계산 가이드 | 이직·알바·내집·쇼핑·휴가",
   description:
-    "이직, 퇴사, 알바, 집 구하기, 쇼핑, 휴가 준비처럼 실제 상황에 필요한 계산기를 순서대로 묶어 안내합니다.",
+    "이직, 퇴사, 알바, 집 구하기, 쇼핑, 휴가 준비처럼 실제 상황에 필요한 계산기를 순서대로 묶어 안내합니다. 필요한 입력값과 관련 계산기를 상황별로 찾아보세요.",
   alternates: { canonical: "/situations" },
 };
 

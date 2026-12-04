@@ -5,7 +5,7 @@ import CalculatorSeoContent from "../../_components/CalculatorSeoContent";
 export const metadata: Metadata = {
   title: "대출이자 · 대출 비교 계산기",
   description:
-    "대출금액, 금리, 기간을 입력해 월 납입금과 총 이자를 계산하고 두 대출 조건의 금리·기간·상환방식을 나란히 비교하세요.",
+    "대출금액, 금리, 기간을 입력해 월 납입금과 총 이자를 계산하고 두 대출 조건의 금리·기간·상환방식을 나란히 비교하세요. 원리금균등·원금균등·만기일시상환의 납입 차이도 볼 수 있습니다.",
   keywords: [
     "대출이자 계산기",
     "대출 계산기",

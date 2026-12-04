@@ -5,7 +5,7 @@ import CalculatorSeoContent from "../../_components/CalculatorSeoContent";
 export const metadata: Metadata = {
   title: "복리 계산기",
   description:
-    "초기 투자금, 매월 투자금, 연 수익률, 기간을 입력해 복리로 불어나는 예상 자산과 투자수익을 계산하세요.",
+    "초기 투자금, 매월 투자금, 연 수익률, 기간을 입력해 복리로 불어나는 예상 자산과 투자수익을 계산하세요. 납입한 원금과 복리로 늘어난 수익을 나누어 확인할 수 있습니다.",
   keywords: [
     "복리 계산기",
     "복리 투자 계산기",

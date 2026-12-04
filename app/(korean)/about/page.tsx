@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "몇이지? 소개",
   description:
-    "몇이지?가 제공하는 급여·금융·부동산·날짜·생활 계산기와 계산 가이드, 계산 기준, 검증 및 운영 원칙을 소개합니다.",
+    "몇이지?가 제공하는 급여·금융·부동산·날짜·생활 계산기와 계산 가이드, 계산 기준, 검증 및 운영 원칙을 소개합니다. 어떤 계산기를 쓸지 기능별로 살펴볼 수 있습니다.",
   alternates: {
     canonical: "/about",
   },

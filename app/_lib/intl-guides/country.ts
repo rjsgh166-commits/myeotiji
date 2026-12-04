@@ -90,7 +90,7 @@ export const COUNTRY_GUIDE_COPY: CountryGuideCopy[] = [
   {
     locale: "ja", slug: "income-wall-2026", tool: "income-wall",
     title: "2026年10月以降の年収の壁｜106万円・130万円と社会保険の目安",
-    description: "月額8.8万円の賃金要件撤廃後に確認する勤務時間・企業規模・学生区分と、130万円の扶養基準との違いを説明します。",
+    description: "月額8.8万円の賃金要件撤廃後に確認する勤務時間・企業規模・学生区分と、130万円の扶養基準との違いを説明します。社会保険加入の判断に使う条件と、勤務先に確認したい項目を整理しています。",
     answer: "2026年10月に月額8.8万円の賃金要件が撤廃されても、すべての人が同じ条件で加入するわけではありません。短時間労働者は週20時間、企業規模、学生区分などを確認し、130万円の扶養の目安とは分けて考えます。",
     sections: [
       { heading: "106万円の目安と130万円の目安は別の話", paragraphs: [
@@ -118,7 +118,7 @@ export const COUNTRY_GUIDE_COPY: CountryGuideCopy[] = [
   {
     locale: "ja", slug: "furusato-tax-limit", tool: "furusato-tax",
     title: "ふるさと納税の控除上限額の計算方法｜住民税所得割額から概算",
-    description: "年収だけでなく住民税所得割額と所得税率を使う上限計算、自己負担2,000円の目安、ほかの控除による違いを説明します。",
+    description: "年収だけでなく住民税所得割額と所得税率を使う上限計算、自己負担2,000円の目安、ほかの控除による違いを説明します。通知書のどの金額を確認し、寄附前にどの条件を見直すかが分かります。",
     answer: "概算の上限は「2,000円＋住民税所得割額×20%÷（90%−所得税の限界税率×1.021）」。年収ではなく課税所得に対応する税率を使い、別の控除や上限条件も確認します。",
     sections: [
       { heading: "必要なのは年収だけではない", paragraphs: [
@@ -146,7 +146,7 @@ export const COUNTRY_GUIDE_COPY: CountryGuideCopy[] = [
   {
     locale: "ja", slug: "commuter-pass-break-even", tool: "commuter-pass",
     title: "通勤定期は何日で元が取れる？月20日・21日の損益分岐例",
-    description: "片道運賃と1か月定期代から、同額になる日数と定期券が安くなる最初の日数を区別して計算します。",
+    description: "片道運賃と1か月定期代から、同額になる日数と定期券が安くなる最初の日数を区別して計算します。一か月の出勤日数から定期券を選ぶ手順を金額の例で確認できます。",
     answer: "都度払い月額は片道運賃×2×往復日数です。片道250円・1か月定期10,000円なら20日で同額、21日目から定期券の方が安くなります。",
     sections: [
       { heading: "比較する期間と経路を揃える", paragraphs: [
@@ -174,7 +174,7 @@ export const COUNTRY_GUIDE_COPY: CountryGuideCopy[] = [
   {
     locale: "zh-hans", slug: "2027-holiday-leave-planning", tool: "2027-holidays",
     title: "2027年怎么拼假？春节、国庆与调休补班计算指南",
-    description: "按国务院2027年放假调休安排计算连休，区分官方假期与请年假，查看春节请7天连休18天的分步示例。",
+    description: "按国务院2027年放假调休安排计算连休，区分官方假期与请年假，查看春节请7天连休18天的分步示例。查看调休上班如何影响连休，并用相同方法比较其他假期的请假方案。",
     answer: "拼假必须把官方假期、普通周末和调休补班分开。按本工具的2027年日历，春节官方放假2月5日至13日；使用7天年假，可在所示条件下把2月4日至21日连成18天休息。",
     sections: [
       { heading: "先标记补班，再考虑前后请假", paragraphs: [
@@ -202,7 +202,7 @@ export const COUNTRY_GUIDE_COPY: CountryGuideCopy[] = [
   {
     locale: "zh-hans", slug: "beijing-five-insurances-2026", tool: "five-insurances-fund",
     title: "北京2026五险一金怎么算？缴费基数、个人比例与到手前扣款",
-    description: "了解北京2026年7月起社保与公积金基数的不同下限，按15,000元基数计算个人扣款，并区分税前扣款和税后到手工资。",
+    description: "了解北京2026年7月起社保与公积金基数的不同下限，按15,000元基数计算个人扣款，并区分税前扣款和税后到手工资。同时对照社保、公积金各自的基数范围和公积金比例。",
     answer: "北京普通企业职工示例中，社保和公积金基数均为15,000元、公积金个人比例12%时，个人扣款估算为3,378元。工资扣完这部分后还没有扣个人所得税。",
     sections: [
       { heading: "当前工资不一定等于申报缴费基数", paragraphs: [
@@ -230,7 +230,7 @@ export const COUNTRY_GUIDE_COPY: CountryGuideCopy[] = [
   {
     locale: "zh-hans", slug: "cumulative-income-tax", tool: "income-tax",
     title: "工资个税累计预扣怎么算？为什么下半年扣税可能变多",
-    description: "按固定月薪示例分解累计应纳税所得额、预扣率、速算扣除数与本月税额，并说明换工作、奖金和汇算的影响。",
+    description: "按固定月薪示例分解累计应纳税所得额、预扣率、速算扣除数与本月税额，并说明换工作、奖金和汇算的影响。通过对比前后两个月的预扣税额，了解累计计税为何会产生不同的扣税金额。",
     answer: "累计预扣先算截至本月的累计应纳税所得额和累计税额，再减去此前已经预扣的税额。本工具假设从1月起在同一单位任职、每月收入和扣除不变，模拟其中一个月份。",
     sections: [
       { heading: "先算累计，再算本月差额", paragraphs: [

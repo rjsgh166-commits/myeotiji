@@ -237,7 +237,7 @@ export const EXPANSION = {
         },
         "days": {
           "title": "Calculadora de dias entre datas",
-          "description": "Conte os dias entre duas datas, podendo incluir o primeiro dia.",
+          "description": "Conte os dias entre duas datas, podendo incluir o primeiro dia. Compare a contagem inclusiva com o tempo decorrido para conferir prazos.",
           "intro": "Calcule os dias decorridos para aniversários, datas comemorativas, prazos ou marcos do projeto.",
           "formula": "Subtraia as duas datas do calendário em UTC para evitar transições para o horário de verão. Incluir o primeiro dia adiciona um dia para uma faixa ascendente.",
           "example": "De 1º a 11 de janeiro são 10 dias decorridos. Se 1º de janeiro contar como dia 1, a contagem será 11.",
@@ -577,7 +577,7 @@ export const EXPANSION = {
         },
         "stock-average": {
           "title": "शेयर की औसत खरीद कीमत कैलकुलेटर",
-          "description": "अधिक शेयर खरीदने के बाद अपनी नई भारित-औसत शेयर लागत की गणना करें।",
+          "description": "अधिक शेयर खरीदने के बाद अपनी नई भारित-औसत शेयर लागत की गणना करें। मौजूदा और नई खरीद की कीमत व शेयरों की संख्या दर्ज करके नई औसत लागत देखें।",
           "intro": "देखें कि भिन्न खरीद मूल्य पर शेयर जोड़ने से प्रति शेयर औसत लागत कैसे बदल जाती है।",
           "formula": "नया औसत = (वर्तमान शेयर × वर्तमान औसत + नए शेयर × खरीद मूल्य) ÷ कुल शेयर।",
           "example": "₹ 50 पर 100 शेयर और ₹ 40 पर 100 शेयर 200 शेयरों में ₹ 45 का औसत देते हैं।",
@@ -885,7 +885,7 @@ export const EXPANSION = {
         },
         "days": {
           "title": "حاسبة الأيام بين تاريخين",
-          "description": "حساب الأيام بين تاريخين، مع إمكانية إدراج اليوم الأول.",
+          "description": "حساب الأيام بين تاريخين، مع إمكانية إدراج اليوم الأول. اختر تاريخ البداية والنهاية وقارن عدد الأيام المنقضية بالعدد الذي يشمل يوم البداية.",
           "intro": "احسب الأيام التقويمية المنقضية لأعياد الميلاد أو الذكرى السنوية أو المواعيد النهائية أو معالم المشروع.",
           "formula": "اطرح تاريخي التقويم بالتوقيت العالمي المنسق (UTC) لتجنب التحولات إلى التوقيت الصيفي. بما في ذلك اليوم الأول يضيف يومًا واحدًا لنطاق تصاعدي.",
           "example": "من 1 يناير إلى 11 يناير هي 10 أيام منقضية. إذا كان يوم 1 يناير يعتبر اليوم الأول، يكون العدد 11.",
@@ -901,7 +901,7 @@ export const EXPANSION = {
         },
         "stock-average": {
           "title": "حاسبة متوسط سعر الأسهم",
-          "description": "احسب تكلفة سهمك المتوسطة المرجحة الجديدة بعد شراء المزيد من الأسهم.",
+          "description": "احسب تكلفة سهمك المتوسطة المرجحة الجديدة بعد شراء المزيد من الأسهم. أدخل سعر الشراء وعدد الأسهم الحالية والمضافة لمعرفة متوسط تكلفة السهم بعد الشراء.",
           "intro": "تعرف على كيفية تغيير إضافة الأسهم بسعر شراء مختلف إلى متوسط ​​تكلفة السهم.",
           "formula": "المتوسط ​​الجديد = (الأسهم الحالية × المتوسط ​​الحالي + الأسهم الجديدة × سعر الشراء) ÷ إجمالي الأسهم.",
           "example": "100 سهم بسعر 50 دولارًا بالإضافة إلى 100 سهم بسعر 40 دولارًا يعطي متوسطًا قدره 45 دولارًا عبر 200 سهم.",
@@ -1063,7 +1063,7 @@ export const EXPANSION = {
         },
         "stock-average": {
           "title": "শেয়ারের গড় ক্রয়মূল্যের ক্যালকুলেটর",
-          "description": "আরও শেয়ার কেনার পরে আপনার নতুন ওজনযুক্ত-গড় শেয়ার খরচ গণনা করুন।",
+          "description": "আরও শেয়ার কেনার পরে আপনার নতুন ওজনযুক্ত-গড় শেয়ার খরচ গণনা করুন। বর্তমান ও নতুন শেয়ারের দাম এবং সংখ্যা লিখে কেনার পর শেয়ারপ্রতি গড় খরচ দেখুন।",
           "intro": "দেখুন কিভাবে একটি ভিন্ন ক্রয় মূল্যে শেয়ার যোগ করলে শেয়ার প্রতি গড় খরচ পরিবর্তন হয়।",
           "formula": "নতুন গড় = (বর্তমান শেয়ার × বর্তমান গড় + নতুন শেয়ার × ক্রয় মূল্য) ÷ মোট শেয়ার।",
           "example": "$50-এ 100 শেয়ার এবং $40-এ 100 শেয়ার 200 শেয়ার জুড়ে $45 গড় দেয়।",
@@ -1371,7 +1371,7 @@ export const EXPANSION = {
         },
         "days": {
           "title": "Máy tính số ngày giữa hai ngày",
-          "description": "Đếm số ngày giữa hai ngày, với lựa chọn bao gồm ngày đầu tiên.",
+          "description": "Đếm số ngày giữa hai ngày, với lựa chọn bao gồm ngày đầu tiên. So sánh hai cách đếm để kiểm tra thời hạn hoặc thời gian của một sự kiện.",
           "intro": "Tính toán các ngày theo lịch đã trôi qua cho ngày sinh nhật, ngày kỷ niệm, thời hạn hoặc các mốc quan trọng của dự án.",
           "formula": "Trừ hai ngày theo lịch theo giờ UTC để tránh chuyển đổi theo tiết kiệm ánh sáng ban ngày. Bao gồm ngày đầu tiên sẽ thêm một ngày cho phạm vi tăng dần.",
           "example": "Từ ngày 1 tháng 1 đến ngày 11 tháng 1 là 10 ngày trôi qua. Nếu ngày 1 tháng 1 được tính là ngày 1 thì số đếm là 11.",

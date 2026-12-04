@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "계산 결과 및 면책 안내",
   description:
-    "몇이지?의 급여·금융·부동산·복지·날짜·건강 등 계산 결과의 적용 범위와 참고사항을 안내합니다.",
+    "몇이지?의 급여·금융·부동산·복지·날짜·건강 등 계산 결과의 적용 범위와 참고사항을 안내합니다. 계산에 사용한 가정과 실제 지급액 또는 기관의 판단이 달라질 수 있는 경우를 확인하세요.",
   alternates: {
     canonical: "/disclaimer",
   },

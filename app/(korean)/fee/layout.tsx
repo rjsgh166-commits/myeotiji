@@ -5,7 +5,7 @@ import CalculatorSeoContentV29 from "../../_components/CalculatorSeoContentV29";
 export const metadata: Metadata = {
   title: "수수료 계산기 · 정산액 역산",
   description:
-    "거래금액과 수수료율로 실제 수수료와 정산액을 계산하고, 원하는 실수령액을 받기 위해 필요한 금액도 역산하세요.",
+    "거래금액과 수수료율로 실제 수수료와 정산액을 계산하고, 원하는 실수령액을 받기 위해 필요한 금액도 역산하세요. 판매가를 정하거나 입금 예정액을 확인할 때 활용해보세요.",
   keywords: [
     "수수료 계산기",
     "수수료 계산",

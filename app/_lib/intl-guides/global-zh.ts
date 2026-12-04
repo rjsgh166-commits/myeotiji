@@ -4,7 +4,7 @@ import type { IntlTool } from "../international";
 export const GLOBAL_ZH: Record<IntlTool, GuideCopy> = {
   fee: {
     title: "手续费怎么算？实际到账金额与收款金额反推示例",
-    description: "区分按比例收费和每笔固定费用，分步计算实际到账金额，理解为什么直接加上手续费率不一定够。",
+    description: "区分按比例收费和每笔固定费用，分步计算实际到账金额，理解为什么直接加上手续费率不一定够。想得到指定净额时，可用文中的逆算公式求应收金额，并核对平台扣费后的结果。",
     answer: "实际到账＝收款金额×（1−手续费率）−固定费用。若要反推需要收多少，应使用（目标到账＋固定费用）÷（1−手续费率）。",
     sections: [
       { heading: "先分清费率和固定费用", paragraphs: [
@@ -27,7 +27,7 @@ export const GLOBAL_ZH: Record<IntlTool, GuideCopy> = {
   },
   discount: {
     title: "折上折怎么算？八折再九折为什么是七二折",
-    description: "用原价、两次折扣和实付比例算出折上折，区分优惠百分比、几折以及满减券的使用顺序。",
+    description: "用原价、两次折扣和实付比例算出折上折，区分优惠百分比、几折以及满减券的使用顺序。跟着具体金额示例逐步核算，比较叠加折扣后的最终价格、节省金额和实际折扣率。",
     answer: "八折表示支付原价的80%，再打九折就是0.8×0.9＝0.72，最终支付原价的72%，也就是七二折，优惠28%。",
     sections: [
       { heading: "计算框填写的是优惠百分比", paragraphs: [
@@ -50,7 +50,7 @@ export const GLOBAL_ZH: Record<IntlTool, GuideCopy> = {
   },
   days: {
     title: "两个日期相差多少天？包含开始日与闰年计算示例",
-    description: "区分经过天数和包含开始日的日期数量，了解闰日、周末、工作日和截止日期不能混用的原因。",
+    description: "区分经过天数和包含开始日的日期数量，了解闰日、周末、工作日和截止日期不能混用的原因。通过日历示例掌握何时应包含日期的两个端点，并避免跨月或跨年计算时多算一天。",
     answer: "1月1日到1月11日经过10天。如果把1月1日计为第1天，范围内就有11个日期。先明确是否包含开始日，再比较不同计算结果。",
     sections: [
       { heading: "经过一天与跨两个日期不是一回事", paragraphs: [
@@ -73,7 +73,7 @@ export const GLOBAL_ZH: Record<IntlTool, GuideCopy> = {
   },
   "stock-average": {
     title: "股票补仓后的成本价怎么算？加权平均与持仓金额示例",
-    description: "按持仓数量计算补仓或加仓后的平均买入价，理解为什么成本价下降不代表亏损消失，也不直接决定税务成本。",
+    description: "按持仓数量计算补仓或加仓后的平均买入价，理解为什么成本价下降不代表亏损消失，也不直接决定税务成本。用两笔不同价格和数量的交易举例，算出买入后的总投入与每股成本。",
     answer: "把原持仓和新买入部分的金额相加，再除以总股数。只有两次买入数量相同时，两个价格的简单平均才等于新的平均买入价。",
     sections: [
       { heading: "按数量加权，而不是直接平均价格", paragraphs: [
@@ -96,7 +96,7 @@ export const GLOBAL_ZH: Record<IntlTool, GuideCopy> = {
   },
   compound: {
     title: "复利加每月定投怎么算？年收益率、投入本金与收益示例",
-    description: "理解有效年收益率换算月收益率、月末定投和累计投入，分清估算收益、实际回报及税费影响。",
+    description: "理解有效年收益率换算月收益率、月末定投和累计投入，分清估算收益、实际回报及税费影响。通过月末定投示例核对本金与收益，了解利率类型和投入时间怎样影响期末金额。",
     answer: "先把有效年收益率换成月收益率，每月对原余额计算收益，再加入月末投入。最终余额减去累计投入，才是该假设下的增长部分。",
     sections: [
       { heading: "年收益率不能不分口径直接除以12", paragraphs: [
@@ -119,7 +119,7 @@ export const GLOBAL_ZH: Record<IntlTool, GuideCopy> = {
   },
   "unit-converter": {
     title: "单位换算容易错在哪里？英里、加仑、华氏与GB示例",
-    description: "区分美制和英制体积、摄氏华氏温差，以及GB和GiB，理解常见单位换算与显示精度。",
+    description: "区分美制和英制体积、摄氏华氏温差，以及GB和GiB，理解常见单位换算与显示精度。用常见数值示例查看如何选择换算系数，并区分温度数值和温差的换算方法。",
     answer: "同一类量先转换到基准单位，再转换为目标单位。加仑和杯要核对具体定义；温度还涉及零点偏移，GB和GiB也不是相同容量。",
     sections: [
       { heading: "先确认量的类型和单位定义", paragraphs: [
@@ -142,7 +142,7 @@ export const GLOBAL_ZH: Record<IntlTool, GuideCopy> = {
   },
   age: {
     title: "周岁怎么算？生日前后、出生日期与闰日示例",
-    description: "用出生年月日计算已满周岁，区分年份差与实际年龄，并了解今日日期、时区和2月29日生日的计算约定。",
+    description: "用出生年月日计算已满周岁，区分年份差与实际年龄，并了解今日日期、时区和2月29日生日的计算约定。对照生日前一天和当天的示例，核对实际年龄的计算结果。",
     answer: "用当前年份减出生年份，再检查今年生日是否已经到来；未到生日则再减1。本计算器以浏览器所在地区今天的日历日期为基准。",
     sections: [
       { heading: "年份差不一定等于已满周岁", paragraphs: [

@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "콘텐츠 작성·검수 원칙",
   description:
-    "몇이지?가 계산 가이드와 설명 콘텐츠를 어떤 자료와 절차로 작성·검토·수정하는지 공개합니다.",
+    "몇이지?가 계산 가이드와 설명 콘텐츠를 어떤 자료와 절차로 작성·검토·수정하는지 공개합니다. 공식 자료를 확인하는 기준과 예상 계산값의 표기 방식, 오류 제보와 수정 절차를 확인하세요.",
   alternates: { canonical: "/guides/editorial-policy" },
 };
 

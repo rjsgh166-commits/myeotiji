@@ -5,7 +5,7 @@ import CalculatorSeoContentV29 from "../../_components/CalculatorSeoContentV29";
 export const metadata: Metadata = {
   title: "할인율 계산기 · 추가 할인 쿠폰 계산",
   description:
-    "정가와 할인율로 최종 가격을 계산하고, 1차 할인·추가 할인·정액 쿠폰을 순서대로 적용한 실제 총 할인율까지 확인하세요.",
+    "정가와 할인율로 최종 가격을 계산하고, 1차 할인·추가 할인·정액 쿠폰을 순서대로 적용한 실제 총 할인율까지 확인하세요. 할인 전후 금액과 절약한 금액을 함께 비교해보세요.",
   keywords: [
     "할인율 계산기",
     "추가 할인 계산기",

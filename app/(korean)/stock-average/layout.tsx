@@ -5,7 +5,7 @@ import CalculatorSeoContentV29 from "../../_components/CalculatorSeoContentV29";
 export const metadata: Metadata = {
   title: "주식 평단 계산기 · 물타기 불타기 목표 평단",
   description:
-    "현재 평단과 보유수량, 추가 매수가를 입력해 새 평균단가를 계산하고 원하는 목표 평단까지 필요한 추가수량을 역산하세요.",
+    "현재 평단과 보유수량, 추가 매수가를 입력해 새 평균단가를 계산하고 원하는 목표 평단까지 필요한 추가수량을 역산하세요. 물타기나 불타기 전후의 평단을 비교할 수 있습니다.",
   keywords: [
     "주식 평단 계산기",
     "물타기 계산기",

@@ -35,6 +35,7 @@ export type Guide = {
   title: string;
   shortTitle: string;
   description: string;
+  metaDescription?: string;
   intro: string;
   updated: string;
   updatedISO: string;
@@ -429,6 +430,7 @@ export const GUIDES: Record<GuideKey, Guide> = {
     shortTitle: "중복 할인 계산법",
     description:
       "연속 퍼센트 할인, 정액 쿠폰, 최대 할인 한도처럼 쇼핑에서 자주 헷갈리는 할인 계산을 실제 금액 예시로 설명합니다.",
+    metaDescription: "연속 퍼센트 할인, 정액 쿠폰, 최대 할인 한도처럼 쇼핑에서 자주 헷갈리는 할인 계산을 실제 금액 예시로 설명합니다. 할인율을 더할 때 생기는 오차와 쿠폰 적용 순서도 확인하세요.",
     intro:
       "할인율이 두 번 붙으면 숫자를 그냥 더하고 싶어지지만, 두 번째 할인은 이미 낮아진 금액에 적용되는 경우가 대부분입니다. 그래서 20% 할인 후 추가 10% 할인은 총 30%가 아니라 실제 28% 할인입니다.",
     updated: "계산 원리 확인 · 2026년 10월 2일",
@@ -617,7 +619,7 @@ export function buildGuideMetadata(key: GuideKey): Metadata {
   const guide = GUIDES[key];
   return {
     title: guide.title,
-    description: guide.description,
+    description: guide.metaDescription ?? guide.description,
     authors: [{ name: SITE_NAME }],
     creator: SITE_NAME,
     publisher: SITE_NAME,
@@ -626,7 +628,7 @@ export function buildGuideMetadata(key: GuideKey): Metadata {
       type: "article",
       url: guidePath(key),
       title: guide.title,
-      description: guide.description,
+      description: guide.metaDescription ?? guide.description,
       siteName: SITE_NAME,
     },
   };
