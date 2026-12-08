@@ -40,16 +40,16 @@ const errors=[];console.error=(...args)=>errors.push(args.join(' '));
  assert.equal(CONSENT_REGIONS.length,32);
  for(const country of CONSENT_REGIONS)assert.equal(consentRequired(country),true);
  for(const country of ['US','JP','KR','BR','IN','ID','VN','PK','BD'])assert.equal(consentRequired(country),false);
- for(const country of [null,'','ZZ','XX','usa','US,FR'])assert.equal(consentRequired(country),null);
+ for(const country of [null,'','CN','ZZ','XX','usa','US,FR'])assert.equal(consentRequired(country),null);
  for(const value of [true,null]) {
-  assert.equal(analyticsPermitted(value,'waiting'),false);assert.equal(analyticsPermitted(value,'denied'),false);assert.equal(analyticsPermitted(value,'granted'),true);
+  assert.equal(analyticsPermitted(value,'waiting'),false);assert.equal(analyticsPermitted(value,'denied'),false);assert.equal(analyticsPermitted(value,'granted'),value === true);
  }
  assert.equal(analyticsPermitted(false,'waiting'),true);assert.equal(analyticsPermitted(false,'denied'),false);
  assert.equal(readCmpAnalytics({callbackQueue:[],getGoogleConsentModeValues:()=>({analyticsStoragePurposeConsentStatus:undefined})}),'waiting');
  const oldVercel=process.env.VERCEL;
  try{
   process.env.VERCEL='1';
-  for(const [country,expected] of [['FR',true],['GB',true],['CH',true],['US',false],['JP',false],['ZZ',null]]){
+  for(const [country,expected] of [['FR',true],['GB',true],['CH',true],['US',false],['JP',false],['ZZ',null],['CN',null]]){
    const response=GET(new Request('https://myeotiji.kr/api/privacy-region',{headers:{'x-vercel-ip-country':country,'x-forwarded-for':'192.0.2.1'}}));
    assert.deepEqual(await response.json(),{consentRequired:expected});assert(response.headers.get('cache-control').includes('no-store'));assert.equal(response.headers.get('x-robots-tag'),'noindex');assert.equal(response.headers.get('set-cookie'),null);
   }
@@ -78,6 +78,11 @@ const errors=[];console.error=(...args)=>errors.push(args.join(' '));
  // Region outage: fail closed; no implicit grant from a stale local opt-in.
  fetchFails=true;reset();localStorage.setItem('myeotiji-international-analytics-v1','allowed');await render();assert.equal(scripts().length,0);
  await update(enums.CONSENT_MODE_PURPOSE_STATUS_NOT_CONFIGURED);assert.equal(scripts().length,0);await unmount();
+ fetchFails=false;fetchRequired=null;
+ for(const component of [Analytics,Korean]){
+  reset();await render(component);await update(enums.CONSENT_MODE_PURPOSE_STATUS_GRANTED);
+  assert.equal(scripts().length,0);assert.equal(window.myeotijiAnalyticsAllowed,false);await unmount();
+ }
  // The Korean root uses the same gate and drops events while blocked.
  fetchFails=false;fetchRequired=true;reset();await render(Korean);trackEvent('test_event',{calculator:'compound'});assert.equal(window.dataLayer.length,0);assert.equal(scripts().length,0);
  await update(enums.CONSENT_MODE_PURPOSE_STATUS_GRANTED);assert.equal(scripts().length,1);trackEvent('test_event',{calculator:'compound'});

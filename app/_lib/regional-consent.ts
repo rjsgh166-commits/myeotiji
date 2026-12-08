@@ -1,14 +1,15 @@
 export const CONSENT_REGIONS = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"] as const;
 const regions = new Set<string>(CONSENT_REGIONS);
 export function consentRequired(country: string | null): boolean | null {
-  if (!country || !/^[A-Z]{2}$/.test(country) || ["XX", "ZZ", "AA"].includes(country)) return null;
+  if (!country || !/^[A-Z]{2}$/.test(country) || ["CN", "XX", "ZZ", "AA"].includes(country)) return null;
   return country === "EU" || regions.has(country);
 }
 export type CmpPermission = "waiting" | "granted" | "denied" | "not-applicable";
 export function analyticsPermitted(required: boolean | null, cmp: CmpPermission) {
-  if (cmp === "denied") return false;
+  // A null region also covers mainland China. No CMP grant can override this gate.
+  if (required === null || cmp === "denied") return false;
   if (cmp === "granted") return true;
-  return required === false || (required === null && cmp === "not-applicable");
+  return required === false;
 }
 export type GoogleFundingChoices = {
   callbackQueue: { push: (entry: Record<string, () => void>) => unknown };

@@ -15,7 +15,7 @@ for (const url of urls) {
  const scripts = [...doc.querySelectorAll('script')];
  if(locale === "zh-hans") {
   assert(!scripts.some(s => /googletagmanager|adsbygoogle|googlesyndication/.test((s.src||'')+s.textContent)));
-  assert(!doc.querySelector("[data-analytics-settings]"));
+  assert(doc.querySelector("[data-analytics-settings]")); controls++;
  } else {
   assert(doc.querySelector("[data-analytics-settings]")); controls++;
   assert(scripts.some(s => ((s.src||'')+s.textContent).includes('adsbygoogle.js')));
@@ -32,4 +32,4 @@ for (const url of urls) {
 assert.equal(checked,258);
 // The Korean root retains its existing analytics configuration.
 assert(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('G-6FC374VXMH'));
-console.log(JSON.stringify({status:'PASS',internationalPagesChecked:checked,analyticsControls:controls, chinesePagesWithoutAnalytics:26,localizedPolicyPages:36,koreanAnalyticsPreserved:true}));
+console.log(JSON.stringify({status:'PASS',internationalPagesChecked:checked,analyticsControls:controls, chinesePagesWithoutAds:true,localizedPolicyPages:36,koreanAnalyticsPreserved:true}));
