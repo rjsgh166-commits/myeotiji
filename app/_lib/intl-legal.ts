@@ -8,21 +8,21 @@ const BASE_LEGAL_LABELS = {
     "terms": "Use & limitations",
     "contact": "Contact & corrections",
     "notice": "Estimates for general information. This service does not provide individual tax, legal, payroll or investment advice, prepare returns, or represent you. Check the stated year, location and exclusions before relying on a result.",
-    "tracking": "English and Japanese pages offer optional Google Analytics by default, with an opt-out below; analytics is disabled for visits from mainland China or an unknown region in every language. AdSense is connected for non-personalized advertising; display depends on Google approval and account settings. Essential hosting and security logs may still be processed."
+    "tracking": "English and Japanese pages offer optional Google Analytics by default, with an opt-out below; analytics is disabled for visits from mainland China in every language. AdSense is connected for non-personalized advertising; display depends on Google approval and account settings. Essential hosting and security logs may still be processed."
   },
   "ja": {
     "privacy": "プライバシー・Cookie",
     "terms": "利用案内・計算の限界",
     "contact": "お問い合わせ・訂正依頼",
     "notice": "一般的な情報を提供する概算ツールです。個別の税務・法律・労務・投資相談、申告書の作成代行や代理は行いません。結果を使う前に対象年・地域・除外条件を確認してください。",
-    "tracking": "英語・日本語ページでは初期設定で（拒否した場合を除き）Google Analyticsを使います。中国本土からのアクセスと地域不明のアクセスでは全言語で解析を停止します。中国語ページの広告も停止しています。他の言語では非パーソナライズ広告用AdSenseを接続しています。表示は承認・アカウント設定に依存します。配信・安全確保に必要なログは処理される場合があります。"
+    "tracking": "英語・日本語ページでは初期設定で（拒否した場合を除き）Google Analyticsを使います。中国本土からのアクセスでは全言語で解析を停止します。中国語ページの広告も停止しています。他の言語では非パーソナライズ広告用AdSenseを接続しています。表示は承認・アカウント設定に依存します。配信・安全確保に必要なログは処理される場合があります。"
   },
   "zh-hans": {
     "privacy": "隐私与Cookie",
     "terms": "使用说明与计算限制",
     "contact": "联系与纠错",
     "notice": "本服务提供一般信息和估算，不提供针对个人的税务、法律、薪资结算或投资咨询，不代办申报或代理事务。使用结果前，请核对适用年度、地区和未涵盖的条件。",
-    "tracking": "来自中国大陆或地区未知的访问不启用 Google Analytics。其他地区按地区和同意设置进行访问统计。除中文外的页面已连接非个性化AdSense广告，展示取决于Google审核与账号设置。托管和安全所需的连接日志仍可能被处理。"
+    "tracking": "来自中国大陆的访问不启用 Google Analytics。其他地区按地区和同意设置进行访问统计。除中文外的页面已连接非个性化AdSense广告，展示取决于Google审核与账号设置。托管和安全所需的连接日志仍可能被处理。"
   }
 };
 const ORIGINAL_LEGAL_LABELS = { ...BASE_LEGAL_LABELS, es: EXPANSION.es.legalLabels, "pt-br": EXPANSION["pt-br"].legalLabels, id: EXPANSION.id.legalLabels, hi: EXPANSION.hi.legalLabels, fr: EXPANSION.fr.legalLabels, ar: EXPANSION.ar.legalLabels, bn: EXPANSION.bn.legalLabels, ur: EXPANSION.ur.legalLabels, vi: EXPANSION.vi.legalLabels } satisfies Record<IntlLocale, Record<string, string>>;
