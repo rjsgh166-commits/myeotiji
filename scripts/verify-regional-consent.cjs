@@ -40,20 +40,21 @@ const errors=[];console.error=(...args)=>errors.push(args.join(' '));
  assert.equal(CONSENT_REGIONS.length,32);
  for(const country of CONSENT_REGIONS)assert.equal(consentRequired(country),true);
  for(const country of ['US','JP','KR','BR','IN','ID','VN','PK','BD'])assert.equal(consentRequired(country),false);
- for(const country of [null,'','ZZ','XX','usa','US,FR'])assert.equal(consentRequired(country),null);
+ for(const country of [null,'','ZZ','XX','usa','US,FR'])assert.equal(consentRequired(country),false);
+ assert.equal(consentRequired('CN'),null);
  for(const value of [true,null]) {
-  assert.equal(analyticsPermitted(value,'waiting'),false);assert.equal(analyticsPermitted(value,'denied'),false);assert.equal(analyticsPermitted(value,'granted'),true);
+  assert.equal(analyticsPermitted(value,'waiting'),false);assert.equal(analyticsPermitted(value,'denied'),false);assert.equal(analyticsPermitted(value,'granted'),value === true);
  }
  assert.equal(analyticsPermitted(false,'waiting'),true);assert.equal(analyticsPermitted(false,'denied'),false);
  assert.equal(readCmpAnalytics({callbackQueue:[],getGoogleConsentModeValues:()=>({analyticsStoragePurposeConsentStatus:undefined})}),'waiting');
  const oldVercel=process.env.VERCEL;
  try{
   process.env.VERCEL='1';
-  for(const [country,expected] of [['FR',true],['GB',true],['CH',true],['US',false],['JP',false],['ZZ',null]]){
+  for(const [country,expected] of [['FR',true],['GB',true],['CH',true],['US',false],['JP',false],['ZZ',false],['CN',null]]){
    const response=GET(new Request('https://myeotiji.kr/api/privacy-region',{headers:{'x-vercel-ip-country':country,'x-forwarded-for':'192.0.2.1'}}));
    assert.deepEqual(await response.json(),{consentRequired:expected});assert(response.headers.get('cache-control').includes('no-store'));assert.equal(response.headers.get('x-robots-tag'),'noindex');assert.equal(response.headers.get('set-cookie'),null);
   }
-  delete process.env.VERCEL;assert.deepEqual(await GET(new Request('https://local/api/privacy-region',{headers:{'x-vercel-ip-country':'US'}})).json(),{consentRequired:null});
+  delete process.env.VERCEL;assert.deepEqual(await GET(new Request('https://local/api/privacy-region',{headers:{'x-vercel-ip-country':'US'}})).json(),{consentRequired:false});
  }finally{if(oldVercel===undefined)delete process.env.VERCEL;else process.env.VERCEL=oldVercel;}
  // Outside consent-required regions: retain default-on analytics and opt-out.
  fetchRequired=false;fetchFails=false;reset();await render();assert.equal(scripts().length,1);assert.equal(window.myeotijiAnalyticsAllowed,true);
@@ -75,9 +76,14 @@ const errors=[];console.error=(...args)=>errors.push(args.join(' '));
  await click('Manage regional consent');assert.equal(revocations,1);assert.equal(scripts().length,0);
  await update(enums.CONSENT_MODE_PURPOSE_STATUS_GRANTED);await click('Reject analytics');await update(enums.CONSENT_MODE_PURPOSE_STATUS_GRANTED);assert.equal(scripts().length,0);
  await click('Allow analytics');assert.equal(scripts().length,1);await unmount();assert(removals>0);
- // Region outage: fail closed; no implicit grant from a stale local opt-in.
- fetchFails=true;reset();localStorage.setItem('myeotiji-international-analytics-v1','allowed');await render();assert.equal(scripts().length,0);
- await update(enums.CONSENT_MODE_PURPOSE_STATUS_NOT_CONFIGURED);assert.equal(scripts().length,0);await unmount();
+ // An unknown location follows the default policy and explicit rejection still wins.
+ fetchFails=true;reset();await render();assert.equal(scripts().length,1);
+ await click('Reject analytics');assert.equal(scripts().length,0);await unmount();
+ fetchFails=false;fetchRequired=null;
+ for(const component of [Analytics,Korean]){
+  reset();await render(component);await update(enums.CONSENT_MODE_PURPOSE_STATUS_GRANTED);
+  assert.equal(scripts().length,0);assert.equal(window.myeotijiAnalyticsAllowed,false);await unmount();
+ }
  // The Korean root uses the same gate and drops events while blocked.
  fetchFails=false;fetchRequired=true;reset();await render(Korean);trackEvent('test_event',{calculator:'compound'});assert.equal(window.dataLayer.length,0);assert.equal(scripts().length,0);
  await update(enums.CONSENT_MODE_PURPOSE_STATUS_GRANTED);assert.equal(scripts().length,1);trackEvent('test_event',{calculator:'compound'});
@@ -88,6 +94,6 @@ const errors=[];console.error=(...args)=>errors.push(args.join(' '));
  const count=window.dataLayer.length;trackEvent('blocked_event');assert.equal(window.dataLayer.length,count);await unmount();
  fetchRequired=false;reset();await render(Korean);assert.equal(scripts().length,1);await unmount();
  assert.equal(errors.length,0,errors.join('\n'));
- console.log(JSON.stringify({status:'PASS',requiredRegions:32,nonRegionalDefaultAllowed:true,noPreConsentAnalytics:true,cmpGrantDenyRevoke:true,localRejectionOverridesCmp:true,unknownRegionFailsClosed:true,regionApiPrivate:true,koreanGate:true}));
+ console.log(JSON.stringify({status:'PASS',requiredRegions:32,nonRegionalDefaultAllowed:true,noPreConsentAnalytics:true,cmpGrantDenyRevoke:true,localRejectionOverridesCmp:true,unknownRegionDefaultAllowed:true,regionApiPrivate:true,koreanGate:true}));
  dom.window.close();
 })().catch(e=>{process.stderr.write(e.stack+'\n');process.exitCode=1;});

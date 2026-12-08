@@ -12,6 +12,7 @@ const ID = "G-6FC374VXMH";
 const KEY = "myeotiji-international-analytics-v1";
 const DISABLE = `ga-disable-${ID}`;
 const text = {
+  "zh-hans": { title: "访问统计设置", allow: "允许访问统计", reject: "关闭访问统计", active: "访问统计已开启", off: "访问统计已关闭", privacy: "隐私说明" },
   en: { title: "Optional visit analytics", body: "Google Analytics visit measurement is enabled by default. You can turn it off below. Calculator inputs are not sent. Advertising features are disabled. You can change this choice here at any time.", allow: "Allow analytics", reject: "Reject analytics", active: "Visit analytics: allowed", off: "Visit analytics: off", privacy: "Privacy details" },
   ja: { title: "任意のアクセス解析", body: "Google Analyticsによる訪問解析は初期設定で有効です。下のボタンで停止できます。計算の入力値は送信せず、広告向け機能は無効です。ここでいつでも選択を変更できます。", allow: "解析を許可", reject: "解析を拒否", active: "訪問解析：許可", off: "訪問解析：停止中", privacy: "プライバシーの詳細" },
   es: { title: "Análisis de visitas", body: "Google Analytics está activado por defecto. Puedes desactivarlo aquí. No enviamos los datos introducidos en las calculadoras. La personalización publicitaria de Analytics está desactivada.", allow: "Permitir análisis", reject: "Desactivar análisis", active: "Análisis activado", off: "Análisis desactivado", privacy: "Privacidad" },
@@ -26,7 +27,7 @@ const text = {
 };
 
 type Choice = "allowed" | "denied" | null;
-export default function InternationalAnalytics({ locale }: { locale: Exclude<IntlLocale, "zh-hans"> }) {
+export default function InternationalAnalytics({ locale }: { locale: IntlLocale }) {
   const [choice, setChoice] = useState<Choice>(null);
   const pathname = usePathname();
   const t = text[locale];

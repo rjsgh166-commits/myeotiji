@@ -14,7 +14,7 @@ export default function useRegionalConsent() {
     fetch("/api/privacy-region", { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: controller.signal })
       .then(response => { if (!response.ok) throw new Error("Region unavailable"); return response.json(); })
       .then(data => { if (active && typeof data.consentRequired === "boolean") setRequired(data.consentRequired); })
-      .catch(() => { /* Keep consent-required behavior when the region cannot be determined. */ })
+      .catch(() => { if (active) setRequired(false); })
       .finally(() => clearTimeout(timeout));
     window.googlefc = window.googlefc || { callbackQueue: [] } as unknown as GoogleFundingChoices;
     window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
