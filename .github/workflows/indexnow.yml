@@ -1,0 +1,40 @@
+name: IndexNow
+on:
+  deployment_status:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       startsWith(github.event.deployment.environment, 'Production'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Restore last successful production snapshot
+        shell: bash
+        run: |
+          if git ls-remote --exit-code --heads origin indexnow-state; then
+            git fetch --depth=1 origin refs/heads/indexnow-state
+            git worktree add --detach .indexnow FETCH_HEAD
+          else
+            status=$?
+            [[ $status == 2 ]] || exit "$status"
+            git worktree add --orphan -b indexnow-state .indexnow
+          fi
+      - run: python3 scripts/indexnow.py
+      - name: Save successful submission
+        working-directory: .indexnow
+        run: |
+          git add pages.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Record IndexNow production snapshot"
+            git push origin HEAD:refs/heads/indexnow-state
+          fi
