@@ -109,7 +109,7 @@ while (queue.length) {
     if (!reached.has(u.href)) queue.push(u.href);
   }
 }
-assert.equal(reached.size, 258, 'Every international URL must be discoverable from a language home');
+assert.equal(reached.size, 259, 'Every international URL must be discoverable from a language home');
 for (const locale of ['es', 'pt-br', 'id', 'hi']) {
  const compound = pages.get(`${site}/${locale}/guides/compound-interest`);
  assert(compound.tableCells.some(cell => cell.includes(locale === 'hi' ? '2,277.26' : '2.277,26')), `${locale}: translated compound numeric example`);
