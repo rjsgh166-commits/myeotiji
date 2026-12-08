@@ -73,7 +73,7 @@ def main():
     if request(f"{SITE}/{KEY}.txt")[1].decode().strip() != KEY:
         raise ValueError("Production key mismatch")
     sitemap = ET.fromstring(request(f"{SITE}/sitemap.xml")[1])
-    urls = {node.text for node in sitemap.findall("{*}url/{*}loc")}
+    urls = {SITE + "/" if node.text == SITE else node.text for node in sitemap.findall("{*}url/{*}loc")}
     if not urls or any(not url.startswith(SITE + "/") for url in urls):
         raise ValueError("Unexpected production sitemap")
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
