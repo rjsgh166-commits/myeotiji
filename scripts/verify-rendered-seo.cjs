@@ -46,7 +46,7 @@ for (const [file, expected] of Object.entries(baseline)) {
 }
 const sitemap = fs.readFileSync(path.join(output, 'sitemap.xml.body'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-assert.equal(urls.length, 304); assert.equal(new Set(urls).size, 304);
+assert.equal(urls.length, 305); assert.equal(new Set(urls).size, 305);
 let international = 0;
 for (const url of urls) {
   const pathname = new URL(url).pathname;
@@ -68,7 +68,7 @@ for (const url of urls) {
     ({en:'en_US',ja:'ja_JP','zh-hans':'zh_CN',es:'es_ES','pt-br':'pt_BR',id:'id_ID',hi:'hi_IN',fr:'fr_FR',ar:'ar_EG',bn:'bn_BD',ur:'ur_PK',vi:'vi_VN'})[locale]);
   doc.defaultView.close();
 }
-assert.equal(international, 258);
+assert.equal(international, 259);
 assert(!sitemap.includes('localhost'));
 const notFound = fs.readFileSync(path.join(output, '_not-found.html'), 'utf8');
 assert(/name="robots" content="noindex/.test(notFound));

@@ -1,4 +1,4 @@
-// Nine country-specific calculator definitions; law/date/region-scoped source notes.
+// Country-specific calculator definitions; law/date/region-scoped source notes.
 export const COUNTRY_TOOLS = [
   {
     "locale": "en",
@@ -191,6 +191,28 @@ export const COUNTRY_TOOLS = [
       {
         "label": "税务总局：综合所得税率及速算扣除数",
         "url": "https://12366.chinatax.gov.cn/bzds/079/079.html"
+      }
+    ]
+  },
+  {
+    "locale": "zh-hans",
+    "region": "cn",
+    "id": "annual-leave",
+    "title": "中国带薪年休假计算器｜累计工龄与入职当年年假",
+    "description": "根据连续工作资格和累计工龄估算中国大陆企业职工法定带薪年休假。年中进入新单位时，可按入职日至年底的日历天数折算，并查看扣除已休天数后的余额。",
+    "intro": "计算今年有多少天法定带薪年休假。累计工龄包括符合规定的以往工作期间；若入职新单位时已符合休假资格，可按本单位当年剩余日历天数折算。",
+    "formula": "累计工作满1年、不满10年为5天；满10年、不满20年为10天；满20年为15天。符合条件的新入职职工，当年年假＝剩余日历天数 ÷ 365 × 全年法定年假，舍去不足1整天的部分。",
+    "example": "累计工龄10年、入职时已满足资格的职工，2027年7月1日进入新单位，剩余184个日历日，折算为5天。已在新单位休2天时，估算剩余3天。",
+    "scope": "适用于中国大陆企业职工一般情形。新入职模式要求入职时已符合连续工作满12个月条件；年内首次满足资格或跨越工龄档次、病假等法定不享受情形、公司额外年假及结转请另行核对。法定节假日和休息日不计入年假。",
+    "updated": "2026-12-08",
+    "source": [
+      {
+        "label": "北京市人民政府：年休假规则与适用说明",
+        "url": "https://www.beijing.gov.cn/zhengce/fygfxwj/202405/W020240530575736715599.pdf#page=31"
+      },
+      {
+        "label": "人力资源社会保障部：企业职工带薪年休假实施办法",
+        "url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229590352867273.pdf"
       }
     ]
   }

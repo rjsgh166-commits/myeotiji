@@ -29,7 +29,7 @@ for (const url of urls) {
  }
  doc.defaultView.close(); checked++;
 }
-assert.equal(checked,258);
+assert.equal(checked,259);
 // The Korean root retains its existing analytics configuration.
 assert(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('G-6FC374VXMH'));
 console.log(JSON.stringify({status:'PASS',internationalPagesChecked:checked,analyticsControls:controls, chinesePagesWithoutAds:true,localizedPolicyPages:36,koreanAnalyticsPreserved:true}));

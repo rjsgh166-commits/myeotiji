@@ -115,6 +115,7 @@ const defaults: Record<string, string> = {
   monthlyJapan: "120000", weeklyHours: "20", employees: "51", isStudent: "no", premiumRate: "15",
   residentTax: "150000", incomeTaxRate: "10", donation: "20000",
   oneWayFare: "250", passPrice: "10000", commuteDays: "20",
+  annualMode: "full", continuousEligible: "yes", workedYears: "5", startDate: "2027-07-01", usedAnnualLeave: "0",
   holiday: "spring-festival", leave: "2",
   monthSalary: "15000", socialBase: "15000", houseBase: "15000", fundRate: "12",
   monthlySocial: "2000", additional: "1000", monthNumber: "6",
@@ -137,6 +138,7 @@ export default function CountryCalculator({ entry, guide }: { entry: CountryTool
     <NumInput key={key} label={label} value={values[key]} set={change(key)} min={min} max={max} integer={integer}/>;
   const sel = (key: string, label: string, options: Array<{ value: string; label: string }>) =>
     <SelectInput key={key} label={label} value={values[key]} set={change(key)} options={options}/>;
+  let datesValid = true;
   const results: Output[] = [];
   let fields: React.ReactNode = null;
   let extra: React.ReactNode = null;
@@ -269,6 +271,36 @@ export default function CountryCalculator({ entry, guide }: { entry: CountryTool
       </div>;
       break;
     }
+    case "annual-leave": {
+      const years = readNumber("workedYears", 0, 80, true);
+      const used = readNumber("usedAnnualLeave", 0, 15);
+      const newEmployer = values.annualMode === "new";
+      const start = toDay(values.startDate);
+      const year = values.startDate.slice(0, 4);
+      datesValid = !newEmployer || (/^\d{4}-\d{2}-\d{2}$/.test(values.startDate) &&
+        Number.isFinite(start) && fromDay(start) === values.startDate && Number(year) >= 2008);
+      const fullDays = values.continuousEligible === "no" || years < 1 ? 0 : years < 10 ? 5 : years < 20 ? 10 : 15;
+      const calendarDays = toDay(year + "-12-31") - start + 1;
+      const entitlement = newEmployer ? Math.floor(calendarDays * fullDays / 365) : fullDays;
+      results.push({ label: "全年法定年假基准", value: number(fullDays) + " 天" });
+      if (newEmployer) results.push({ label: "入职日至年底的日历天数", value: number(calendarDays) + " 天" });
+      results.push({ label: "当年法定年假（估算）", value: number(entitlement) + " 天" },
+        { label: "扣除已休天数后的余额", value: number(Math.max(0, entitlement - used)) + " 天" });
+      fields = <>{sel("annualMode", "计算情形", [{value:"full",label:"全年法定年假"}, {value:"new",label:"年中进入新单位"}])}
+        {sel("continuousEligible", newEmployer ? "入职时是否已连续工作满12个月" : "是否已连续工作满12个月",
+          [{value:"yes",label:"是"}, {value:"no",label:"否"}])}
+        {inp("workedYears", "累计工龄（满年，含符合规定的前单位工龄）", 0, 80, true)}
+        {newEmployer && <label className="block">
+          <span className="mb-2 block text-sm font-semibold text-slate-700">入职日期</span>
+          <input type="date" className={inputClass} min="2008-01-01" max="9999-12-31" value={values.startDate}
+            onChange={event => change("startDate")(event.target.value)} />
+        </label>}
+        {inp("usedAnnualLeave", "本单位已休法定年假（天）", 0, 15)}</>;
+      extra = <Link href="/zh-hans/cn/2027-holidays" className="inline-block rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white">
+        查看2027年节假日与拼假方案
+      </Link>;
+      break;
+    }
     case "five-insurances-fund": {
       const salary = readNumber("monthSalary"), requestedSocial = readNumber("socialBase");
       const requestedHouse = readNumber("houseBase"), housingRate = readNumber("fundRate",5,12);
@@ -314,7 +346,7 @@ export default function CountryCalculator({ entry, guide }: { entry: CountryTool
     }
   }
 
-  const valid = Object.entries(numeric).every(([key, rule]) => {
+  const valid = datesValid && Object.entries(numeric).every(([key, rule]) => {
     const v = N(key);
     return Number.isFinite(v) && v >= rule.min && v <= rule.max && (!rule.integer || Number.isInteger(v));
   });
@@ -352,7 +384,7 @@ export default function CountryCalculator({ entry, guide }: { entry: CountryTool
           <h2 className="mb-4 text-lg font-black">{resultsLabel}</h2>
           {valid ? results.map((row,i)=><ResultRow key={i} item={row}/>) :
             <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
-              {entry.locale==="en"?"Check that all inputs are within their allowed ranges.":entry.locale==="ja"?"入力した数値・条件を確認してください。":"请检查输入的金额和范围。"}
+              {entry.locale==="en"?"Check that all inputs are within their allowed ranges.":entry.locale==="ja"?"入力した数値・条件を確認してください。":"请检查输入内容和取值范围。"}
             </p>}
           <p className="mt-5 rounded-xl bg-amber-50 p-4 text-sm leading-7 text-slate-800">
             {entry.locale==="en"?"Informational estimate only; not tax, payroll or legal advice.":
