@@ -9,7 +9,7 @@ export function GET() {
     "",
     `Host: ${SITE_URL}`,
     `Sitemap: ${SITE_URL}/sitemap.xml`,
-    "#DaumWebMasterTool:eba7b759e2583cf01f600ed58fc79de0420266f9d85f13c2debf092aee921d12:4uCzzLUqxujtcV2gmf/uxw==",
+    "#DaumWebMasterTool:1c0ca4e4995383be593f270df0b3ed497a3e21933dd552c3fd14cbddddd89f63:4uCzzLUqxujtcV2gmf/uxw==",
     "",
   ].join("\n");
 
