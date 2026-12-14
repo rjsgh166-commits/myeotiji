@@ -24,6 +24,13 @@ export default function Home() {
             몇이지?
           </Link>
 
+          <Link
+            href="/insights"
+            className="ml-auto mr-1 inline-flex min-h-11 items-center rounded-xl bg-blue-50 px-2 text-sm font-bold text-blue-700 hover:bg-blue-100 sm:mr-5 sm:px-4"
+          >
+            생활 분석
+          </Link>
+
           <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 sm:flex">
             <a href="#situations" className="hover:text-slate-950">상황별</a>
             <a href="#my-calculations" className="hover:text-slate-950">내 계산함</a>
@@ -34,14 +41,14 @@ export default function Home() {
           <div className="flex items-center gap-1 sm:hidden">
             <a
               href="#calculator-search"
-              className="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+              className="inline-flex min-h-11 items-center rounded-lg px-2 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50"
               aria-label="계산기 검색으로 이동"
             >
               검색
             </a>
             <a
               href="#my-calculations"
-              className="inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+              className="inline-flex min-h-11 items-center rounded-lg px-2 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50"
               aria-label="내 계산함으로 이동"
             >
               계산함
@@ -50,16 +57,24 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="px-5 pb-10 pt-6 sm:pb-14 sm:pt-20">
+      <section className="px-5 pb-10 pt-6 sm:pb-14 sm:pt-12">
         <div className="mx-auto max-w-4xl text-center">
           <h1 className="break-keep text-3xl font-bold tracking-tight sm:text-6xl">
             일상에서 궁금한 숫자,
             <br />
             <span className="text-blue-600">몇이지?</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-500 sm:text-lg">
-            비교하고 끝내지 않습니다. <strong className="font-semibold text-slate-700">결정의 기준이 되는 숫자</strong>를 역산해요.
+          <p className="mx-auto mt-4 max-w-2xl break-keep text-base leading-7 text-slate-700 sm:text-lg">
+            전세와 월세, 어느 쪽이 더 저렴할까요?
+            <br />
+            생활 분석에서 내 조건으로 비교해 보세요.
           </p>
+          <Link
+            href="/insights"
+            className="mt-4 inline-flex min-h-13 items-center justify-center gap-3 rounded-2xl bg-blue-700 px-8 py-3 text-lg font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+          >
+            생활 분석 보기 <span aria-hidden="true">→</span>
+          </Link>
 
           <div data-home-search>
           <p className="mt-5 text-xs font-semibold text-slate-500">원하는 계산기가 따로 있다면 아래에서 바로 검색하세요.</p>
