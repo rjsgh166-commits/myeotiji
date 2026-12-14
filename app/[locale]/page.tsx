@@ -96,7 +96,7 @@ export default async function InternationalHome({ params }: Props) {
             <Link href={`/${locale}/guides/editorial-policy`} className="hover:underline">{search.policy}</Link>
           </nav>
           <Link href="/" hrefLang="ko" className="font-semibold text-blue-700">{text.source}</Link>
-          <p className="mt-2 text-xs">{text.disclaimer}</p>
+
           <p className="mt-2 text-xs">© 2026 Myeotiji</p>
         </footer>
       </div>

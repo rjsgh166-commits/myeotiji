@@ -290,7 +290,7 @@ export const EXPANSION = {
           ]
         },
         "unit-converter": {
-          "title": "Conversor de unidades",
+          "title": "Conversor de unidades de medida",
           "description": "Converta unidades de comprimento, massa, área, volume, temperatura e armazenamento digital.",
           "intro": "Alterne entre medidas métricas e imperiais sem alterar as páginas.",
           "formula": "Para unidades padrão, converta para uma unidade base comum antes de converter para o destino. A temperatura usa um deslocamento e também uma escala.",

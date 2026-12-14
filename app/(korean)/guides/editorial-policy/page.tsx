@@ -65,6 +65,16 @@ export default function EditorialPolicyPage() {
           </div>
 
           <section className="mt-9 rounded-2xl bg-slate-50 p-5">
+            <h2 className="font-bold">계산 예시와 수정 기록</h2>
+            <p className="mt-2 text-sm leading-7">
+              <time dateTime="2026-12-14">2026년 12월 14일</time> · 연차, 주휴수당, 퇴직금, 실업급여, 연봉, 대출, 복리, 전월세 전환, 날짜, 출산예정일에 비교 예시를 추가했습니다.
+              예시 확인일은 해당 조건의 계산을 확인한 날짜입니다. 법령이나 요율의 적용 시점은 각 계산기의 기준일을 참고하세요.
+            </p>
+            <p className="mt-2 text-sm leading-7">
+              <Link href="/goal-savings" className="underline">목표 저축 계산기</Link>에서 월말에 목표 달성 시점이 다음 달로 넘어갈 수 있던 오류를 수정했습니다. 1월 31일 기준 한 달 뒤는 2월로 표시합니다.
+            </p>
+          </section>
+          <section className="mt-9 rounded-2xl bg-slate-50 p-5">
             <h2 className="text-base font-black text-slate-950">오류·기준 변경 제보</h2>
             <p className="mt-2 text-sm leading-7 text-slate-600">
               계산 결과나 가이드에서 오래된 기준, 잘못된 숫자, 설명 오류를 발견했다면 알려주세요. 확인 가능한 근거와 함께 검토한 뒤 필요한 경우 수정합니다.

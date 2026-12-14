@@ -22,7 +22,10 @@
   <body>
     <script src="https://ads-partners.coupang.com/g.js"></script>
     <script>
-      new PartnersCoupang.G({
+      if (typeof window.PartnersCoupang?.G !== "function") {
+        document.body.style.cssText = "display:grid;place-items:center;font:24px sans-serif;color:#475569";
+        document.body.append("현재 제휴 상품을 불러올 수 없습니다.");
+      } else new window.PartnersCoupang.G({
         id: 1025448,
         template: "carousel",
         trackingCode: "AF2063967",

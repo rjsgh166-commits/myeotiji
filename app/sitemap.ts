@@ -81,14 +81,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Report real content-update dates, not the current build date.
   // Avoid fabricating freshness signals for unchanged URLs.
   const materiallyUpdated: Record<string, string> = {
-    "/days": "2026-10-27",
-    "/due-date": "2026-10-27",
+    "/annual-leave": "2026-12-14",
+    "/weekly-pay": "2026-12-14",
+    "/retirement": "2026-12-14",
+    "/unemployment": "2026-12-14",
+    "/salary": "2026-12-14",
+    "/loan": "2026-12-14",
+    "/compound": "2026-12-14",
+    "/rent-conversion": "2026-12-14",
+    "/days": "2026-12-14",
+    "/due-date": "2026-12-14",
+    "/goal-savings": "2026-12-14",
+    "/guides/editorial-policy": "2026-12-14",
   };
 
   const globalPages: MetadataRoute.Sitemap = LOCALES.flatMap(locale => [
     { url: `${SITE_URL}/${locale}`, lastModified: localizedUpdated(locale), changeFrequency: "monthly" as const,
       alternates: { languages: localizedAlternates() } },
-    ...TOOLS.map(tool => ({ url: `${SITE_URL}/${locale}/${tool}`, lastModified: ["fee", "discount", "stock-average", "compound", "unit-converter"].includes(tool) ? "2026-11-15" : localizedUpdated(locale),
+    ...TOOLS.map(tool => ({ url: `${SITE_URL}/${locale}/${tool}`, lastModified: ["days", "age", "stock-average", "unit-converter"].includes(tool) ? "2026-12-14" : "2026-11-15",
       changeFrequency: "monthly" as const, alternates: { languages: localizedAlternates(tool) } })),
   ]);
 

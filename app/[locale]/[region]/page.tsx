@@ -6,12 +6,12 @@ import { OG_LOCALES, COPY, LOCALES, TOOLS, isIntlLocale, isIntlTool, localizedAl
 import { guideTeaserForCalculator } from "../../_lib/intl-guides";
 import InternationalCalculatorSchema from "../../_components/InternationalStructuredData";
 
-type Props = { params: Promise<{ locale: string; tool: string }> };
+type Props = { params: Promise<{ locale: string; region: string }> };
 export function generateStaticParams() {
-  return LOCALES.flatMap(locale => TOOLS.map(tool => ({ locale, tool })));
+  return LOCALES.flatMap(locale => TOOLS.map(tool => ({ locale, region: tool })));
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, tool } = await params;
+  const { locale, region: tool } = await params;
   if (!isIntlLocale(locale) || !isIntlTool(tool)) notFound();
   const copy = COPY[locale].tools[tool];
   const extra = enhancedTitle(locale, tool);
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 export default async function IntlToolPage({ params }: Props) {
-  const { locale, tool } = await params;
+  const { locale, region: tool } = await params;
   if (!isIntlLocale(locale) || !isIntlTool(tool)) notFound();
   const copy = COPY[locale].tools[tool];
   return <>

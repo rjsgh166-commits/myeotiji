@@ -34,7 +34,7 @@ for(const url of urls){
  }
  dom.window.close();
 }
-assert.equal(calculators,96); // 84 shared + 9 country + salary/loan/fee
+assert.equal(calculators,97); // 84 shared + 10 country + salary/loan/fee
 assert.equal(scenarios,36);
 assert.equal(choosers,249); // 84 tools + 12 homes + 93 guides + 12 policies + 12 guide hubs + 36 legal pages
 console.log(JSON.stringify({status:'PASS',calculatorNavigations:calculators,scenarioTargets:scenarios,languageChoosers:choosers,allTargetsUniqueAndFocusable:true,languageUrlsPreserved:true,searchBeforeCards:true}));

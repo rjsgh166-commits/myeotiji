@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
 const { JSDOM } = require('jsdom');
 const output = path.resolve(__dirname, '../.next/server/app');
 const baseline = require('./fixtures/korean-v35-seo.json');
+Object.assign(baseline, Object.fromEntries(Object.entries(require('./fixtures/content-review-2026-12.json')).map(([file, body]) => [file, { ...baseline[file], body }])));
 const snippetUpdates = require('./fixtures/search-snippet-updates.json');
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 function metaTags(source) {
@@ -71,6 +72,7 @@ for (const url of urls) {
 assert.equal(international, 259);
 assert(!sitemap.includes('localhost'));
 const notFound = fs.readFileSync(path.join(output, '_not-found.html'), 'utf8');
+assert(!notFound.includes("adsbygoogle.js"), "404 must not load AdSense");
 assert(/name="robots" content="noindex/.test(notFound));
 console.log(JSON.stringify({ status: 'PASS', koreanPagesPreserved: 46,
   internationalPages: international, sitemapUrls: urls.length, global404Noindex: true }));

@@ -1,3 +1,5 @@
+import WorkedComparison from "./WorkedComparison";
+
 type GuideSection = {
   title: string;
   paragraphs?: string[];
@@ -1159,6 +1161,7 @@ export default function CalculatorSeoContent({ pathname }: { pathname: string })
       id="calculator-guide"
       className="border-t border-gray-100 bg-[#f7f8fa] px-5 py-12 sm:py-16"
     >
+      <WorkedComparison pathname={pathname} />
       <article className="mx-auto max-w-4xl">
         <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-200 sm:p-9">
           <div className="border-b border-gray-100 pb-8">

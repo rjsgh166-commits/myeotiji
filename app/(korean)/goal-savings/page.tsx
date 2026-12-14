@@ -1,10 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import MoneyInput from "../../_components/MoneyInput";
 import RelatedCalculators from "../../_components/RelatedCalculators";
 
+const subscribeMonth = (refresh: () => void) => {
+  window.addEventListener("focus", refresh);
+  return () => window.removeEventListener("focus", refresh);
+};
+function localMonth() {
+  const now = new Date();
+  return now.getFullYear() * 12 + now.getMonth();
+}
 const won = (value: number) =>
   Math.round(Number.isFinite(value) ? value : 0).toLocaleString("ko-KR");
 
@@ -49,12 +57,13 @@ export default function GoalSavingsPage() {
     };
   }, [target, current, monthly, rate]);
 
+  const startMonth = useSyncExternalStore(subscribeMonth, localMonth, () => null);
   const targetDate = useMemo(() => {
     if (!result || "unreachable" in result || result.months <= 0) return null;
-    const date = new Date();
-    date.setMonth(date.getMonth() + result.months);
-    return `${date.getFullYear()}년 ${date.getMonth() + 1}월`;
-  }, [result]);
+    if (startMonth === null) return null;
+    const month = startMonth + result.months;
+    return `${Math.floor(month / 12)}년 ${month % 12 + 1}월`;
+  }, [result, startMonth]);
 
   return (
     <main className="min-h-screen bg-[#f7f8fa] px-5 py-10 text-[#191f28]">

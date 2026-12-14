@@ -5,6 +5,7 @@ import { MORE_CALCULATIONS, HAS_SCENARIOS, SCENARIO_TOOLS } from "../_lib/mobile
 import LanguageChooser from "./LanguageChooser";
 
 import Link from "next/link";
+import { resultTips } from "../_lib/result-tips";
 import { useState, useSyncExternalStore } from "react";
 import { DEFAULT_CURRENCY, COPY, LOCALES, TOOLS, type IntlLocale, type IntlTool } from "../_lib/international";
 import InternationalNumberField from "./InternationalNumberField";
@@ -16,7 +17,7 @@ const CURRENCIES = ["USD", "GBP", "JPY", "CNY", "KRW", "CAD", "AUD", "TWD", "SGD
 const UNIT_SETS = {
   length: [["m", 1], ["km", 1000], ["cm", 0.01], ["mm", 0.001], ["mi", 1609.344], ["ft", 0.3048], ["in", 0.0254]] ,
   weight: [["kg", 1], ["g", 0.001], ["lb", 0.45359237], ["oz", 0.028349523125], ["t", 1000]],
-  area: [["m²", 1], ["km²", 1000000], ["ft²", 0.09290304], ["acre", 4046.8564224], ["ha", 10000]],
+  area: [["m²", 1], ["km²", 1000000], ["ft²", 0.09290304], ["acre", 4046.8564224], ["ha", 10000], ["cm²", 0.0001]],
   volume: [["L", 1], ["mL", 0.001], ["US gal", 3.785411784], ["US cup", 0.2365882365], ["m³", 1000]],
   temperature: [["°C", 1], ["°F", 1], ["K", 1]],
   data: [["B", 1], ["kB", 1000], ["MB", 1000000], ["GB", 1000000000], ["KiB", 1024], ["MiB", 1048576], ["GiB", 1073741824]]
@@ -202,7 +203,7 @@ export default function InternationalCalculator({ locale, tool, guide }: { local
     const converted = unitCategory === "temperature"
       ? fromCelsius(temperatureC(value, fromUnit), toUnit)
       : value * (fromFactor ?? 1) / (toFactor ?? 1);
-    if (unitCategory === "temperature" && toUnit === "K" && converted < 0) valid = false;
+    if (unitCategory === "temperature" && value < (fromUnit === "K" ? 0 : fromUnit === "°F" ? -459.67 : -273.15)) valid = false;
     rows.push({ label: t.tools["unit-converter"].out[0], value: `${formatted(converted, 8)} ${toUnit}` });
     form = <>
       <label className="block"><span className="mb-2 block text-sm font-semibold text-slate-800">{t.choose}</span>
@@ -264,7 +265,8 @@ export default function InternationalCalculator({ locale, tool, guide }: { local
             <h2 className="mb-5 text-lg font-black">{t.results}</h2>
             {valid ? <div>{rows.map(row => <Result key={row.label} label={row.label} value={row.value} />)}</div>
               : <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm font-semibold text-amber-900">{t.invalid}</p>}
-            <p className="mt-5 text-sm leading-7 text-slate-700">{t.disclaimer}</p>
+            <p className="mt-5 text-sm leading-7 text-slate-700">{tool === "days" || tool === "age" || tool === "unit-converter" || tool === "stock-average"
+              ? resultTips[locale][tool] : t.disclaimer}</p>
           </section>
         </div>
 
@@ -290,13 +292,13 @@ export default function InternationalCalculator({ locale, tool, guide }: { local
               <Link key={item} href={`/${locale}/${item}`}
                 className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-blue-300 hover:shadow-sm">
                 <span className="block font-bold text-slate-900">{t.tools[item].title}</span>
-                <span className="mt-1 block text-xs leading-5 text-slate-600">{t.tools[item].description}</span>
+
               </Link>)}
           </div>
         </section>
         <footer className="mt-12 border-t border-slate-200 pt-6 text-sm leading-7 text-slate-700">
           <Link href="/" hrefLang="ko" className="font-semibold text-blue-700">{t.source}</Link>
-          <p className="mt-1">© 2026 Myeotiji · {t.disclaimer}</p>
+          <p className="mt-1">© 2026 Myeotiji</p>
         </footer>
       </div>
     </div>

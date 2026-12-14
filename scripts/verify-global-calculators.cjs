@@ -73,7 +73,27 @@ function near(index, expected, tolerance = .011) { assert(Math.abs(result(index)
       await fill(names[0], 1000); await fill(names[1], 100); await fill(names[2], 5); await fill(names[3], 1);
       near(0, 2277.26); near(1, 2200); near(2, 77.26);
     }
-    if (tool === 'unit-converter') near(0, .1, .0000001);
+    if (tool === 'unit-converter') {
+      near(0, .1, .0000001);
+      const selectUnit = async (index, value) => {
+        const node = document.querySelectorAll('#calculator-inputs select')[index];
+        await act(async () => {
+          node.value = value;
+          node.dispatchEvent(new window.Event('change', { bubbles: true }));
+        });
+      };
+      await selectUnit(0, 'area');
+      await selectUnit(2, 'cm²');
+      await fill(names[0], 9); near(0, 90000);
+      await selectUnit(0, 'temperature');
+      await fill(names[0], -274);
+      assert(document.querySelector('[role="alert"]'), 'Below absolute zero');
+      await selectUnit(1, 'K');
+      await fill(names[0], -1);
+      assert(document.querySelector('[role="alert"]'), 'Negative kelvin');
+      await fill(names[0], 0);
+      near(0, -459.67);
+    }
     if (tool === 'age') {
       const date = new Date();
       const expected = date.getFullYear() - 2000;

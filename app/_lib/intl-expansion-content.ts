@@ -2632,7 +2632,7 @@ export const EXPANSION = {
     "legalLabels": {
       "privacy": "Confidentialité et cookies",
       "terms": "Utilisation et limites",
-      "contact": "Contact & corrections",
+      "contact": "Contact et signalement d’erreurs",
       "notice": "Estimations pour information générale. Ce service ne fournit pas de conseils fiscaux, juridiques, de paie ou d'investissement aux particuliers, ne prépare pas de déclarations et ne vous représente pas. Vérifiez l’année indiquée, le lieu et les exclusions avant de vous fier à un résultat.",
       "tracking": "Google Analytics est activé par défaut et peut être désactivé au bas de la page. Les entrées des calculatrices ne sont pas envoyées. AdSense est connecté pour demander des annonces non personnalisées. Google et ses partenaires peuvent utiliser des cookies, balises web, adresses IP et identifiants pour diffuser et mesurer les annonces. Des annonces non personnalisées peuvent aussi utiliser des cookies. Leur affichage dépend de l’approbation du site et des paramètres du compte, notamment du consentement applicable. Les pages chinoises gardent analyses et annonces désactivées."
     },

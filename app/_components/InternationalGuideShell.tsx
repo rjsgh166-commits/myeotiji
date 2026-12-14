@@ -1,7 +1,7 @@
 import LanguageChooser from "./LanguageChooser";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { COPY, type IntlLocale } from "../_lib/international";
+import { type IntlLocale } from "../_lib/international";
 import { GUIDE_LABELS } from "../_lib/intl-guides/labels";
 
 export default function InternationalGuideShell({ locale, children, languagePaths }: {
@@ -20,7 +20,7 @@ export default function InternationalGuideShell({ locale, children, languagePath
           <Link href={`/${locale}`} className="font-semibold text-blue-700">{labels.home}</Link>
           <Link href={`/${locale}/guides`} className="hover:underline">{labels.guides}</Link>
           <Link href={`/${locale}/guides/editorial-policy`} className="hover:underline">{labels.policy}</Link>
-          <span className="w-full text-xs">© 2026 Myeotiji · {COPY[locale].disclaimer}</span>
+          <span className="w-full text-xs">© 2026 Myeotiji</span>
         </footer>
       </div>
     </div>
