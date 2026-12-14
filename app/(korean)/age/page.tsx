@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import RelatedCalculators from "../../_components/RelatedCalculators";
 
 function pad(value: number) {
@@ -117,17 +117,32 @@ function DateInput({
   );
 }
 
+function localDay() {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+}
+
+function watchDay(refresh: () => void) {
+  const timer = window.setInterval(refresh, 60_000);
+  window.addEventListener("focus", refresh);
+  return () => {
+    window.clearInterval(timer);
+    window.removeEventListener("focus", refresh);
+  };
+}
+
 export default function AgePage() {
   const [year, setYear] = useState("1990");
   const [month, setMonth] = useState("09");
   const [day, setDay] = useState("02");
 
+  const todayMs = useSyncExternalStore(watchDay, localDay, () => null);
   const result = useMemo(() => {
     const birthYear = Number(year);
     const birthMonth = Number(month);
     const birthDay = Number(day);
 
-    if (!isValidDate(birthYear, birthMonth, birthDay)) {
+    if (todayMs === null || !isValidDate(birthYear, birthMonth, birthDay)) {
       return {
         valid: false,
         age: 0,
@@ -139,7 +154,7 @@ export default function AgePage() {
       };
     }
 
-    const today = new Date();
+    const today = new Date(todayMs);
     const todayYear = today.getFullYear();
     const todayMonth = today.getMonth() + 1;
     const todayDay = today.getDate();
@@ -171,8 +186,8 @@ export default function AgePage() {
 
     const birthdayThisYear = new Date(todayYear, birthMonth - 1, birthDay);
 
-    let nextBirthdayYear = birthdayPassed ? todayYear + 1 : todayYear;
-    let nextBirthday = new Date(
+    const nextBirthdayYear = birthdayThisYear < today ? todayYear + 1 : todayYear;
+    const nextBirthday = new Date(
       nextBirthdayYear,
       birthMonth - 1,
       birthDay
@@ -192,13 +207,11 @@ export default function AgePage() {
       )}.${pad(nextBirthday.getDate())}`,
       daysUntilBirthday,
       hasBirthdayPassed: birthdayPassed,
-      birthdayThisYearText: `${todayYear}.${pad(birthMonth)}.${pad(
-        birthDay
-      )}`,
+      birthdayThisYearText: `${todayYear}.${pad(birthdayThisYear.getMonth() + 1)}.${pad(birthdayThisYear.getDate())}`,
     };
-  }, [year, month, day]);
+  }, [year, month, day, todayMs]);
 
-  const message = !result.valid
+  const message = todayMs === null ? "오늘 날짜를 확인하고 있어요." : !result.valid
     ? result.future
       ? "생년월일이 오늘보다 미래예요."
       : "올바른 생년월일을 입력해 주세요."
@@ -298,7 +311,7 @@ export default function AgePage() {
                 label="올해 생일 여부"
                 value={
                   result.valid
-                    ? result.hasBirthdayPassed
+                    ? result.daysUntilBirthday === 0 ? "오늘이에요" : result.hasBirthdayPassed
                       ? "지났어요"
                       : "아직 안 지났어요"
                     : "-"

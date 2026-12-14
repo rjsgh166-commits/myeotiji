@@ -31,18 +31,18 @@ function bodyText(source) {
   decoder.innerHTML = body;
   return decoder.value.replace(/\s+/g, ' ').trim();
 }
+const calculators = new Set([...fs.readFileSync(path.join(__dirname, "../app/_lib/calculators.ts"), "utf8").matchAll(/href: "\/([^"]+)"/g)].map(match => match[1] + ".html"));
+assert.equal(calculators.size, 24);
 for (const [file, expected] of Object.entries(baseline)) {
   const source = fs.readFileSync(path.join(output, file), 'utf8');
+  assert.equal((source.match(/<section data-worked-example/g) || []).length, calculators.has(file) ? 1 : 0, file + ": worked comparison count");
   let normalizedHead = metaTags(source);
   for(const replacement of snippetUpdates[file] || []) {
     assert(normalizedHead.includes(replacement.current), `${file}: intended search snippet missing`);
     normalizedHead = normalizedHead.replace(replacement.current, replacement.baseline);
   }
   assert.equal(hash(normalizedHead), expected.head, `${file}: Korean metadata changed`);
-  if(file === 'age.html' && hash(bodyText(source)) !== expected.body) {
-    const { execFileSync } = require('node:child_process');
-    assert.equal(execFileSync('git', ['diff', '0a091686ddd6bc2a4470711b120fee5db647a4c8', '--', 'app/(korean)/age'], {encoding:'utf8'}), '', 'Date-dependent Korean age source changed');
-  } else assert.equal(hash(bodyText(source)), expected.body, `${file}: Korean content changed`);
+  assert.equal(hash(bodyText(source)), expected.body, `${file}: Korean content changed`);
   assert(source.includes('<html lang="ko"'), `${file}: Korean document language changed`);
 }
 const sitemap = fs.readFileSync(path.join(output, 'sitemap.xml.body'), 'utf8');

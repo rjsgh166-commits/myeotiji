@@ -81,6 +81,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Report real content-update dates, not the current build date.
   // Avoid fabricating freshness signals for unchanged URLs.
   const materiallyUpdated: Record<string, string> = {
+    "/job-change": "2026-12-14",
+    "/hourly-monthly": "2026-12-14",
+    "/savings-interest": "2026-12-14",
+    "/goal-savings": "2026-12-14",
+    "/stock-average": "2026-12-14",
+    "/fee": "2026-12-14",
+    "/median-income": "2026-12-14",
+    "/age": "2026-12-14",
+    "/lunar": "2026-12-14",
+    "/holiday-tracker": "2026-12-14",
+    "/discount": "2026-12-14",
+    "/unit-converter": "2026-12-14",
+    "/calorie-burn": "2026-12-14",
+    "/dog-age": "2026-12-14",
     "/annual-leave": "2026-12-14",
     "/weekly-pay": "2026-12-14",
     "/retirement": "2026-12-14",
@@ -91,7 +105,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/rent-conversion": "2026-12-14",
     "/days": "2026-12-14",
     "/due-date": "2026-12-14",
-    "/goal-savings": "2026-12-14",
     "/guides/editorial-policy": "2026-12-14",
   };
 
