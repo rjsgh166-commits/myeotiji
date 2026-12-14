@@ -37,6 +37,7 @@ for (const [file, expected] of Object.entries(baseline)) {
   const source = fs.readFileSync(path.join(output, file), 'utf8');
   assert.equal((source.match(/<section data-worked-example/g) || []).length, calculators.has(file) ? 1 : 0, file + ": worked comparison count");
   let normalizedHead = metaTags(source);
+  if (file === "insights/2027.html") normalizedHead = normalizedHead.split("\n").filter(tag => !tag.includes('type="application/rss+xml"')).join("\n");
   for(const replacement of snippetUpdates[file] || []) {
     assert(normalizedHead.includes(replacement.current), `${file}: intended search snippet missing`);
     normalizedHead = normalizedHead.replace(replacement.current, replacement.baseline);
@@ -52,11 +53,30 @@ assert(insights.length >= 4);
 assert.equal(urls.length, 305 + insights.length);
 assert.equal(new Set(urls).size, urls.length);
 const hub = fs.readFileSync(path.join(output, 'insights.html'), 'utf8');
+const rssTag = '<link rel="alternate" type="application/rss+xml" href="https://myeotiji.kr/rss.xml"/>';
+assert(hub.includes(rssTag));
+const feed = fs.readFileSync(path.join(output, 'rss.xml.body'), 'utf8');
+assert(Buffer.byteLength(feed) < 10000000);
+const xml = new JSDOM(feed, { contentType: "text/xml" });
+const items = [...xml.window.document.querySelectorAll("rss > channel > item")];
+assert.equal(items.length, Math.min(30, insights.length));
+const feedLinks = items.map(item => item.querySelector("link").textContent);
+assert.equal(new Set(feedLinks).size, items.length);
+for (const item of items) {
+  const link = item.querySelector("link").textContent;
+  assert(insights.includes(link) && item.querySelector("guid").textContent === link);
+  assert(Number.isFinite(Date.parse(item.querySelector("pubDate").textContent)));
+  const body = JSDOM.fragment(item.querySelector("description").textContent);
+  assert(body.querySelector('table') && body.querySelectorAll('p').length >= 8);
+  for (const a of body.querySelectorAll("a")) assert(urls.includes(a.href), a.href);
+}
+xml.window.close();
 const descriptions = new Set();
 for (const url of insights) {
   const route = new URL(url).pathname;
   assert(hub.includes('href="' + route + '"'), route);
   const article = fs.readFileSync(path.join(output, route.slice(1)+'.html'), 'utf8');
+  assert(article.includes(rssTag), route);
   const dom = new JSDOM(article);
   const doc = dom.window.document;
   const description = doc.querySelector('meta[name="description"]').content.trim();

@@ -19,7 +19,10 @@ export function articleMetadata(slug: string) {
     keywords: null,
     title: p.title,
     description: p.intro,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      types: { "application/rss+xml": "/rss.xml" },
+    },
     openGraph: {
       type: "article" as const,
       title: p.title,
