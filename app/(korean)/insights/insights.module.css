@@ -16,7 +16,7 @@
   margin: 30px 0 12px;
 }
 .wrap p {
-  color: #485d74;
+  color: #344965;
   line-height: 1.8;
 }
 .wrap a {
@@ -138,6 +138,9 @@
 .story h1 {
   font-size: clamp(28px, 4vw, 39px);
 }
+.story section p + p {
+  margin-top: 14px;
+}
 .story > p,
 .story details p {
   margin: 18px 0;
@@ -149,13 +152,14 @@
   margin: 20px 0;
 }
 .answer {
-  background: #102d54;
-  color: #f2f7ff;
+  background: #edf4ff;
+  border-color: #cbdffb;
+  color: #142640;
 }
 .answer strong {
   display: block;
   font-size: clamp(28px, 5vw, 40px);
-  color: #8bf1da;
+  color: #154ebd;
   margin: 6px 0;
 }
 .fields {

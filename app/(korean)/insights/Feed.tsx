@@ -159,12 +159,12 @@ function Cover({ art, badge }: Pick<Post, "art" | "badge">) {
       )}
       {badge && (
         <g>
-          <rect x="14" y="14" width="132" height="32" rx="9" fill="#162945" />
+          <rect x="14" y="14" width="132" height="32" rx="9" fill="#ffffff" />
           <text
             x="80"
             y="35"
             textAnchor="middle"
-            fill="white"
+            fill="#142640"
             fontSize="15"
             fontWeight="700"
           >

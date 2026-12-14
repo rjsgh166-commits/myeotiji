@@ -31,9 +31,9 @@ export default function HomeGuideSpotlight() {
   return (
     <section className="border-t border-slate-100 bg-[#f7f8fa] px-5 py-10 sm:py-14">
       <div className="mx-auto max-w-6xl">
-        <Link href="/insights" className="mb-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-blue-950 p-6 text-white">
+        <Link href="/insights" className="mb-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-6 text-slate-900">
           <span className="font-bold">생활 분석 · 이직, 대출, 적금 조건을 바꿔 비교해 보세요</span>
-          <span className="text-sm font-bold text-blue-100">전체 글 보기 →</span>
+          <span className="text-sm font-bold text-blue-700">전체 글 보기 →</span>
         </Link>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
