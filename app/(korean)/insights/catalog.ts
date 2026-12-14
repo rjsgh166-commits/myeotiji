@@ -1,3 +1,4 @@
+import { additions } from "./additions";
 export type Post = {
   slug: string;
   category: string;
@@ -7,9 +8,13 @@ export type Post = {
   art: "train" | "house" | "coin" | "calendar";
   links: [string, string][];
   model?: string;
+  badge?: string;
+  related?: string;
+  sources?: [string, string][];
   sections?: { heading: string; paragraphs: string[] }[];
 };
 const entries: Post[] = [
+  ...additions,
   {
     slug: "commute-pay",
     category: "직장",

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Post } from "./catalog";
 import css from "./insights.module.css";
-function Cover({ art }: { art: Post["art"] }) {
+function Cover({ art, badge }: Pick<Post, "art" | "badge">) {
   return (
     <svg viewBox="0 0 320 200" aria-hidden="true" className={css.cover}>
       {art === "train" ? (
@@ -157,6 +157,21 @@ function Cover({ art }: { art: Post["art"] }) {
           )}
         </>
       )}
+      {badge && (
+        <g>
+          <rect x="14" y="14" width="132" height="32" rx="9" fill="#162945" />
+          <text
+            x="80"
+            y="35"
+            textAnchor="middle"
+            fill="white"
+            fontSize="15"
+            fontWeight="700"
+          >
+            {badge}
+          </text>
+        </g>
+      )}
     </svg>
   );
 }
@@ -184,7 +199,7 @@ export default function Feed({ posts }: { posts: Post[] }) {
         {visible.map((p, i) => (
           <article key={p.slug} className={i === 0 ? css.lead : css.card}>
             <Link href={"/insights/" + p.slug}>
-              <Cover art={p.art} />
+              <Cover art={p.art} badge={p.badge} />
               <div className={css.copy}>
                 <small>
                   {i === 0 ? "최신 글 · " : ""}

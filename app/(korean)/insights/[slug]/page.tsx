@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { posts } from "../catalog";
 import Scenario from "../Scenario";
+import { SITE_URL, SITE_NAME } from "../../../_lib/site";
 import css from "../insights.module.css";
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -30,10 +31,33 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Article(props: Props) {
   const p = await getPost(props);
-  const next = posts[(posts.indexOf(p) + 1) % posts.length];
+  const url = SITE_URL + "/insights/" + p.slug;
+  const next =
+    posts.find((item) => item.slug === p.related) ??
+    posts[(posts.indexOf(p) + 1) % posts.length];
   return (
     <main className={css.wrap}>
       <article className={css.story}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Article",
+              headline: p.title,
+              description: p.intro,
+              datePublished: p.date,
+              mainEntityOfPage: url,
+              inLanguage: "ko-KR",
+              articleSection: p.category,
+              author: {
+                "@type": "Organization",
+                name: SITE_NAME,
+                url: SITE_URL,
+              },
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         <Link href="/insights">← 생활 분석 전체 글</Link>
         <h1>{p.title}</h1>
         <small>
@@ -57,6 +81,18 @@ export default async function Article(props: Props) {
             ))}
           </section>
         ))}
+        {p.sources && (
+          <section>
+            <h2>참고 자료</h2>
+            {p.sources.map(([href, label]) => (
+              <p key={href}>
+                <a className={css.cta} href={href}>
+                  {label} ↗
+                </a>
+              </p>
+            ))}
+          </section>
+        )}
         <section>
           <h2>관련 계산기로 이동</h2>
           <p>계산기는 기본값으로 열립니다. 비교할 조건을 직접 입력해 주세요.</p>
@@ -67,7 +103,7 @@ export default async function Article(props: Props) {
           ))}
         </section>
         <Link href={"/insights/" + next.slug} className={css.cta}>
-          다음 글　{next.title} →
+          {p.related ? "관련 글" : "다음 글"}　{next.title} →
         </Link>
         <Link href="/insights">목록으로 돌아가기</Link>　
         <Link href="/contact">오류 제보</Link>

@@ -29,7 +29,460 @@ type Model = {
     string,
   ];
 };
+import { buildHolidayMap, toKey } from "../../_lib/holidayEngine";
+function longest(limit: number, noFriday: boolean) {
+  const holidays = buildHolidayMap(2027);
+  const days = Array.from({ length: 365 }, (_, i) => {
+    const date = new Date(2027, 0, i + 1),
+      dow = date.getDay();
+    return {
+      label: date.getMonth() + 1 + "/" + date.getDate(),
+      off: dow === 0 || dow === 6 || holidays.has(toKey(date)),
+      fri: dow === 5,
+    };
+  });
+  let length = 0,
+    range = "",
+    used: string[] = [],
+    ties = 0;
+  for (let i = 0; i < days.length; i++) {
+    const leave: string[] = [];
+    for (let j = i; j < days.length; j++) {
+      const d = days[j];
+      if (!d.off) {
+        if (leave.length === limit || (noFriday && d.fri)) break;
+        leave.push(d.label);
+      }
+      const count = j - i + 1;
+      if (count > length) {
+        length = count;
+        ties = 1;
+        range = days[i].label + "~" + d.label;
+        used = [...leave];
+      } else if (count === length) {
+        ties++;
+        if (leave.length < used.length) {
+          range = days[i].label + "~" + d.label;
+          used = [...leave];
+        }
+      }
+    }
+  }
+  return { length, range, leave: used.join(", ") || "없음", ties };
+}
+function deposit(target: number, months: number, rate: number) {
+  const i = rate / 1200;
+  return Math.ceil(
+    i ? (target * i) / Math.expm1(months * Math.log1p(i)) : target / months,
+  );
+}
+function mortgage(balance: number, years: number, rate: number, extra: number) {
+  const i = rate / 1200,
+    payment = i
+      ? (balance * i) / -Math.expm1(-years * 12 * Math.log1p(i))
+      : balance / (years * 12);
+  let months = 0,
+    interest = 0,
+    paid = 0;
+  while (balance > 0.0001 && months < years * 12) {
+    const cost = balance * i;
+    interest += cost;
+    balance = Math.max(0, balance + cost - payment);
+    if (++months % 12 === 0) {
+      const amount = Math.min(balance, extra);
+      balance -= amount;
+      paid += amount;
+    }
+  }
+  return { months, interest, paid, payment };
+}
+const day = (x: number) => x + "일",
+  month = (x: number) => x + "개월";
 export const models: Record<string, Model> = {
+  "2027-no-friday": {
+    base: "토·일과 공휴일은 쉬고, 평일은 하루 단위로 연차를 씁니다.",
+    fields: [["연차 한도", 0, 5, 1, 2, "일"]],
+    calc: ([k]) => {
+      const a = longest(k, true),
+        b = longest(k, false);
+      return [
+        "금요일을 빼고 가장 길게 쉬는 기간",
+        day(a.length),
+        a.range + "에 쉬려면 신청할 연차는 " + a.leave + "입니다.",
+        "2027년 연차 사용 요일별 최장 구간",
+        table(
+          ["조건", "휴식 기간", "연차 신청일"],
+          [
+            [true, "금요일 제외", a.range, a.leave],
+            [false, "제한 없음", b.range, b.leave],
+          ],
+        ),
+        "금요일 제외 시 최장 구간은 " +
+          a.ties +
+          "개, 제한이 없으면 " +
+          b.ties +
+          "개입니다. 동률이면 연차가 덜 드는 구간 중 가장 이른 날짜를 표시합니다.",
+        "연속 휴식 일수",
+        bars(
+          [
+            ["금요일 제외", a.length],
+            ["제한 없음", b.length],
+          ],
+          day,
+        ),
+        "금요일에 연차를 못 쓰면 최장 휴식이 " +
+          day(b.length - a.length) +
+          " 줄어듭니다.",
+        "2027년의 모든 시작일에서 연차 한도를 넘거나 출근해야 하는 날 직전까지 셉니다. 연도 밖 날짜, 회사 휴무와 추후 지정될 임시공휴일은 제외합니다.",
+      ];
+    },
+  },
+  "rent-break-even": {
+    base: "두 집에 넣는 자기자금은 같고 보증금 차액만 전세대출로 충당한다고 가정합니다.",
+    fields: [
+      ["보증금 차액", 1000, 40000, 500, 15000, "만 원"],
+      ["월세", 10, 200, 5, 60, "만 원"],
+      ["연 대출금리", 0, 10, 0.1, 4, "%"],
+      ["전세 추가비용 연간", 0, 100, 5, 30, "만 원"],
+    ],
+    calc: ([d, r, i, f]) => {
+      const a = ((d * i) / 100 + f) * 10000,
+        b = r * 120000;
+      return [
+        "전세와 월세 비용이 같아지는 연 금리",
+        n(((12 * r - f) * 100) / d, 3) + "%",
+        Math.abs(a - b) < 0.01
+          ? "두 비용이 같습니다."
+          : (a < b ? "전세" : "월세") +
+            "가 1년에 " +
+            w(Math.abs(a - b)) +
+            " 저렴합니다.",
+        "같은 자기자금으로 2년 살 때",
+        table(
+          ["계약", "월평균", "2년 비용"],
+          [
+            [a <= b, "전세", w(a / 12), man(a * 2)],
+            [b <= a, "월세", w(b / 12), man(b * 2)],
+          ],
+        ),
+        "금리가 0.5%p 오르면 월 이자가 " + w((d * 50) / 12) + " 늘어납니다.",
+        "연간 주거 비용",
+        bars(
+          [
+            ["이자와 부대비용", a],
+            ["월세 합계", b],
+          ],
+          man,
+        ),
+        "연간 추가비용에는 보증료 등 전세에서 더 드는 금액만 넣으세요.",
+        "(월세 × 12 − 전세 추가비용) ÷ 대출액 × 100입니다. 원금은 유지하며 세금, 보증금 회수 위험, 관리비 차이는 제외합니다.",
+      ];
+    },
+  },
+  "savings-pause": {
+    base: "이미 모은 돈의 만기 예상액을 뺀 나머지 목표액을 입력하세요. 지금부터 저축을 쉽니다.",
+    fields: [
+      ["남은 목표액", 100, 10000, 100, 1200, "만 원"],
+      ["남은 기간", 6, 60, 1, 12, "개월"],
+      ["쉬는 기간", 1, 5, 1, 3, "개월"],
+      ["세후 연 이율", 0, 8, 0.1, 0, "%"],
+    ],
+    calc: ([g, m, h, r]) => {
+      const a = deposit(g * 1e4, m, r),
+        b = deposit(g * 1e4, m - h, r);
+      return [
+        "복귀 후 매달 더 모을 돈",
+        w(b - a),
+        month(m - h) +
+          " 동안 매달 " +
+          w(b) +
+          "씩 모으면 기한을 지킬 수 있습니다.",
+        "목표일을 유지할 때와 미룰 때",
+        table(
+          ["방법", "납입 횟수", "월 저축액"],
+          [
+            [false, "그대로", m + "회", w(a)],
+            [true, "기한 유지", m - h + "회", w(b)],
+            [false, "기한 연장", m + "회", w(a)],
+          ],
+        ),
+        "기한 연장안은 복귀일부터 " + month(m) + "을 다시 잡습니다.",
+        "월 예산 비교",
+        bars(
+          [
+            ["쉬기 전", a],
+            ["복귀 후", b],
+          ],
+          w,
+        ),
+        "월 납입 부담이 " + n((b / a - 1) * 100, 1) + "% 늘어납니다.",
+        "매월 말 납입, 연 이율을 12로 나눈 월복리입니다. 목표액을 각 납입금의 만기 가치 배수 합으로 나눠 원 단위 올림합니다.",
+      ];
+    },
+  },
+  "order-fees": {
+    base: "A는 건당 정액이 붙고 B는 매출 비례 수수료만 내는 조건입니다.",
+    fields: [
+      ["월 매출", 100, 5000, 50, 1000, "만 원"],
+      ["월 주문", 10, 1000, 10, 500, "건"],
+      ["A 수수료율", 0, 3, 0.1, 2, "%"],
+      ["A 건당 비용", 50, 500, 10, 200, "원"],
+      ["B 수수료율", 3.1, 8, 0.1, 3.5, "%"],
+    ],
+    calc: ([s, k, x, f, y]) => {
+      const a = Math.round(s * 100 * x) + k * f,
+        b = Math.round(s * 100 * y),
+        diff = b - a + k * f;
+      return [
+        "A가 처음 더 비싸지는 월 주문 수",
+        n(Math.floor(diff / f) + 1) + "건",
+        a === b
+          ? "두 업체 비용이 같습니다."
+          : (a < b ? "A" : "B") +
+            "가 매월 " +
+            w(Math.abs(a - b)) +
+            " 저렴합니다.",
+        "주문당 비용을 더한 실질 수수료율",
+        table(
+          ["업체", "월 수수료", "실질 요율"],
+          [
+            [a <= b, "A", w(a), n(a / s / 100, 2) + "%"],
+            [b <= a, "B", w(b), n(b / s / 100, 2) + "%"],
+          ],
+        ),
+        "현재 객단가는 " +
+          w((s * 1e4) / k) +
+          "입니다. 객단가가 약 " +
+          w((f * 100) / (y - x)) +
+          "보다 낮아지면 A가 불리합니다.",
+        "한 달 총비용",
+        bars(
+          [
+            ["A", a],
+            ["B", b],
+          ],
+          w,
+        ),
+        "매출이 일정하면 주문이 100건 늘 때 A의 비용만 " +
+          w(100 * f) +
+          " 늘어납니다.",
+        "월 매출 × 요율에 건당 비용 × 주문 수를 더합니다. 두 비례 비용의 차이를 건당 비용으로 나눈 몫에 1을 더합니다. 부가세, 취소, 최소 요금은 제외합니다.",
+      ];
+    },
+  },
+  "remote-work": {
+    base: "주 1회 재택으로 아낀 시간과 실제 지출 감소액을 구분합니다.",
+    fields: [
+      ["연간 재택 주수", 1, 52, 1, 48, "주"],
+      ["왕복 통근", 0, 240, 5, 90, "분"],
+      ["하루 순절약액", 0, 30000, 500, 6000, "원"],
+      ["내 시간당 가치", 0, 50000, 1000, 15000, "원"],
+      ["연 실수령 증가", 0, 500, 5, 100, "만 원"],
+    ],
+    calc: ([k, m, c, v, g]) => {
+      const cash = k * c,
+        h = (k * m) / 60,
+        total = cash + h * v,
+        pay = g * 1e4;
+      return [
+        "재택으로 줄어드는 연간 지출",
+        w(cash),
+        "통근 " +
+          n(h, 2) +
+          "시간까지 환산하면 연 " +
+          w(total) +
+          "에 해당합니다.",
+        "연 실수령 인상액과 비교",
+        table(
+          ["비교 기준", "재택 효과", "인상액 대비"],
+          [
+            [false, "현금만", w(cash), w(cash - pay)],
+            [true, "시간 포함", w(total), w(total - pay)],
+          ],
+        ),
+        h
+          ? "시간을 포함한 재택 가치가 인상액 이상이 되려면 시간당 " +
+            w(Math.max(0, (pay - cash) / h)) +
+            " 이상이면 됩니다."
+          : "통근 시간이 없어 현금만 비교합니다.",
+        "1년 가치 비교",
+        bars(
+          [
+            ["재택 순절약", cash],
+            ["재택과 시간", total],
+            ["인상액", pay],
+          ],
+          w,
+        ),
+        "시간 환산액은 통장에 들어오지 않습니다. 고정지출 예산에는 현금만 반영하세요.",
+        "재택 일수 × (하루 순절약액 + 왕복 분 ÷ 60 × 시간당 가치)입니다. 순절약액은 줄어든 교통비와 식비에서 집에서 추가로 쓴 비용을 뺍니다.",
+      ];
+    },
+  },
+  "annual-prepayment": {
+    base: "원리금균등 대출에서 월 납입액을 유지하고 12회차마다 원금을 추가로 갚습니다.",
+    fields: [
+      ["대출 원금", 1000, 60000, 1000, 30000, "만 원"],
+      ["연 고정금리", 0, 8, 0.1, 4, "%"],
+      ["약정 기간", 5, 40, 5, 30, "년"],
+      ["매년 중도상환", 100, 2000, 100, 500, "만 원"],
+    ],
+    calc: ([p, r, t, e]) => {
+      const a = mortgage(p * 1e4, t, r, 0),
+        b = mortgage(p * 1e4, t, r, e * 1e4);
+      return [
+        "완납까지 줄어드는 기간",
+        month(a.months - b.months),
+        "매월 " +
+          w(a.payment) +
+          "을 유지하면 총이자가 " +
+          w(a.interest - b.interest) +
+          " 줄어듭니다.",
+        "중도상환 전후 총이자",
+        table(
+          ["방법", "완납 시점", "총이자"],
+          [
+            [false, "기존", month(a.months), man(a.interest)],
+            [true, "추가 상환", month(b.months), man(b.interest)],
+          ],
+        ),
+        "정기 납입 외에 갚은 원금은 총 " + w(b.paid) + "입니다.",
+        "완납까지 걸리는 시간",
+        bars(
+          [
+            ["기존", a.months],
+            ["추가 상환", b.months],
+          ],
+          month,
+        ),
+        "추가 상환 다음 달부터 줄어든 잔액에 이자가 붙습니다.",
+        "월 이자는 직전 잔액 × 연 금리 ÷ 12입니다. 매달 약정액에서 이자를 뺀 만큼 원금을 줄이고 매년 마지막 납입 직후 남은 원금 한도에서 추가 상환합니다. 수수료와 일수 차이는 제외합니다.",
+      ];
+    },
+  },
+  "coupon-cap": {
+    base: "같은 상품에 한 장만 쓸 수 있습니다. B는 한도가 없습니다.",
+    fields: [
+      ["상품 금액", 10000, 500000, 1000, 100000, "원"],
+      ["A 할인율", 15, 40, 1, 20, "%"],
+      ["A 할인 한도", 1000, 30000, 500, 10000, "원"],
+      ["B 할인율", 1, 14, 1, 12, "%"],
+    ],
+    calc: ([p, x, c, y]) => {
+      const a = Math.min((p * x) / 100, c),
+        b = (p * y) / 100;
+      return [
+        "B의 할인액이 처음 더 커지는 상품가",
+        w(Math.floor((c * 100) / y) + 1),
+        a === b
+          ? "지금은 할인액이 같습니다."
+          : (a > b ? "A" : "B") +
+            "를 쓰면 " +
+            w(Math.abs(a - b)) +
+            " 더 아낍니다.",
+        "쿠폰별 결제 예정액",
+        table(
+          ["쿠폰", "할인액", "결제액"],
+          [
+            [a >= b, "A", w(a), w(p - a)],
+            [b >= a, "B", w(b), w(p - b)],
+          ],
+        ),
+        "A는 상품가 " + w(Math.ceil((c * 100) / x)) + "부터 한도에 닿습니다.",
+        "실제 할인율",
+        bars(
+          [
+            ["A", (a * 100) / p],
+            ["B", y],
+          ],
+          (v) => n(v, 2) + "%",
+        ),
+        "한도에 닿은 뒤에는 상품을 더 담아도 A의 할인액이 늘지 않습니다.",
+        "A는 상품가 × 할인율과 한도 중 작은 값입니다. B가 한도를 넘는 첫 정수 상품가를 구합니다. 할인액 절사, 최소 구매액, 배송비는 제외합니다.",
+      ];
+    },
+  },
+  "first-year-leave": {
+    base: "매월 1일에 입사해 매달 개근하고 다음 달 1일에도 재직하는 경우입니다.",
+    fields: [["입사월", 1, 12, 1, 7, "월"]],
+    calc: ([m]) => {
+      const a = 12 - m;
+      return [
+        "입사한 해 12월 말까지 발생",
+        day(a),
+        m === 12
+          ? "첫 발생일은 다음 해 1월 1일입니다."
+          : "첫 발생일은 " + (m + 1) + "월 1일입니다.",
+        "1월부터 12월까지 입사월별 발생 일수",
+        table(
+          ["입사월", "그해 발생", "이듬해 추가분"],
+          Array.from({ length: 12 }, (_, i) => [
+            m === i + 1,
+            i + 1 + "월",
+            day(11 - i),
+            day(i),
+          ]),
+        ),
+        "이듬해 추가분은 첫 입사 기념일 전까지 월 단위로 발생하는 분량만 셉니다.",
+        "입사 후 첫 11회 발생 시점",
+        bars(
+          [
+            ["입사한 해", a],
+            ["이듬해", 11 - a],
+          ],
+          day,
+        ),
+        "두 구간을 합치면 11일입니다. 이미 쓴 연차를 뺀 잔여일과는 다릅니다.",
+        "입사월 다음 달부터 그해 12월까지 매월 1일을 셉니다. 1년 근속 이후의 연차와 회사의 회계연도 조정분은 제외합니다.",
+      ];
+    },
+  },
+  "100-million": {
+    base: "현재 목돈과 월말 저축액에 같은 세후 이율을 적용합니다.",
+    fields: [
+      ["보유 자금", 0, 9000, 100, 0, "만 원"],
+      ["원래 목표 기간", 2, 10, 1, 5, "년"],
+      ["세후 연 이율", 0, 8, 0.1, 0, "%"],
+    ],
+    calc: ([p, t, r]) => {
+      const need = (years: number) =>
+        deposit(
+          Math.max(0, 1e8 - p * 1e4 * (1 + r / 1200) ** (years * 12)),
+          years * 12,
+          r,
+        );
+      const a = need(t),
+        b = need(t - 1);
+      return [
+        "1년 앞당기려면 매달 더 모을 금액",
+        w(b - a),
+        t - 1 + "년 동안 매달 " + w(b) + "을 모으는 계획입니다.",
+        "1억 원까지 기간별 저축 계획",
+        table(
+          ["기간", "월 저축액", "새로 넣는 원금"],
+          [t - 1, t, t + 1].map((y) => [
+            y === t - 1,
+            y + "년",
+            w(need(y)),
+            man(need(y) * 12 * y),
+          ]),
+        ),
+        "목돈만으로 목표에 도달하면 필요한 월 저축액을 0원으로 표시합니다.",
+        "월 저축액 비교",
+        bars(
+          [
+            ["기존", a],
+            ["1년 단축", b],
+          ],
+          w,
+        ),
+        "단축안은 연간 예산에서 " +
+          w((b - a) * 12) +
+          "을 추가로 확보해야 합니다.",
+        "1억 원에서 목돈의 만기 가치를 빼고 남은 금액을 월말 납입금의 미래가치 계수로 나눕니다. 연 이율을 12로 나눈 월복리이며 월 납입액은 원 단위로 올립니다.",
+      ];
+    },
+  },
   "commute-pay": {
     base: "현재 회사는 편도 30분, 주 5일 출근입니다. 두 회사 모두 주 40시간 근무하고 연 52주로 환산합니다. 복지와 상여의 차이는 없다고 가정합니다.",
     fields: [
