@@ -1,3 +1,4 @@
+import { evidence, reviewed } from "./evidence";
 import { readable } from "./reading";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -39,6 +40,8 @@ export function Article({ slug }: { slug: string }) {
   const p = getPost(slug);
   const [head, ...rows] = p.comparison;
   const url = SITE_URL + "/insights/" + p.slug;
+  const basis = evidence[slug];
+  const sources = [...(p.sources ?? []), ...(basis.references ?? [])];
   const figure = <Visual slug={slug} {...p.visual} />;
   const related = p.related.map(getPost);
   return (
@@ -78,6 +81,9 @@ export function Article({ slug }: { slug: string }) {
           <strong>{readable(p.answer)}</strong>
           <p>{readable(p.context)}</p>
         </div>
+        <p className={css.scope}>
+          {basis.scope} <a href="#basis">계산 근거 ↓</a>
+        </p>
         {slug === "2027" && (
           <nav className={css.jump} aria-label="본문 바로가기">
             <a href="#part-1">최저임금</a>
@@ -130,18 +136,36 @@ export function Article({ slug }: { slug: string }) {
           </small>
           <Scenario id={p.model} />
         </details>
-        {p.sources && (
-          <section>
-            <h2>참고 자료</h2>
-            {p.sources.map(([href, label]) => (
-              <p key={href}>
-                <a className={css.cta} href={href}>
-                  {label} ↗
-                </a>
+        <section id="basis" className={css.basis}>
+          <h2>계산 근거와 적용 범위</h2>
+          <p>{basis.formula}</p>
+          {sources.length > 0 && (
+            <ul>
+              {sources.map(([href, label]) => (
+                <li key={href}>
+                  <a href={href}>{label} ↗</a>
+                </li>
+              ))}
+            </ul>
+          )}
+          <small>
+            작성 · 몇이지?　기준일{" "}
+            <time dateTime={p.modified ?? p.date}>{p.modified ?? p.date}</time>
+            <br />
+            검토 · 몇이지? 자체 계산 검산 및 예시 조건 확인 (외부 전문가 감수
+            없음)
+          </small>
+          <details>
+            <summary>수정 이력</summary>
+            <p>{p.date} 처음 게시</p>
+            {p.date <= reviewed && (
+              <p>
+                {reviewed} 계산 기준과 적용 범위 보완, 직접 입력 및 금액 표시
+                개선
               </p>
-            ))}
-          </section>
-        )}
+            )}
+          </details>
+        </section>
         <section>
           <h2>관련 계산기로 이동</h2>
           <p>계산기는 기본값으로 열립니다. 비교할 조건을 직접 입력해 주세요.</p>

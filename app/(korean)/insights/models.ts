@@ -1,10 +1,11 @@
+import { formatMan } from "./money";
 const n = (v: number, d = 0) =>
     v.toLocaleString("ko-KR", {
       maximumFractionDigits: d,
       minimumFractionDigits: d,
     }),
   w = (v: number) => n(v) + "원",
-  man = (v: number) => n(v / 10000, 1) + "만 원";
+  man = (v: number) => formatMan(v / 10000);
 const table = (heads: string[], rows: [boolean, string, string, string][]) => ({
   heads,
   rows,
@@ -193,7 +194,7 @@ export const models: Record<string, Model> = {
       ["전세 추가비용 연간", 0, 100, 5, 30, "만 원"],
     ],
     calc: ([d, r, i, f]) => {
-      const a = ((d * i) / 100 + f) * 10000,
+      const a = Math.round(d * i * 100) + f * 10000,
         b = r * 120000;
       return [
         "전세와 월세 비용이 같아지는 연 금리",
@@ -412,47 +413,71 @@ export const models: Record<string, Model> = {
   "coupon-cap": {
     base: "같은 상품에 한 장만 쓸 수 있습니다. 할인율이 높은 쿠폰에만 한도가 있습니다.",
     fields: [
-      ["상품 금액", 10000, 500000, 1000, 100000, "원"],
+      ["상품 금액", 1, 500000, 1, 100000, "원"],
       ["한도 있는 쿠폰 할인율", 15, 40, 1, 20, "%"],
       ["최대 할인액", 1000, 30000, 500, 10000, "원"],
       ["무제한 쿠폰 할인율", 1, 14, 1, 12, "%"],
     ],
     calc: ([p, x, c, y]) => {
-      const a = Math.min((p * x) / 100, c),
-        b = (p * y) / 100;
+      // Compare in hundredths of a won so a boundary such as 83,334 is exact.
+      const left = Math.min(p * x, c * 100),
+        right = p * y,
+        a = left / 100,
+        b = right / 100;
+      const exact = (hundredths: number) =>
+        (hundredths / 100).toLocaleString("ko-KR", {
+          maximumFractionDigits: 2,
+        }) + "원";
+      const truncated = Math.floor(a) - Math.floor(b);
       return [
         "한도 없는 쿠폰이 처음 더 유리해지는 상품가",
         w(Math.floor((c * 100) / y) + 1),
-        a === b
-          ? "지금은 할인액이 같습니다."
+        left === right
+          ? "두 쿠폰의 할인액이 같습니다."
           : w(p) +
             " 상품에 " +
-            (a > b ? x : y) +
-            "% 쿠폰" +
-            "을 쓰면 " +
-            w(Math.abs(a - b)) +
+            (left > right ? x : y) +
+            "% 쿠폰을 쓰면 " +
+            exact(Math.abs(left - right)) +
             " 더 아낍니다.",
-        "쿠폰별 결제 예정액",
+        "원 미만까지 비교한 결제액",
         table(
           ["쿠폰", "할인액", "결제액"],
           [
-            [a >= b, "한도 적용", w(a), w(p - a)],
-            [b >= a, "무제한", w(b), w(p - b)],
+            [
+              left >= right,
+              x + "% 한도 적용",
+              exact(left),
+              exact(100 * p - left),
+            ],
+            [
+              right >= left,
+              y + "% 무제한",
+              exact(right),
+              exact(100 * p - right),
+            ],
           ],
         ),
-        "한도 있는 쿠폰은 상품가 " +
-          w(Math.ceil((c * 100) / x)) +
-          "부터 한도에 닿습니다.",
-        "실제 할인율",
+        "할인액의 원 미만을 버리면 " +
+          (truncated === 0
+            ? "두 쿠폰의 결제액이 같습니다."
+            : (truncated > 0 ? x : y) +
+              "% 쿠폰이 " +
+              w(Math.abs(truncated)) +
+              " 유리합니다.") +
+          " 이 방식에서는 " +
+          w(Math.ceil(((c + 1) * 100) / y)) +
+          "부터 무제한 쿠폰이 앞섭니다.",
+        "쿠폰별 할인액",
         bars(
           [
-            ["한도 적용", (a * 100) / p],
-            ["무제한", y],
+            ["한도 적용", left],
+            ["무제한", right],
           ],
-          (v) => n(v, 2) + "%",
+          exact,
         ),
         "한도에 닿은 뒤에는 상품을 더 담아도 한도 있는 쿠폰의 할인액이 늘지 않습니다.",
-        "한도 있는 쿠폰은 상품가 × 할인율과 한도 중 작은 값입니다. 무제한 쿠폰이 한도를 넘는 첫 정수 상품가를 구합니다. 할인액 절사, 최소 구매액, 배송비는 제외합니다.",
+        "한도 있는 쿠폰은 상품가 × 할인율과 한도 중 작은 값입니다. 무제한 쿠폰이 한도를 넘는 첫 정수 상품가를 구합니다. 원 미만을 버리면 한도보다 최소 1원 더 할인되는 첫 상품가를 구합니다. 최소 구매액과 배송비는 제외합니다.",
       ];
     },
   },
@@ -688,12 +713,14 @@ export const models: Record<string, Model> = {
         "납입 기간에 따라 달라지는 손익",
         table(
           ["기간", "세후 추가 이자", "비용 차감 후"],
-          [6, 12, 18, 24, 30, 36].map((k) => [
-            k === m,
-            k + "개월",
-            w(gain(p, k)),
-            w(gain(p, k) - c * k),
-          ]),
+          [...new Set([6, 12, 18, 24, 30, 36, m])]
+            .sort((a, b) => a - b)
+            .map((k) => [
+              k === m,
+              k + "개월",
+              w(gain(p, k)),
+              w(gain(p, k) - c * k),
+            ]),
         ),
         "첫 납입금에는 " +
           m +

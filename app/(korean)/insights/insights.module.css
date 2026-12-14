@@ -384,3 +384,61 @@
     letter-spacing: -0.045em;
   }
 }
+.fields > div {
+  min-width: 0;
+}
+.amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.amount input {
+  background: white;
+  border: 1px solid #889bb3;
+  padding: 6px 10px;
+  border-radius: 9px;
+  min-width: 0;
+  height: 44px;
+  font-size: 17px;
+  color: #154ebd;
+  cursor: text;
+  text-align: right;
+}
+.amount input:focus {
+  outline: 2px solid #154ebd;
+  outline-offset: 1px;
+}
+.amount input[aria-invalid="true"] {
+  border-color: #ae2833;
+}
+.amount span {
+  white-space: nowrap;
+}
+.hint {
+  font-size: 13px;
+  color: #475971;
+  font-weight: 500;
+}
+.hint[data-error="true"] {
+  color: #a32432;
+}
+.story .scope {
+  font-size: 15px;
+  line-height: 1.65;
+  margin-top: 12px;
+  color: #435772;
+}
+.story .basis {
+  padding: 14px 0;
+  border-block: 1px solid #cbd8e9;
+  font-size: 16px;
+}
+.basis ul {
+  list-style: disc;
+  padding-left: 22px;
+  margin: 12px 0;
+}
+.basis li {
+  margin: 8px 0;
+}

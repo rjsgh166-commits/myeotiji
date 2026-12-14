@@ -1,3 +1,4 @@
+import { formatMan } from "./money";
 import { readable } from "./reading";
 import css from "./visual.module.css";
 type Bar = [string, number, string];
@@ -67,6 +68,7 @@ function Lines({
   names,
   format,
   mark,
+  ticks,
   unit,
 }: {
   a: Point[];
@@ -74,13 +76,16 @@ function Lines({
   names: [string, string];
   format: (v: number) => string;
   mark: number;
+  ticks: number[];
   unit: string;
 }) {
   const points = [...a, ...b];
   const min = Math.min(...points.map((p) => p[0])),
     max = Math.max(...points.map((p) => p[0]));
-  const top = Math.max(...points.map((p) => p[1]));
-  const x = (v: number) => 50 + ((v - min) * 224) / (max - min),
+  const top = Math.max(...ticks);
+  const label = (v: number) =>
+    unit === "만 원" ? formatMan(v) : v.toLocaleString("ko-KR") + "원";
+  const x = (v: number) => 78 + ((v - min) * 218) / (max - min),
     y = (v: number) => 144 - (122 * v) / top;
   const colors = ["#1753bd", "#087468"];
   return (
@@ -94,24 +99,22 @@ function Lines({
       </div>
       <svg
         className={css.graph}
-        viewBox="0 0 314 180"
+        viewBox="0 0 340 180"
         role="img"
         aria-label={names
           .map(
             (name, i) =>
               name +
               " " +
-              [a, b][i]
-                .map(([t, v]) => format(t) + " " + Number(v.toFixed(2)) + unit)
-                .join(", "),
+              [a, b][i].map(([t, v]) => format(t) + " " + label(v)).join(", "),
           )
           .join(". ")}
       >
-        {[0, top / 2, top].map((v) => (
+        {ticks.map((v) => (
           <g key={v}>
-            <path d={`M50 ${y(v)}H274`} stroke="#dce5ef" />
-            <text x={44} y={y(v) + 4} textAnchor="end">
-              {Number(v.toFixed(2)).toLocaleString("ko-KR")}
+            <path d={`M78 ${y(v)}H296`} stroke="#dce5ef" />
+            <text x={71} y={y(v) + 4} textAnchor="end">
+              {label(v)}
             </text>
           </g>
         ))}
@@ -177,6 +180,7 @@ function Graphic({ slug }: { slug: string }) {
           ]}
           unit="만 원"
           format={(n) => n + "%"}
+          ticks={[0, 20, 40, 60, 80]}
           mark={4.6}
         />
       );
@@ -196,6 +200,7 @@ function Graphic({ slug }: { slug: string }) {
           ]}
           unit="만 원"
           format={(n) => n.toLocaleString("ko-KR") + "건"}
+          ticks={[0, 10, 20, 30, 40, 50]}
           mark={750}
         />
       );
@@ -212,6 +217,7 @@ function Graphic({ slug }: { slug: string }) {
             [0, 0],
             [12, 14400],
           ]}
+          ticks={[0, 5000, 10000, 15000]}
           mark={10000 / 1200}
           unit="원"
           format={(n) =>
@@ -234,6 +240,7 @@ function Graphic({ slug }: { slug: string }) {
             [4, 8000],
             [5, 10000],
           ]}
+          ticks={[0, 2500, 5000, 7500, 10000]}
           mark={4}
           unit="만 원"
           format={(n) => n + "년"}

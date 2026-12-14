@@ -74,7 +74,10 @@ for (const url of insights) {
   const related = new Set([...story.querySelectorAll('a[href^="/insights/"]')].map(a => 'https://myeotiji.kr' + a.getAttribute('href')));
   assert(related.size >= 2 && related.size <= 3 && !related.has(url), route);
   for (const link of related) assert(insights.includes(link), link);
-  assert(story.querySelector(':scope > details:not([open]) input[type="range"]'), route);
+  const tool = story.querySelector(':scope > details:not([open])');
+  const sliders = tool.querySelectorAll('input[type="range"]');
+  assert(sliders.length > 0 && sliders.length === tool.querySelectorAll('input[type="text"]').length, route);
+  assert(story.querySelector('#basis time') && story.querySelector('a[href="#basis"]'), route);
   dom.window.close();
   assert(article.includes('href="/insights"') && article.includes('rel="canonical" href="'+url+'"'),route);
   assert([...calculators].some(file => article.includes('href="/'+file.slice(0,-5)+'"')),route);

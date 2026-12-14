@@ -397,11 +397,11 @@ export const additions: Post[] = [
       "왼쪽에서 입사월을 찾고 가운데 열을 보세요. 맨 오른쪽은 이듬해 첫 입사 기념일 전에 추가되는 일수입니다.",
     sources: [
       [
-        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029727851",
+        "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792285",
         "근로기준법 제60조",
       ],
       [
-        "https://1350.moel.go.kr/rtmview.do?id=1000320464",
+        "https://1350.moel.go.kr/rtmview.do?id=1000326304",
         "고용노동부 1350 연차유급휴가 안내",
       ],
     ],
