@@ -17,7 +17,7 @@ export default function Scenario({ id }: { id: string }) {
       </div>
       <section>
         <div className={css.line}>
-          <h2>내 조건으로 비교하기</h2>
+          <h2>계산 조건</h2>
           <button onClick={() => set(defaults)}>초기화</button>
         </div>
         <p>{model.base}</p>

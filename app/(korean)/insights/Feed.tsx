@@ -175,7 +175,14 @@ function Cover({ art, badge }: Pick<Post, "art" | "badge">) {
     </svg>
   );
 }
-export default function Feed({ posts }: { posts: Post[] }) {
+export default function Feed({
+  posts,
+}: {
+  posts: Pick<
+    Post,
+    "slug" | "title" | "answer" | "date" | "art" | "badge" | "category"
+  >[];
+}) {
   const [filter, setFilter] = useState("전체");
   const categories = ["전체", ...new Set(posts.map((p) => p.category))];
   const visible = posts.filter(
@@ -207,7 +214,7 @@ export default function Feed({ posts }: { posts: Post[] }) {
                   <time dateTime={p.date}>{p.date.replaceAll("-", ". ")}</time>
                 </small>
                 <h2>{p.title}</h2>
-                <p>{p.intro}</p>
+                <p>{p.answer}</p>
                 <strong>분석 읽기 →</strong>
               </div>
             </Link>

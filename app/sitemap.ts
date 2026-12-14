@@ -98,7 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calorie-burn": "2026-12-14",
     "/dog-age": "2026-12-14",
     "/insights": posts[0].date,
-    ...Object.fromEntries(posts.map(post => ["/insights/" + post.slug, post.date])),
+    ...Object.fromEntries(posts.map(post => ["/insights/" + post.slug, post.modified ?? post.date])),
     "/annual-leave": "2026-12-14",
     "/weekly-pay": "2026-12-14",
     "/retirement": "2026-12-14",

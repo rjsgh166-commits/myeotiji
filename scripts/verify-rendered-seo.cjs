@@ -52,10 +52,24 @@ assert(insights.length >= 4);
 assert.equal(urls.length, 305 + insights.length);
 assert.equal(new Set(urls).size, urls.length);
 const hub = fs.readFileSync(path.join(output, 'insights.html'), 'utf8');
+const descriptions = new Set();
 for (const url of insights) {
   const route = new URL(url).pathname;
   assert(hub.includes('href="' + route + '"'), route);
   const article = fs.readFileSync(path.join(output, route.slice(1)+'.html'), 'utf8');
+  const dom = new JSDOM(article);
+  const doc = dom.window.document;
+  const description = doc.querySelector('meta[name="description"]').content.trim();
+  assert([...description].length > 70 && !descriptions.has(description), route + ': short or duplicate description');
+  descriptions.add(description);
+  assert.equal(doc.querySelector('meta[property="og:description"]').content, description, route);
+  assert.equal(doc.querySelector('meta[name="twitter:description"]').content, description, route);
+  assert.equal(doc.querySelectorAll('h1').length, 1, route);
+  const story = doc.querySelector('article');
+  assert.equal(JSON.parse(story.querySelector('script[type="application/ld+json"]').textContent).headline, story.querySelector('h1').textContent, route);
+  assert(story.querySelector(':scope > table tbody').rows.length >= 3, route);
+  assert(story.querySelector(':scope > details:not([open]) input[type="range"]'), route);
+  dom.window.close();
   assert(article.includes('href="/insights"') && article.includes('rel="canonical" href="'+url+'"'),route);
   assert([...calculators].some(file => article.includes('href="/'+file.slice(0,-5)+'"')),route);
 }

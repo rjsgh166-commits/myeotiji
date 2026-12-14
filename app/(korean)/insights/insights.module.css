@@ -73,8 +73,8 @@
   gap: 22px;
 }
 .feed article,
-.story section,
-.story details,
+.tool section,
+.tool details,
 .answer {
   border: 1px solid #dce5ef;
   background: white;
@@ -132,7 +132,8 @@
   color: #1454c4;
 }
 .story {
-  max-width: 760px;
+  max-width: 710px;
+  font-size: clamp(17px, 2vw, 18px);
   margin: auto;
 }
 .story h1 {
@@ -145,7 +146,7 @@
 .story details p {
   margin: 18px 0;
 }
-.story section,
+.tool section,
 .answer,
 .story details {
   padding: clamp(17px, 3vw, 28px);
@@ -256,5 +257,91 @@
   }
   .feed {
     gap: 16px;
+  }
+}
+.byline {
+  margin-top: 24px;
+}
+.story h1 {
+  margin: 9px 0 24px;
+  text-wrap: balance;
+  line-height: 1.34;
+}
+.verdict {
+  border-left: 4px solid #2563eb;
+  padding: 2px 0 2px clamp(14px, 3vw, 22px);
+  margin-bottom: 28px;
+}
+.verdict strong {
+  display: block;
+  font-size: clamp(21px, 3vw, 25px);
+  color: #1649a1;
+  letter-spacing: -0.035em;
+  line-height: 1.45;
+}
+.verdict p {
+  margin-top: 10px;
+}
+.story > section {
+  margin: 36px 0;
+}
+.story > section h2 {
+  font-size: clamp(21px, 3vw, 25px);
+  margin-bottom: 14px;
+}
+.story > table {
+  background: white;
+  font-size: clamp(14px, 2vw, 16px);
+  line-height: 1.55;
+}
+.story caption {
+  text-align: left;
+  color: #344965;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 8px 0 12px;
+}
+.story thead {
+  background: #e5edf9;
+}
+.story > table :is(td, th) {
+  padding: 14px clamp(5px, 1.5vw, 14px);
+}
+.story > table tbody th {
+  font-weight: 600;
+}
+.story .tool {
+  background: white;
+  border: 1px solid #cbdffb;
+  border-radius: 16px;
+  padding: 18px;
+  font-size: 16px;
+}
+.tool > summary {
+  color: #154ebd;
+  font-size: 18px;
+}
+.tool[open] > summary {
+  margin-bottom: 10px;
+}
+.tool section,
+.tool details {
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.tool .answer {
+  border-radius: 14px;
+}
+@media (max-width: 480px) {
+  .story .tool {
+    padding: 13px;
+  }
+  .story > table :is(th, td) {
+    letter-spacing: -0.035em;
+  }
+  .story h1 {
+    font-size: 26px;
   }
 }
