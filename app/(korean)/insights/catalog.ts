@@ -16,7 +16,13 @@ export type Post = {
   modified?: string;
   model: string;
   badge?: string;
-  related?: string;
+  related: [string, string];
+  visual: {
+    title: string;
+    note: string;
+    position: "early" | "middle" | "late";
+  };
+  takeaway: string;
   sources?: [string, string][];
   sections: { heading: string; paragraphs: string[] }[];
 };
@@ -66,7 +72,14 @@ const entries: Post[] = [
         ],
       },
     ],
-    related: "remote-work",
+    related: ["remote-work", "first-year-leave"],
+    visual: {
+      title: "일주일에 출퇴근에 쓰는 시간",
+      note: "왕복 2시간인 회사에서 재택을 하루 늘리면 한 주에 2시간을 돌려받습니다. 주 3일 출근해도 지금보다 이동이 한 시간 더 깁니다.",
+      position: "early",
+    },
+    takeaway:
+      "월 350만 원 제안이면 주 3일 출근까지는 지금의 시간당 보상을 지킬 수 있습니다. 주 4일이면 약 1만 3천 원 부족합니다.",
   },
   {
     slug: "loan-balance",
@@ -109,7 +122,14 @@ const entries: Post[] = [
         ],
       },
     ],
-    related: "annual-prepayment",
+    related: ["annual-prepayment", "rent-break-even"],
+    visual: {
+      title: "40년 대출에서 더 남은 원금의 구성",
+      note: "파란 부분은 매달 덜 낸 돈입니다. 초록 부분이 5년간 이자로 더 부담한 금액입니다.",
+      position: "middle",
+    },
+    takeaway:
+      "40년 대출의 월 납입액은 약 18만 원 적지만 이사할 때 갚아야 할 대출은 약 1,183만 원 더 많습니다.",
   },
   {
     slug: "bonus-interest",
@@ -155,7 +175,14 @@ const entries: Post[] = [
         ],
       },
     ],
-    related: "savings-pause",
+    related: ["savings-pause", "100-million"],
+    visual: {
+      title: "납입액별로 매달 더 써도 되는 한도",
+      note: "우대금리 1%p를 12개월간 모든 납입분에 적용한 예시입니다. 월 3천 원의 비용이 든다면 세 경우 중 월 100만 원을 넣을 때만 이익이 남습니다.",
+      position: "middle",
+    },
+    takeaway:
+      "같은 우대금리라도 비용이 월 2천 원에서 3천 원으로 늘면 1년 손익은 1만 2천 원 차이 납니다.",
   },
   {
     slug: "2027",
@@ -202,7 +229,14 @@ const entries: Post[] = [
         ],
       },
     ],
-    related: "2027-no-friday",
+    related: ["2027-no-friday", "first-year-leave"],
+    visual: {
+      title: "2027년 가구별 기준 중위소득 100%",
+      note: "본인 월급만으로 판단하기 전에 가구원 수부터 확인하세요. 예를 들어 2인 가구의 기준액은 1인 가구의 두 배보다 약 99만 원 낮습니다.",
+      position: "late",
+    },
+    takeaway:
+      "월급은 세전 기준으로 월 7만 9,420원, 열두 달이면 95만 3,040원 늘어납니다.",
     model: "household",
     sources: [
       [

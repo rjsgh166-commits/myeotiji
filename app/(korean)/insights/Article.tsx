@@ -1,6 +1,8 @@
+import { readable } from "./reading";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { posts } from "./catalog";
+import Visual from "./Visual";
 import Scenario from "./Scenario";
 import { SITE_URL, SITE_NAME } from "../../_lib/site";
 import css from "./insights.module.css";
@@ -37,9 +39,8 @@ export function Article({ slug }: { slug: string }) {
   const p = getPost(slug);
   const [head, ...rows] = p.comparison;
   const url = SITE_URL + "/insights/" + p.slug;
-  const next =
-    posts.find((item) => item.slug === p.related) ??
-    posts[(posts.indexOf(p) + 1) % posts.length];
+  const figure = <Visual slug={slug} {...p.visual} />;
+  const related = p.related.map(getPost);
   return (
     <main className={css.wrap}>
       <article className={css.story}>
@@ -74,10 +75,18 @@ export function Article({ slug }: { slug: string }) {
         </div>
         <h1>{p.title}</h1>
         <div className={css.verdict}>
-          <strong>{p.answer}</strong>
-          <p>{p.context}</p>
+          <strong>{readable(p.answer)}</strong>
+          <p>{readable(p.context)}</p>
         </div>
-        <p>{p.lead}</p>
+        {slug === "2027" && (
+          <nav className={css.jump} aria-label="본문 바로가기">
+            <a href="#part-1">최저임금</a>
+            <a href="#part-2">중위소득</a>
+            <a href="#faq">추석 연휴</a>
+          </nav>
+        )}
+        <p>{readable(p.lead)}</p>
+        {p.visual.position === "early" && figure}
         <table>
           <caption>{p.caption}</caption>
           <thead>
@@ -99,17 +108,20 @@ export function Article({ slug }: { slug: string }) {
             ))}
           </tbody>
         </table>
-        {p.sections.map(({ heading, paragraphs }) => (
-          <section key={heading}>
+        <p className={css.takeaway}>{readable(p.takeaway)}</p>
+        {p.visual.position === "middle" && figure}
+        {p.sections.map(({ heading, paragraphs }, i) => (
+          <section id={"part-" + (i + 1)} key={heading}>
             <h2>{heading}</h2>
             {paragraphs.map((text) => (
-              <p key={text}>{text}</p>
+              <p key={text}>{readable(text)}</p>
             ))}
           </section>
         ))}
-        <section>
+        {p.visual.position === "late" && figure}
+        <section id="faq">
           <h2>{p.faq[0]}</h2>
-          <p>{p.faq[1]}</p>
+          <p>{readable(p.faq[1])}</p>
         </section>
         <details className={css.tool}>
           <summary>내 조건으로 계산하기</summary>
@@ -139,9 +151,18 @@ export function Article({ slug }: { slug: string }) {
             </Link>
           ))}
         </section>
-        <Link href={"/insights/" + next.slug} className={css.cta}>
-          {p.related ? "관련 글" : "다음 글"}　{next.title} →
-        </Link>
+        <section>
+          <h2>함께 읽으면 좋은 글</h2>
+          {related.map((item) => (
+            <Link
+              key={item.slug}
+              href={"/insights/" + item.slug}
+              className={css.cta}
+            >
+              {item.title} →
+            </Link>
+          ))}
+        </section>
         <Link href="/insights">목록으로 돌아가기</Link>　
         <Link href="/contact">오류 제보</Link>
       </article>

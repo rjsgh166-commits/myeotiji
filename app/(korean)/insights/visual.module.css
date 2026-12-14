@@ -1,0 +1,148 @@
+.visual {
+  margin: 28px 0;
+  padding: clamp(14px, 3vw, 26px);
+  background: #fff;
+  border: 1px solid #dce5ef;
+  border-radius: 18px;
+  font-size: 16px;
+}
+.visual figcaption {
+  font-weight: 800;
+  font-size: 1.14em;
+  margin-bottom: 18px;
+  letter-spacing: -0.03em;
+}
+.visual > p {
+  font-size: 16px;
+  margin-top: 18px;
+  line-height: 1.65;
+}
+.row {
+  margin: 12px 0;
+}
+.row div,
+.split p {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.row span,
+.split div {
+  display: block;
+  background: #edf2fa;
+  height: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.row i,
+.split i {
+  display: block;
+  height: 100%;
+  background: #245bc3;
+}
+.row:last-of-type i {
+  background: #087468;
+}
+.split div {
+  height: 22px;
+  background: #087468;
+  margin: 12px 0;
+}
+.split p:first-of-type {
+  color: #1753bd;
+}
+.split p:last-of-type {
+  color: #087468;
+}
+.days,
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+.days span,
+.timeline span {
+  border-radius: 7px;
+  background: #f4f6fa;
+  padding: 6px 0;
+  font-weight: 700;
+}
+.days span[data-kind="연차"] {
+  background: #174fb4;
+  color: white;
+}
+.days span[data-kind="주말"],
+.days span[data-kind="추석"] {
+  background: #dbf5ee;
+  color: #085d54;
+}
+.days span[data-kind="출근"] {
+  background: #fff0db;
+  color: #88430b;
+}
+.days span small {
+  display: block;
+  color: inherit;
+  font-size: 12px;
+}
+.timeline {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.timeline span {
+  font-weight: 400;
+  background: #e8f1ff;
+  color: #17499d;
+  font-size: 14px;
+}
+.timeline b {
+  display: block;
+  font-size: 16px;
+}
+.timeline span[data-off="true"] {
+  background: #f0f2f6;
+  color: #465569;
+}
+.key {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 700;
+}
+.key span:before {
+  content: "";
+  display: inline-block;
+  width: 17px;
+  border-top: 3px solid;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.key span + span:before {
+  border-top-style: dashed;
+}
+.graph {
+  width: 100%;
+  max-width: 490px;
+  margin: auto;
+  display: block;
+  font:
+    14px Arial,
+    sans-serif;
+  fill: #344965;
+}
+@media (max-width: 380px) {
+  .visual {
+    padding: 12px;
+    font-size: 15px;
+  }
+  .key {
+    gap: 8px;
+  }
+  .timeline {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -345,3 +345,42 @@
     font-size: 26px;
   }
 }
+.story .takeaway {
+  margin: 12px 0 26px;
+  padding-left: 14px;
+  border-left: 3px solid #80a5ed;
+  color: #203d63;
+  font-size: 16px;
+  font-weight: 600;
+}
+.jump {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 16px;
+}
+.jump a {
+  padding: 8px 10px;
+  background: #e6efff;
+  border-radius: 8px;
+}
+.story section[id] {
+  scroll-margin-top: 70px;
+}
+.story :is(h1, h2, strong, caption) {
+  text-wrap: balance;
+}
+.story p {
+  text-wrap: pretty;
+}
+.story td,
+.story th {
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+@media (max-width: 380px) {
+  .story > table :is(td, th) {
+    padding: 11px 4px;
+    letter-spacing: -0.045em;
+  }
+}

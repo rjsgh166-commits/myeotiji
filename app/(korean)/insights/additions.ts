@@ -12,7 +12,13 @@ export const additions: Post[] = [
       ["holiday-tracker", "회사 휴무를 반영해 연휴 찾기"],
       ["days", "여행 기간 계산하기"],
     ],
-    related: "2027",
+    related: ["2027", "first-year-leave"],
+    visual: {
+      title: "2027년 9월 6일~19일",
+      note: "파란색 13일만 연차를 내면 11일부터 16일까지 이어집니다. 17일에 출근하고 18일부터 다시 주말입니다.",
+      position: "early",
+    },
+    takeaway: "같은 6일을 쉬려면 설에는 연차 이틀, 추석에는 하루가 필요합니다.",
     sources: [
       [
         "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431",
@@ -65,7 +71,14 @@ export const additions: Post[] = [
       ["rent-conversion", "전월세 보증금 환산하기"],
       ["loan", "대출 이자와 상환액 확인하기"],
     ],
-    related: "loan-balance",
+    related: ["loan-balance", "annual-prepayment"],
+    visual: {
+      title: "대출금리별 한 달 주거비 (만 원)",
+      note: "전세 비용이 월세 60만 원을 지나는 지점은 연 4.6%입니다. 금리가 1%p 오를 때마다 전세의 월 부담은 12만 5천 원씩 늘어납니다.",
+      position: "middle",
+    },
+    takeaway:
+      "4%에서 전세로 2년을 살면 180만 원을 아낍니다. 5%에서는 반대로 월세가 2년간 120만 원 저렴합니다.",
     sections: [
       {
         heading: "전세 2억 원과 보증금 5천만 원에 월 60만 원",
@@ -112,7 +125,14 @@ export const additions: Post[] = [
       ["goal-savings", "목표일까지 필요한 저축액 계산"],
       ["savings-interest", "적금 만기 이자 계산"],
     ],
-    related: "100-million",
+    related: ["100-million", "bonus-interest"],
+    visual: {
+      title: "1~3월을 쉬면 남은 저축 기회는 9번",
+      note: "4월부터 12월까지 월급날마다 한 번씩 모으는 일정입니다. 목표일을 다음 해 1월로 옮기면 열 번째 납입 기회가 생깁니다.",
+      position: "early",
+    },
+    takeaway:
+      "매달 20만 원을 더 넣을 수 있다면, 쉬었던 석 달 중 두 달을 따라잡을 수 있습니다.",
     sections: [
       {
         heading: "빠진 300만 원은 남은 아홉 번에 나눕니다",
@@ -158,7 +178,14 @@ export const additions: Post[] = [
       ["fee", "수수료 차감 후 정산액 계산"],
       ["discount", "판매가 할인 적용하기"],
     ],
-    related: "coupon-cap",
+    related: ["coupon-cap", "bonus-interest"],
+    visual: {
+      title: "주문 수에 따른 월 수수료 (만 원)",
+      note: "매출이 같을 때 정률제 비용은 35만 원으로 일정합니다. 건당 요금제는 주문 250건이 더 들어올 때마다 5만 원씩 늘어납니다.",
+      position: "middle",
+    },
+    takeaway:
+      "월 매출이 같아도 500건에서는 건당 요금제가 5만 원 저렴하고, 1,000건에서는 5만 원 더 비쌉니다.",
     sections: [
       {
         heading: "750건에서는 같고 751건부터 뒤집힙니다",
@@ -205,7 +232,14 @@ export const additions: Post[] = [
       ["salary", "연봉별 실수령액 계산"],
       ["job-change", "두 회사 근무 조건 비교"],
     ],
-    related: "commute-pay",
+    related: ["commute-pay", "savings-pause"],
+    visual: {
+      title: "재택근무로 아끼는 돈과 시간의 가치",
+      note: "월 예산을 짤 때 쓸 수 있는 금액은 월평균 2만 4천 원입니다. 나머지 108만 원은 통근에 쓰던 시간을 연간 금액으로 환산한 값입니다.",
+      position: "early",
+    },
+    takeaway:
+      "연 100만 원 인상안과 비교하면, 내 시간의 가치를 시간당 1만 원으로 잡을 때 두 선택의 차이는 연 8천 원입니다.",
     sections: [
       {
         heading: "연 100만 원 인상과 비교할 때 한 시간의 값",
@@ -224,9 +258,9 @@ export const additions: Post[] = [
     model: "remote-work",
     date: "2026-12-14",
     answer:
-      "시간까지 돈으로 환산하면 연 실수령액 약 137만 원 인상과 비슷합니다.",
+      "연 28만 8천 원과 72시간을 아낍니다. 시간까지 환산하면 약 137만 원입니다.",
     context:
-      "왕복 90분을 연 48회 아끼고 한 시간을 1만 5천 원으로 평가한 경우입니다. 하루 지출이 6천 원 줄면 실제로 지갑에 남는 돈은 연 28만 8천 원입니다.",
+      "왕복 90분, 하루 순절약액 6천 원, 연 48회 기준입니다. 아낀 한 시간을 1만 5천 원으로 본다면 연 실수령액이 136만 8천 원 늘어난 것과 비슷합니다.",
     lead: "재택근무가 가능한 회사와 연간 실수령액이 100만 원 더 많은 회사에서 제안을 받았다면 어떤 쪽을 고를까요? 집에서 일하는 날 돌려받는 90분을 어디에 쓸지 떠올려 보세요.",
     caption: "연간 72시간과 현금 28만 8천 원을 합친 가치",
     comparison: [
@@ -249,7 +283,14 @@ export const additions: Post[] = [
     intro:
       "주택담보대출 3억 원을 연 4%로 30년간 갚을 때 매년 300만 원 또는 500만 원을 중도상환하면 만기가 얼마나 앞당겨질까요? 원리금균등 월 납입액을 유지한 경우의 총이자와 필요한 월 예산을 비교합니다.",
     links: [["loan", "대출 상환 방식별 월 납입액 확인"]],
-    related: "loan-balance",
+    related: ["loan-balance", "rent-break-even"],
+    visual: {
+      title: "매년 갚는 목돈에 따른 완납 시점",
+      note: "막대 길이는 첫 납입부터 마지막 납입까지의 기간입니다. 매년 300만 원을 더 갚아도 7년 2개월을 앞당깁니다.",
+      position: "middle",
+    },
+    takeaway:
+      "추가 상환액을 연 300만 원에서 500만 원으로 올리면 3년 더 일찍 끝나고 이자는 약 2,306만 원 더 줄어듭니다.",
     sections: [
       {
         heading: "30년 만기가 19년 10개월이 되는 과정",
@@ -293,7 +334,14 @@ export const additions: Post[] = [
     intro:
       "최대 1만 원 할인되는 20% 쿠폰과 한도 없는 12% 쿠폰을 장바구니 금액별로 비교합니다. 할인 한도에 닿는 상품가와 쿠폰 선택이 바뀌는 가격, 원 미만 절사에 따른 차이를 확인하세요.",
     links: [["discount", "중복 할인과 최종 결제액 계산"]],
-    related: "order-fees",
+    related: ["order-fees", "bonus-interest"],
+    visual: {
+      title: "장바구니 금액에 따른 할인액 (원)",
+      note: "20% 쿠폰은 5만 원에서 할인액이 멈춥니다. 그 뒤로도 12% 쿠폰의 할인액은 상품을 1만 원 더 담을 때마다 1,200원씩 늘어납니다.",
+      position: "early",
+    },
+    takeaway:
+      "6만 원 장바구니에는 20% 쿠폰이 2,800원 유리하고, 10만 원 장바구니에는 12% 쿠폰이 2천 원 유리합니다.",
     sections: [
       {
         heading: "5만 원과 8만 3,334원이 다른 이유",
@@ -311,9 +359,9 @@ export const additions: Post[] = [
     ],
     model: "coupon-cap",
     date: "2026-12-14",
-    answer: "약 8만 3천 원을 넘기면 12% 쿠폰을 눈여겨보세요.",
+    answer: "상품가 83,334원부터 12% 쿠폰이 유리합니다.",
     context:
-      "할인액을 원 미만까지 비교하면 8만 3,334원부터 12% 쿠폰이 유리합니다. 10만 원을 결제할 때는 20% 쿠폰보다 2천 원 더 아낍니다.",
+      "원 미만까지 계산한 기준입니다. 할인액의 원 미만을 버리는 매장에서는 83,342원부터 12% 쿠폰이 앞섭니다. 10만 원을 결제할 때는 20% 쿠폰보다 2천 원 더 아낍니다.",
     lead: "장바구니에 5만 원짜리 상품을 담고 1만 원짜리를 더 담았습니다. 20% 쿠폰의 할인액이 그대로라면 바로 12%로 바꿔야 할까요? 6만 원에서는 아직 20%가 유리합니다.",
     caption: "같은 상품에 쿠폰 한 장만 쓸 때의 결제액",
     comparison: [
@@ -339,7 +387,14 @@ export const additions: Post[] = [
       ["annual-leave", "내 입사일로 연차 계산"],
       ["days", "입사일부터 재직 기간 확인"],
     ],
-    related: "2027-no-friday",
+    related: ["2027-no-friday", "2027"],
+    visual: {
+      title: "7월 1일 입사자의 연말까지 누적 연차",
+      note: "매달 1일에 확인한 누적 일수입니다. 7월 개근분은 8월 1일에, 12월 개근분은 다음 해 1월 1일에 생깁니다.",
+      position: "middle",
+    },
+    takeaway:
+      "왼쪽에서 입사월을 찾고 가운데 열을 보세요. 맨 오른쪽은 이듬해 첫 입사 기념일 전에 추가되는 일수입니다.",
     sources: [
       [
         "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029727851",
@@ -372,12 +427,14 @@ export const additions: Post[] = [
     context:
       "한 달씩 개근하고 다음 달 1일에도 재직한다면 1월 입사는 연말까지 11일, 7월 입사는 5일, 12월 입사는 0일이 발생합니다. 사용한 연차는 따로 빼세요.",
     lead: "7월부터 12월까지 여섯 달을 다녔는데 연차가 다섯 번만 생겼다면, 출근한 달과 연차가 생긴 달을 달력에 따로 표시해 보세요.",
-    caption: "입사 후 첫 1년 동안 월별로 발생하는 연차",
+    caption: "입사월별 연차 누계와 이듬해 추가 발생분",
     comparison: [
       ["입사일", "그해 말까지", "이듬해 추가"],
-      ["1월 1일", "11일", "0일"],
-      ["7월 1일", "5일", "6일"],
-      ["12월 1일", "0일", "11일"],
+      ...Array.from({ length: 12 }, (_, i): [string, string, string] => [
+        i + 1 + "월 1일",
+        11 - i + "일",
+        i + "일",
+      ]),
     ],
     faq: [
       "한 달 중간에 입사했다면 언제 첫 연차가 생기나요?",
@@ -396,7 +453,14 @@ export const additions: Post[] = [
       ["goal-savings", "다른 목표 금액으로 계산"],
       ["compound", "복리로 목돈 증가분 확인"],
     ],
-    related: "savings-pause",
+    related: ["savings-pause", "bonus-interest"],
+    visual: {
+      title: "이자 없이 매달 모은 누적 금액 (만 원)",
+      note: "저축을 시작한 지 4년째에 두 계획의 차이는 2천만 원입니다. 5년 계획의 마지막 열두 달에 모을 돈을 앞선 48개월에 나눠 넣는 셈입니다.",
+      position: "middle",
+    },
+    takeaway:
+      "시작할 때 목돈이 480만 원 더 있으면 4년간 매달 필요한 금액이 10만 원씩 줄어듭니다.",
     sections: [
       {
         heading: "기간을 20% 줄이면 월 저축액은 25% 증가",

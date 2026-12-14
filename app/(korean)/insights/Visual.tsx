@@ -1,0 +1,330 @@
+import { readable } from "./reading";
+import css from "./visual.module.css";
+type Bar = [string, number, string];
+function Bars({ rows }: { rows: Bar[] }) {
+  const max = Math.max(...rows.map((row) => row[1]));
+  return rows.map(([label, value, text]) => (
+    <div className={css.row} key={label}>
+      <div>
+        {label}
+        <b>{readable(text)}</b>
+      </div>
+      <span aria-hidden="true">
+        <i style={{ width: (value / max) * 100 + "%" }} />
+      </span>
+    </div>
+  ));
+}
+function Calendar() {
+  return (
+    <>
+      <div className={css.days}>
+        {Array.from("월화수목금토일", (day) => (
+          <b key={day}>{day}</b>
+        ))}
+        {Array.from({ length: 14 }, (_, i) => {
+          const d = i + 6;
+          const label =
+            d === 13
+              ? "연차"
+              : d >= 14 && d <= 16
+                ? "추석"
+                : d === 17
+                  ? "출근"
+                  : i % 7 >= 5
+                    ? "주말"
+                    : "";
+          return (
+            <span key={d} data-kind={label}>
+              {d}
+              <small>{label}</small>
+            </span>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+function Timeline({ leave = false }: { leave?: boolean }) {
+  const labels = leave
+    ? ["입사", "1일", "2일", "3일", "4일", "5일"]
+    : Array.from({ length: 12 }, (_, i) => (i < 3 ? "휴식" : i - 2 + "회"));
+  return (
+    <div className={css.timeline}>
+      {labels.map((label, i) => (
+        <span key={i} data-off={leave ? i === 0 : i < 3}>
+          {leave ? i + 7 + "월" : i + 1 + "월"}
+          <b>{label}</b>
+        </span>
+      ))}
+    </div>
+  );
+}
+type Point = [number, number];
+function Lines({
+  a,
+  b,
+  names,
+  format,
+  mark,
+  unit,
+}: {
+  a: Point[];
+  b: Point[];
+  names: [string, string];
+  format: (v: number) => string;
+  mark: number;
+  unit: string;
+}) {
+  const points = [...a, ...b];
+  const min = Math.min(...points.map((p) => p[0])),
+    max = Math.max(...points.map((p) => p[0]));
+  const top = Math.max(...points.map((p) => p[1]));
+  const x = (v: number) => 50 + ((v - min) * 224) / (max - min),
+    y = (v: number) => 144 - (122 * v) / top;
+  const colors = ["#1753bd", "#087468"];
+  return (
+    <>
+      <div className={css.key}>
+        {names.map((name, i) => (
+          <span style={{ color: colors[i] }} key={name}>
+            {name}
+          </span>
+        ))}
+      </div>
+      <svg
+        className={css.graph}
+        viewBox="0 0 314 180"
+        role="img"
+        aria-label={names
+          .map(
+            (name, i) =>
+              name +
+              " " +
+              [a, b][i]
+                .map(([t, v]) => format(t) + " " + Number(v.toFixed(2)) + unit)
+                .join(", "),
+          )
+          .join(". ")}
+      >
+        {[0, top / 2, top].map((v) => (
+          <g key={v}>
+            <path d={`M50 ${y(v)}H274`} stroke="#dce5ef" />
+            <text x={44} y={y(v) + 4} textAnchor="end">
+              {Number(v.toFixed(2)).toLocaleString("ko-KR")}
+            </text>
+          </g>
+        ))}
+        <path d={`M${x(mark)} 14V144`} stroke="#68809c" strokeDasharray="3 3" />
+        {[a, b].map((list, i) => (
+          <g key={i}>
+            <polyline
+              points={list.map(([t, v]) => x(t) + "," + y(v)).join(" ")}
+              stroke={colors[i]}
+              strokeWidth="3"
+              strokeDasharray={i ? "7 4" : undefined}
+              fill="none"
+            />
+            {list.map(([t, v]) => (
+              <circle
+                key={t}
+                cx={x(t)}
+                cy={y(v)}
+                r="3.6"
+                stroke={colors[i]}
+                strokeWidth={2}
+                fill="white"
+              />
+            ))}
+          </g>
+        ))}
+        {[min, mark, max].map((v) => (
+          <text
+            key={v}
+            x={x(v)}
+            y="166"
+            textAnchor="middle"
+            fontWeight={v === mark ? 800 : 500}
+          >
+            {format(v)}
+          </text>
+        ))}
+      </svg>
+    </>
+  );
+}
+function Graphic({ slug }: { slug: string }) {
+  switch (slug) {
+    case "2027-no-friday":
+      return <Calendar />;
+    case "first-year-leave":
+      return <Timeline leave />;
+    case "savings-pause":
+      return <Timeline />;
+    case "rent-break-even":
+      return (
+        <Lines
+          names={["전세 월비용", "월세"]}
+          a={[
+            [3, 40],
+            [4.6, 60],
+            [6, 77.5],
+          ]}
+          b={[
+            [3, 60],
+            [4.6, 60],
+            [6, 60],
+          ]}
+          unit="만 원"
+          format={(n) => n + "%"}
+          mark={4.6}
+        />
+      );
+    case "order-fees":
+      return (
+        <Lines
+          names={["2% + 건당 200원", "3.5% 정률"]}
+          a={[
+            [100, 22],
+            [750, 35],
+            [1200, 44],
+          ]}
+          b={[
+            [100, 35],
+            [750, 35],
+            [1200, 35],
+          ]}
+          unit="만 원"
+          format={(n) => n.toLocaleString("ko-KR") + "건"}
+          mark={750}
+        />
+      );
+    case "coupon-cap":
+      return (
+        <Lines
+          names={["20% · 최대 1만 원", "12% · 한도 없음"]}
+          a={[
+            [0, 0],
+            [5, 10000],
+            [12, 10000],
+          ]}
+          b={[
+            [0, 0],
+            [12, 14400],
+          ]}
+          mark={10000 / 1200}
+          unit="원"
+          format={(n) =>
+            n === 0 ? "0원" : n === 12 ? "12만 원" : "약 8.3만 원"
+          }
+        />
+      );
+    case "100-million":
+      return (
+        <Lines
+          names={["4년 계획", "5년 계획"]}
+          a={[
+            [0, 0],
+            [2, 5000],
+            [4, 10000],
+          ]}
+          b={[
+            [0, 0],
+            [2, 4000],
+            [4, 8000],
+            [5, 10000],
+          ]}
+          mark={4}
+          unit="만 원"
+          format={(n) => n + "년"}
+        />
+      );
+    case "annual-prepayment":
+      return (
+        <Bars
+          rows={[
+            ["추가 상환 없음", 360, "30년"],
+            ["매년 300만 원", 274, "22년 10개월"],
+            ["매년 500만 원", 238, "19년 10개월"],
+          ]}
+        />
+      );
+    case "remote-work":
+      return (
+        <Bars
+          rows={[
+            ["실제 지출 감소", 28.8, "28만 8천 원"],
+            ["시간 가치만", 108, "108만 원"],
+            ["두 효과의 합계", 136.8, "136만 8천 원"],
+          ]}
+        />
+      );
+    case "commute-pay":
+      return (
+        <Bars
+          rows={[
+            ["현재 주 5일", 5, "5시간"],
+            ["이직 후 주 3일", 6, "6시간"],
+            ["이직 후 주 4일", 8, "8시간"],
+            ["이직 후 주 5일", 10, "10시간"],
+          ]}
+        />
+      );
+    case "loan-balance":
+      return (
+        <div className={css.split}>
+          <b>남은 원금 차이 약 1,183만 원</b>
+          <div aria-hidden="true">
+            <i style={{ width: (1071 / 1183) * 100 + "%" }} />
+          </div>
+          <p>
+            월 납입 차액의 합계 <b>약 1,071만 원</b>
+          </p>
+          <p>
+            추가로 낸 이자 <b>약 112만 원</b>
+          </p>
+        </div>
+      );
+    case "bonus-interest":
+      return (
+        <Bars
+          rows={[
+            ["월 20만 원 납입", 916, "916원"],
+            ["월 50만 원 납입", 2291, "2,291원"],
+            ["월 100만 원 납입", 4582, "4,582원"],
+          ]}
+        />
+      );
+    case "2027":
+      return (
+        <Bars
+          rows={[
+            2736042, 4480645, 5718091, 6929885, 8063019, 9129201, 10152665,
+          ].map((v, i) => [
+            i + 1 + "인 가구",
+            v,
+            v.toLocaleString("ko-KR") + "원",
+          ])}
+        />
+      );
+    default:
+      throw new Error("Missing article graphic: " + slug);
+  }
+}
+export default function Visual({
+  slug,
+  title,
+  note,
+}: {
+  slug: string;
+  title: string;
+  note: string;
+}) {
+  return (
+    <figure className={css.visual}>
+      <figcaption>{title}</figcaption>
+      <Graphic slug={slug} />
+      <p>{readable(note)}</p>
+    </figure>
+  );
+}

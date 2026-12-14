@@ -67,7 +67,13 @@ for (const url of insights) {
   assert.equal(doc.querySelectorAll('h1').length, 1, route);
   const story = doc.querySelector('article');
   assert.equal(JSON.parse(story.querySelector('script[type="application/ld+json"]').textContent).headline, story.querySelector('h1').textContent, route);
-  assert(story.querySelector(':scope > table tbody').rows.length >= 3, route);
+  const comparison = story.querySelector(':scope > table');
+  assert(comparison.tBodies[0].rows.length >= 3, route);
+  assert(comparison.nextElementSibling.matches('p'), route);
+  assert(story.querySelector(':scope > figure figcaption'), route);
+  const related = new Set([...story.querySelectorAll('a[href^="/insights/"]')].map(a => 'https://myeotiji.kr' + a.getAttribute('href')));
+  assert(related.size >= 2 && related.size <= 3 && !related.has(url), route);
+  for (const link of related) assert(insights.includes(link), link);
   assert(story.querySelector(':scope > details:not([open]) input[type="range"]'), route);
   dom.window.close();
   assert(article.includes('href="/insights"') && article.includes('rel="canonical" href="'+url+'"'),route);
