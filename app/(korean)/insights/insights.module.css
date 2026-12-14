@@ -1,0 +1,256 @@
+.wrap {
+  max-width: 1080px;
+  margin: auto;
+  padding: 36px 22px 80px;
+  color: #142640;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+.wrap h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.05em;
+  margin: 30px 0 12px;
+}
+.wrap p {
+  color: #485d74;
+  line-height: 1.8;
+}
+.wrap a {
+  font-weight: 700;
+  color: #154ebd;
+}
+.wrap small {
+  color: #526683;
+  font-size: 14px;
+  font-weight: 600;
+}
+.wrap h2 {
+  font-size: 21px;
+  line-height: 1.45;
+  color: #12233d;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+}
+.tabs,
+.line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: space-between;
+}
+.tabs {
+  justify-content: flex-start;
+  margin: 30px 0 20px;
+}
+.tabs span {
+  margin-left: auto;
+  color: #536882;
+  font-size: 14px;
+}
+.wrap button {
+  border-radius: 30px;
+  background: white;
+  font-size: 14px;
+  padding: 10px 17px;
+  border: 1px solid #d8e1ed;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tabs button[aria-pressed="true"] {
+  color: white;
+  background: #164fc0;
+  border-color: #164fc0;
+}
+.feed {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.feed article,
+.story section,
+.story details,
+.answer {
+  border: 1px solid #dce5ef;
+  background: white;
+  border-radius: 23px;
+  overflow: hidden;
+}
+.feed a {
+  display: block;
+  height: 100%;
+  outline-offset: -4px;
+}
+.cover {
+  width: 100%;
+  height: 165px;
+  background: #edf3fd;
+}
+.card .cover {
+  height: auto;
+  display: block;
+}
+.copy {
+  padding: 22px;
+}
+.copy p {
+  font-size: 15px;
+  font-weight: 400;
+}
+.copy strong {
+  display: block;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.lead {
+  grid-column: 1/-1;
+}
+.lead a {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+}
+.lead .cover {
+  grid-column: 2;
+  grid-row: 1;
+  height: 100%;
+  background: #c4e2ff;
+}
+.lead .copy {
+  padding: 36px;
+}
+.lead h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.3;
+}
+.feed a:hover h2 {
+  color: #1454c4;
+}
+.story {
+  max-width: 760px;
+  margin: auto;
+}
+.story h1 {
+  font-size: clamp(28px, 4vw, 39px);
+}
+.story > p,
+.story details p {
+  margin: 18px 0;
+}
+.story section,
+.answer,
+.story details {
+  padding: clamp(17px, 3vw, 28px);
+  margin: 20px 0;
+}
+.answer {
+  background: #102d54;
+  color: #f2f7ff;
+}
+.answer strong {
+  display: block;
+  font-size: clamp(28px, 5vw, 40px);
+  color: #8bf1da;
+  margin: 6px 0;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 30px;
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.fields input {
+  width: 100%;
+  height: 34px;
+  accent-color: #205bce;
+  cursor: pointer;
+}
+.fields output {
+  color: #1550be;
+}
+.story table {
+  width: 100%;
+  text-align: right;
+  font-size: 15px;
+  margin: 18px 0;
+}
+.story :is(th, td) {
+  padding: 10px 4px;
+  border-bottom: 1px solid #e4ebf4;
+}
+.story :is(th, td):first-child {
+  text-align: left;
+}
+.on {
+  background: #e1f5f0;
+  color: #075e55;
+  font-weight: bold;
+}
+.note,
+.cta {
+  padding: 15px;
+  background: #eff5ff;
+  border-radius: 12px;
+}
+.cta {
+  display: block;
+  margin: 12px 0;
+}
+.cta:hover {
+  background: #dfeaff;
+}
+.bar {
+  height: 11px;
+  background: #edf3f9;
+  border-radius: 9px;
+  margin: 5px 0 18px;
+}
+.bar div {
+  height: 100%;
+  border-radius: 9px;
+  background: #167b75;
+}
+.story summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .wrap {
+    padding: 22px 15px 60px;
+  }
+  .feed,
+  .fields,
+  .lead a {
+    grid-template-columns: 1fr;
+  }
+  .lead .cover {
+    grid-column: 1;
+    height: auto;
+  }
+  .lead .copy,
+  .copy {
+    padding: 20px;
+  }
+  .tabs {
+    gap: 4px;
+  }
+  .tabs button {
+    padding: 10px 12px;
+  }
+  .story table {
+    font-size: 13px;
+  }
+  .story :is(th, td) {
+    padding: 9px 2px;
+  }
+  .feed {
+    gap: 16px;
+  }
+}

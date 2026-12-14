@@ -47,7 +47,18 @@ for (const [file, expected] of Object.entries(baseline)) {
 }
 const sitemap = fs.readFileSync(path.join(output, 'sitemap.xml.body'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-assert.equal(urls.length, 305); assert.equal(new Set(urls).size, 305);
+const insights = urls.filter(url => new URL(url).pathname.startsWith('/insights/'));
+assert(insights.length >= 4);
+assert.equal(urls.length, 305 + insights.length);
+assert.equal(new Set(urls).size, urls.length);
+const hub = fs.readFileSync(path.join(output, 'insights.html'), 'utf8');
+for (const url of insights) {
+  const route = new URL(url).pathname;
+  assert(hub.includes('href="' + route + '"'), route);
+  const article = fs.readFileSync(path.join(output, route.slice(1)+'.html'), 'utf8');
+  assert(article.includes('href="/insights"') && article.includes('rel="canonical" href="'+url+'"'),route);
+  assert([...calculators].some(file => article.includes('href="/'+file.slice(0,-5)+'"')),route);
+}
 let international = 0;
 for (const url of urls) {
   const pathname = new URL(url).pathname;

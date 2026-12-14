@@ -1,3 +1,4 @@
+import { posts } from "./(korean)/insights/catalog";
 import type { MetadataRoute } from "next";
 import { COUNTRY_TOOLS } from "./_lib/countryTools";
 
@@ -37,7 +38,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/holiday-tracker/2027/may",
     "/holiday-tracker/2027/october",
     "/situations",
-    "/insights/2027",
+    "/insights",
+    ...posts.map(post => "/insights/" + post.slug),
     "/due-date",
     "/discount",
     "/unit-converter",
@@ -95,6 +97,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/unit-converter": "2026-12-14",
     "/calorie-burn": "2026-12-14",
     "/dog-age": "2026-12-14",
+    "/insights": posts[0].date,
+    ...Object.fromEntries(posts.map(post => ["/insights/" + post.slug, post.date])),
     "/annual-leave": "2026-12-14",
     "/weekly-pay": "2026-12-14",
     "/retirement": "2026-12-14",

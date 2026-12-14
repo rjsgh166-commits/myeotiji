@@ -38,6 +38,7 @@ export default function Insight2027Page() {
           ← 몇이지? 홈
         </Link>
 
+        <Link href="/insights" className="ml-4 text-sm font-bold text-blue-700">생활 분석 전체 글 →</Link>
         <header className="mt-7 max-w-3xl">
           <div className="inline-flex rounded-full bg-blue-100 px-3 py-1 text-xs font-black text-blue-700">최종 확인 2026.09.04</div>
           <p className="mt-5 text-sm font-black text-blue-600">MYEOTIJI DATA · 2027</p>
