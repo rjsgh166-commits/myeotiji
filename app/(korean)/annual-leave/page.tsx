@@ -58,8 +58,9 @@ export default function AnnualLeavePage() {
               <span className="text-sm font-bold">입사일</span>
               <input
                 type="date"
+                max="9999-12-31"
                 value={hireDate}
-                onChange={(e) => {setHireDate(e.target.value); setActual(""); setUsed("0");}}
+                onChange={(e) => {if (e.target.value.length > 10) return; setHireDate(e.target.value); setActual(""); setUsed("0");}}
                 className="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3.5 text-base outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
               />
             </label>
@@ -68,8 +69,9 @@ export default function AnnualLeavePage() {
               <span className="text-sm font-bold">계산 기준일</span>
               <input
                 type="date"
+                max="9999-12-31"
                 value={referenceDate}
-                onChange={(e) => setReferenceDate(e.target.value)}
+                onChange={(e) => { if (e.target.value.length <= 10) setReferenceDate(e.target.value); }}
                 className="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3.5 text-base outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
               />
             </label>
