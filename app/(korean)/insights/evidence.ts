@@ -10,6 +10,11 @@ const saving: Source = [
 ];
 export const reviewed = "2026-12-14";
 export const evidence: Record<string, Evidence> = {
+  "salary-raise-5":{
+    scope:"고정급을 12개월로 나눕니다. 공제 증가액은 가정값이며 보험료와 세금을 자동 산정하지 않습니다.",
+    formula:"월 실수령 증가액 = 기존 연봉 × 인상률 ÷ 12 − 월 공제 증가액. 원 단위로 반올림합니다. 표의 세 경우는 월 증가액을 12배 한 값과 연 인상액에서 추가 공제 12개월분을 뺀 값을 대조했습니다. 공제액이 감소하는 경우는 입력 범위에서 제외했습니다.",
+    references:[["https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7862&mi=6426","국세청 근로소득 간이세액표와 원천징수 비율 선택 (2026-12-15 확인)"]]
+  },
   "annual-prepayment": {
     scope:
       "고정금리 원리금균등 대출에서 월 납입액을 유지하고 만기를 줄이는 예시입니다. 중도상환수수료는 제외했습니다.",

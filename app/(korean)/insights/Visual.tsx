@@ -158,6 +158,12 @@ function Lines({
 }
 function Graphic({ slug }: { slug: string }) {
   switch (slug) {
+    case "salary-raise-5":
+      return <>{[2,4,6].map(d=><div key={d} style={{marginBlock:14}}>
+        공제 {d}만 원 · <b>입금 증가 {20-d}만 원</b>
+        <div aria-hidden="true" style={{display:"flex",gap:2,marginTop:5}}>
+          {Array.from({length:10},(_,i)=><span key={i} style={{flex:1,height:18,background:i<d/2?"repeating-linear-gradient(135deg,#dbeafe 0 4px,#475569 4px 6px)":"#164e85"}}/>)}
+        </div></div>)}</>;
     case "2027-no-friday":
       return <Calendar />;
     case "first-year-leave":
