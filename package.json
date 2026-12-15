@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "test:calculations": "node scripts/verify-calculations.cjs",
+    "build": "npm run test:calculations && next build",
     "start": "next start",
     "lint": "eslint",
     "test:country": "node scripts/verify-country-calculators.cjs",

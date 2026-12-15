@@ -27,7 +27,7 @@ function bodyText(source) {
   }
   source = source.replace(/<nav\b[^>]*data-mobile-ui="calculator-nav"[^>]*>[\s\S]*?<\/nav>/g, '');
   // New contextual navigation and share controls are checked separately.
-  source = source.replace(/<section data-(?:related-insights|result-share|article-share|widget-link)=""[\s\S]*?<\/section>/g, '');
+  source = source.replace(/<section data-(?:related-insights|result-share|article-share|widget-link|check-log|leave-tools|fee-tools|operator|review-process)=""[\s\S]*?<\/section>/g, '');
   const body = source.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1]
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ');
   decoder.innerHTML = body;
@@ -45,6 +45,10 @@ for (const [file, expected] of Object.entries(baseline)) {
     normalizedHead = normalizedHead.replace(replacement.current, replacement.baseline);
   }
   assert.equal(hash(normalizedHead), expected.head, `${file}: Korean metadata changed`);
+  for (const [name, marker] of Object.entries({"annual-leave.html":"leave-tools","fee.html":"fee-tools","about.html":"operator","guides/editorial-policy.html":"review-process"})) {
+    if (file===name) assert.ok(source.includes("data-"+marker+"="),file+" missing "+marker);
+  }
+  if(source.includes("data-worked-example=")) assert.ok(source.includes("data-check-log="),file+" missing verification");
   assert.equal(hash(bodyText(source)), expected.body, `${file}: Korean content changed`);
   assert(source.includes('<html lang="ko"'), `${file}: Korean document language changed`);
 }

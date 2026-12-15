@@ -1,23 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import RelatedCalculators from "../../_components/RelatedCalculators";
-import {
-  addMonths,
-  addYears,
-  calendarDiff,
-  formatKoreanDate,
-  fullMonthsBetween,
-  fullYearsBetween,
-  parseISODate,
-  todayParts,
-  toUtcMs,
-} from "../../_lib/dateUtils";
+import { formatKoreanDate, todayParts } from "../../_lib/dateUtils";
+import { entitlement, fiscalGrant, balance } from "../../_lib/leave";
 
-function annualDaysForCompletedYears(years: number) {
-  if (years < 1) return 0;
-  return Math.min(25, 15 + Math.floor((years - 1) / 2));
+function field(label:string, value:string, set:(v:string)=>void, step="1", hint="") {
+  return <label className="block text-sm font-semibold">{label}
+    <input type="number" min="0" step={step} value={value} placeholder={hint}
+      onChange={e=>set(e.target.value)}
+      className="mt-2 block w-full rounded-xl border border-gray-300 bg-white p-3 text-base text-gray-900" />
+  </label>;
 }
 
 export default function AnnualLeavePage() {
@@ -26,58 +20,20 @@ export default function AnnualLeavePage() {
 
   const [hireDate, setHireDate] = useState("");
   const [referenceDate, setReferenceDate] = useState(todayValue);
+  useEffect(() => {
+    const now = new Date();
+    setReferenceDate([now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-"));
+  }, []);
   const [attendance80, setAttendance80] = useState(true);
 
-  const result = useMemo(() => {
-    const hire = parseISODate(hireDate);
-    const reference = parseISODate(referenceDate);
-
-    if (!hire || !reference || toUtcMs(hire) > toUtcMs(reference)) return null;
-
-    const service = calendarDiff(hire, reference);
-    const completedYears = fullYearsBetween(hire, reference);
-    const completedMonths = fullMonthsBetween(hire, reference);
-
-    if (completedYears < 1) {
-      const generated = Math.min(11, completedMonths);
-      const nextAccrual =
-        generated < 11 ? addMonths(hire, generated + 1) : addYears(hire, 1);
-
-      return {
-        service,
-        current: generated,
-        secondary: Math.max(0, 11 - generated),
-        secondaryLabel: "첫 1년 내 추가 발생 가능",
-        type: "monthly" as const,
-        nextDate: nextAccrual,
-        completedYears,
-      };
-    }
-
-    if (!attendance80) {
-      return {
-        service,
-        current: null,
-        secondary: null,
-        secondaryLabel: "",
-        type: "lowAttendance" as const,
-        nextDate: addYears(hire, completedYears + 1),
-        completedYears,
-      };
-    }
-
-    const current = annualDaysForCompletedYears(completedYears);
-
-    return {
-      service,
-      current,
-      secondary: Math.max(0, current - 15),
-      secondaryLabel: "장기근속 가산분",
-      type: "annual" as const,
-      nextDate: addYears(hire, completedYears + 1),
-      completedYears,
-    };
-  }, [hireDate, referenceDate, attendance80]);
+  const result = useMemo(()=>entitlement(hireDate,referenceDate,attendance80),[hireDate,referenceDate,attendance80]);
+  const [fiscal,setFiscal] = useState(false);
+  const [actual,setActual] = useState("");
+  const [used,setUsed] = useState("0");
+  const [wage,setWage] = useState("");
+  const estimate = fiscal ? fiscalGrant(hireDate,referenceDate,attendance80) : result?.current ?? null;
+  const grant = actual === "" ? estimate : Number(actual);
+  const left = result && used !== "" && [actual,used].every(x=>/^\d*(\.\d{1,2})?$/.test(x)) ? balance(grant,Number(used),Number(wage)) : null;
 
   return (
     <main className="min-h-screen bg-[#f7f8fa] px-5 py-10 text-[#191f28]">
@@ -103,7 +59,7 @@ export default function AnnualLeavePage() {
               <input
                 type="date"
                 value={hireDate}
-                onChange={(e) => setHireDate(e.target.value)}
+                onChange={(e) => {setHireDate(e.target.value); setActual(""); setUsed("0");}}
                 className="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3.5 text-base outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-50"
               />
             </label>
@@ -186,6 +142,31 @@ export default function AnnualLeavePage() {
             <p>• 상시근로자 5인 이상, 주 15시간 이상 사업장 기준이며 회사가 회계연도 기준으로 운영하면 실제 부여 방식은 달라질 수 있습니다.</p>
             <p>• 계산 결과는 입사일 기준 법정 발생 구조를 보여주며, 이미 사용한 연차·소멸한 연차는 별도로 반영하지 않습니다.</p>
           </div>
+        </section>
+
+        <section data-leave-tools="" className="mt-6 space-y-4 rounded-3xl bg-white p-6 shadow-sm">
+          <h2 className="text-xl font-bold">잔여 연차와 예상 연차수당</h2>
+          <label className="block text-sm font-semibold">정산 대상
+            <select className="mt-2 w-full rounded-xl border bg-white p-3" value={fiscal?"jan":"hire"}
+              onChange={e=>{setFiscal(e.target.value==="jan"); setActual(""); setUsed("0");}}>
+              <option value="hire">입사일 기준 · 위 발생분</option>
+              <option value="jan">회계연도 기준 · 기준 연도 1월 1일 부여분</option>
+            </select>
+          </label>
+          <p className="text-sm leading-6 text-gray-600">{fiscal ?
+            "기준일이 속한 해의 1월 1일을 기준으로 합니다. 전년도 중도 입사자는 15일 × 재직 일수 ÷ 전년도 전체 일수로 추정합니다. 첫해 월별 개근분은 별도이며 입사일 기준과 합산하지 마세요. 퇴직 시 입사일 기준보다 불리한지 확인하세요." :
+            "위 계산은 발생 일수입니다. 아래에는 해당 발생분에서 사용한 일수만 입력하세요. 이월·소멸이나 미개근이 있으면 조정한 부여 일수를 입력하세요."}</p>
+          <p className="font-bold">{!result?"위에서 입사일과 기준일을 확인하세요.":estimate===null?"회사에서 확인한 부여 일수를 입력하세요.":"예상 부여 "+estimate+"일"}</p>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {field("실제 부여 일수 (선택)",actual,setActual,"0.01","비우면 예상값")}
+            {field("사용 연차 (일)",used,setUsed,"0.01")}
+            {field("1일 수당 기준액 (원)",wage,setWage,"1","선택")}
+          </div>
+          <div aria-live="polite" className="rounded-xl bg-blue-50 p-4 font-bold text-blue-950">
+            {left ? <>잔여 {left.days}일 · {wage ? "세전 예상 "+left.pay.toLocaleString("ko-KR")+"원":"기준액 입력 시 수당 표시"}</> :
+            grant!==null && Number(used)>grant?"사용 일수가 부여 일수를 초과했습니다.":"날짜와 부여·사용 일수를 확인하세요."}
+          </div>
+          <p className="text-sm leading-6 text-gray-600">잔여분 전부가 지급 대상일 때의 추정액입니다. 취업규칙에 따른 통상임금 또는 평균임금 기준과 연차 사용촉진 여부를 확인하세요. <a className="underline" href="https://1350.moel.go.kr/rtmview.do?id=1000315642">회계연도 안내</a> · <a className="underline" href="https://1350.moel.go.kr/rtmview.do?id=1000319574">미사용 수당 안내</a></p>
         </section>
 
         <RelatedCalculators currentHref="/annual-leave" />

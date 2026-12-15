@@ -337,6 +337,105 @@ const examples: Record<string, Example> = {
   },
 };
 
+const checks: Record<string,[string,string|null]> = {
+  "/job-change": [
+    "이직 전후 연간 실수령액에서 출퇴근 비용 등을 뺀 차이",
+    null
+  ],
+  "/salary": [
+    "근로소득 간이세액표와 보험료 공제 후 월 실수령액",
+    "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do"
+  ],
+  "/retirement": [
+    "재직일수와 평균임금을 반영한 퇴직금",
+    "https://1350.moel.go.kr/rtmview.do?id=1000326499"
+  ],
+  "/weekly-pay": [
+    "주 20시간 근무 예시의 주휴수당",
+    "https://1350.moel.go.kr/rtmview.do?id=1000306400"
+  ],
+  "/unemployment": [
+    "구직급여 하한액 적용 결과",
+    "https://www.moel.go.kr"
+  ],
+  "/hourly-monthly": [
+    "주휴 포함 월 209시간 환산액",
+    "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744"
+  ],
+  "/annual-leave": [
+    "입사 3주년의 16일 발생과 회계연도 비례 부여, 반차 차감",
+    "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1012828043"
+  ],
+  "/loan": [
+    "원리금균등 방식의 월 상환액",
+    null
+  ],
+  "/compound": [
+    "매월 납입하는 복리 투자 최종 자산",
+    null
+  ],
+  "/savings-interest": [
+    "납입 회차별 이자와 세금 반영 후 만기액",
+    null
+  ],
+  "/goal-savings": [
+    "월말 추가 납입 시 목표 도달 개월 수",
+    null
+  ],
+  "/stock-average": [
+    "총 매입액을 총수량으로 나눈 가중평균 단가",
+    null
+  ],
+  "/fee": [
+    "결제액의 3.3% 차감, 역산, 건당 고정비와 주문별 마진",
+    null
+  ],
+  "/rent-conversion": [
+    "보증금 차액 × 연 전환율 ÷ 12로 계산한 월세",
+    "https://www.bok.or.kr/portal/bbs/P0000559/view.do?depth=200690&menuNo=200690&nttId=11064191&programType=newsData&relate=Y"
+  ],
+  "/median-income": [
+    "소득인정액을 4인 가구 기준액으로 나눈 비율",
+    "https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1491453&mid=a10503010100&nPage=1&tag="
+  ],
+  "/days": [
+    "12월 1일부터 15일까지 시작일 제외 14일",
+    null
+  ],
+  "/age": [
+    "1990년 9월 2일생의 검증일 기준 만 나이",
+    "https://www.moleg.go.kr/menu.es?mid=a10111060000"
+  ],
+  "/lunar": [
+    "양력 2026년 2월 17일의 음력 설 변환",
+    "https://www.data.go.kr/data/15012679/openapi.do"
+  ],
+  "/holiday-tracker": [
+    "공휴일과 연차를 합친 추천 휴식일 수",
+    "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431"
+  ],
+  "/due-date": [
+    "마지막 생리 시작일에 280일을 더한 예정일",
+    "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/"
+  ],
+  "/discount": [
+    "10만 원에 20% 할인 적용",
+    null
+  ],
+  "/unit-converter": [
+    "1미터를 100센티미터로 환산",
+    null
+  ],
+  "/calorie-burn": [
+    "걷기 3.5 MET와 체중·시간을 반영한 소모량",
+    "https://pacompendium.com/"
+  ],
+  "/dog-age": [
+    "소형견 2세의 사람 나이 근사값",
+    "https://www.aaha.org/resources/life-stage-canine-2019/canine-life-stage-definitions/"
+  ]
+};
+
 export default function WorkedComparison({ pathname }: { pathname: string }) {
   const example = examples[pathname];
   const articles = <RelatedInsights tool={pathname.slice(1)} />;
@@ -344,6 +443,17 @@ export default function WorkedComparison({ pathname }: { pathname: string }) {
   return (
     <>
     {articles}
+    {checks[pathname] && <section data-check-log="" className="mx-auto max-w-4xl px-5 pt-6">
+      <details className="rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-800">
+        <summary className="cursor-pointer font-bold">계산 검증 기록 · 마지막 자동 검증 <time dateTime="2026-12-15">2026. 12. 15.</time></summary>
+        <p className="mt-3">확인 항목 · {checks[pathname][0]}</p>
+        <p>기준 자료 · {checks[pathname][1] ? <a href={checks[pathname][1] ?? undefined} className="underline">{new URL(checks[pathname][1]!).hostname} 참고 자료</a> : "몇이지? 자체 계산식과 아래 비교 예시"}</p>
+        <p>12월 14일 · 비교 예시 계산 확인</p>
+        <p>12월 15일 · {pathname==="/fee"?"주문별 정산·마진 비교 추가, 음수 정산액 표시":pathname==="/annual-leave"?"회계연도·잔여 일수·예상 수당 계산 추가":"대표 결과 자동 비교 도입"}</p>
+        <p>일부 입력값의 예상 결과를 대조했습니다. 전체 조건이나 법령 변경까지 자동으로 확인하지는 않습니다.</p>
+        <Link className="underline" href="/guides/editorial-policy">검수 방식과 수정 기록</Link>
+      </details>
+    </section>}
     <section
       data-worked-example
       className="mx-auto max-w-4xl px-5 py-8 text-slate-900"

@@ -127,6 +127,13 @@ export default function Page() {
             </p>
           </div>
 
+          <section data-operator="" className="mt-8 space-y-3 rounded-2xl bg-slate-50 p-5 text-sm leading-7">
+            <h2 className="text-lg font-bold">운영과 검수 책임</h2>
+            <p>몇이지? 운영자가 계산기 설계와 가이드 편집, 오류 수정을 담당합니다. 이직 마지노선 계산기를 비롯한 한국어 계산기 24종의 대표 결과를 빌드할 때 자동으로 비교합니다.</p>
+            <p>공공기관의 발표와 적용일을 확인하고, 회사나 계약에 따라 달라지는 조건은 별도로 안내합니다. 자동 비교 결과는 외부 전문가의 개별 검수나 공공기관의 인증을 의미하지 않습니다.</p>
+            <p>오류가 의심되면 계산기 주소, 개인정보를 뺀 입력 예시와 기대 결과를 <a className="underline" href="mailto:contact@myeotiji.kr">contact@myeotiji.kr</a>로 보내주세요. 같은 조건을 재현한 뒤 근거와 대조하고, 수정한 항목은 변경 기록에 남깁니다.</p>
+            <Link href="/guides/editorial-policy" className="underline">계산 검수 방식과 수정 기록 보기</Link>
+          </section>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/guides"

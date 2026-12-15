@@ -64,6 +64,12 @@ export default function EditorialPolicyPage() {
             ))}
           </div>
 
+          <section data-review-process="" className="mt-9 space-y-3 rounded-2xl bg-blue-50 p-5 text-sm leading-7">
+            <h2 className="text-base font-bold">2026년 12월 15일 · 검증 절차 변경</h2>
+            <p>한국어 계산기 24종을 고정된 날짜와 예시 입력으로 실행합니다. 각 화면의 대표 결과가 저장된 기대값과 다르면 빌드를 중단합니다. 요율 변경으로 결과가 달라질 때는 적용일과 근거를 확인한 후 기대값도 함께 갱신합니다.</p>
+            <p>연차는 근속 구간과 비례 부여, 반차·초과 사용을, 수수료는 역산, 손실, 복수 주문 등을 추가로 검사합니다. 외국어 페이지와 모든 사용자 입력 조합은 이 검사에 포함되지 않습니다.</p>
+            <p><Link className="underline" href="/annual-leave">연차 정산</Link>과 <Link className="underline" href="/fee">주문별 마진 비교</Link>를 추가했습니다. 건당 고정비가 판매가보다 큰 경우 손실액도 표시합니다.</p>
+          </section>
           <section className="mt-9 rounded-2xl bg-slate-50 p-5">
             <h2 className="font-bold">계산 예시와 수정 기록</h2>
             <p className="mt-2 text-sm leading-7">
