@@ -86,12 +86,22 @@ export default function Home() {
             <br />
             생활 분석에서 내 조건으로 비교해 보세요.
           </p>
+          <div className="mx-auto mt-4 flex max-w-xs flex-col justify-center gap-3 sm:max-w-none sm:flex-row">
           <Link
             href="/insights"
-            className="mt-4 inline-flex min-h-13 items-center justify-center gap-3 rounded-2xl bg-blue-700 px-8 py-3 text-lg font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+            className="inline-flex min-h-13 items-center justify-center gap-3 rounded-2xl bg-blue-700 px-8 py-3 text-lg font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
           >
             생활 분석 보기 <span aria-hidden="true">→</span>
           </Link>
+
+          <section data-widget-link="" aria-label="블로그 도구">
+            <Link href="/widgets" className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-teal-700 px-5 py-3 text-base font-bold text-white shadow-sm transition-colors hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 sm:text-lg">
+              <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>
+              블로그에 계산기 추가
+              <span className="rounded-full bg-white px-2 py-0.5 text-xs font-bold text-teal-800">무료</span>
+            </Link>
+          </section>
+          </div>
 
           <div data-home-search>
           <p className="mt-5 text-xs font-semibold text-slate-500">원하는 계산기가 따로 있다면 아래에서 바로 검색하세요.</p>
@@ -230,11 +240,6 @@ export default function Home() {
             })}
           </div>
         </div>
-      </section>
-      <section data-widget-link="" className="mx-auto max-w-5xl px-5 pb-10">
-        <Link href="/widgets" className="block rounded-2xl border border-blue-100 bg-blue-50 p-5 text-sm font-semibold text-blue-800 hover:bg-blue-100">
-          블로그에 무료 계산기 위젯 넣기 →
-        </Link>
       </section>
     </main>
   );

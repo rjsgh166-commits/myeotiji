@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function Widgets() {
-  return <main className="mx-auto max-w-5xl px-4 py-10 text-slate-900 sm:px-8 sm:py-16">
+  return <main className="min-h-screen bg-[#f7f8fa] scheme-light"><div className="mx-auto max-w-5xl px-4 py-10 text-slate-900 sm:px-8 sm:py-16">
     <p className="mb-3 text-sm font-bold text-blue-700">몇이지? · 블로그 도구</p>
     <h1 className="text-3xl font-black tracking-tight sm:text-4xl">무료 계산기 위젯</h1>
     <p className="mt-3 max-w-2xl text-base leading-7 break-keep text-slate-600">글을 읽는 자리에서 독자가 직접 계산할 수 있어요. 계산기와 색상을 고른 뒤 HTML 코드를 붙여 넣으세요.</p>
@@ -24,5 +24,5 @@ export default function Widgets() {
       </ol>
       <p>외부 iframe이 차단되는 편집기에서는 계산기 링크를 복사해 본문에 넣으세요. 위젯은 입력값을 브라우저에서 계산하며 광고와 분석 스크립트를 포함하지 않습니다.</p>
     </section>
-  </main>;
+  </div></main>;
 }
