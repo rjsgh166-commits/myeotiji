@@ -53,7 +53,7 @@ export default function Builder() {
     </div>
     <section className="min-w-0">
       <h2 className="mb-3 font-bold">미리보기 <span className="ml-2 text-sm font-normal text-slate-500">숫자를 바꿔 보세요</span></h2>
-      <iframe title={title+" 미리보기"} src={src} width="100%" height={heights[index]} referrerPolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" className="block border-0" />
+      <iframe title={title+" 미리보기"} src={src.slice("https://myeotiji.kr".length)} width="100%" height={heights[index]} referrerPolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" className="block border-0" />
     </section>
   </div>;
 }
