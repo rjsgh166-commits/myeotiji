@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>몇이지? 계산기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,sans-serif;--ink:#162235;--sub:#52637b;--bg:white;--edge:#dce3eb;--brand:#2357ca;--soft:#edf4ff;color:var(--ink);font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+body.dark{color-scheme:dark;--ink:#f1f5fc;--sub:#b1c0d7;--bg:#101b2e;--edge:#37465f;--brand:#9bc3ff;--soft:#1c3051}
+main{padding:clamp(14px,4vw,22px);border:1px solid var(--edge);border-radius:20px;background:var(--bg);max-width:600px;margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+h1{font-size:19px;letter-spacing:-.6px;margin:0}
+button,a{color:var(--brand);font-weight:650;text-decoration:none;font-size:13px}
+button{padding:8px 0;border:0;background:none;cursor:pointer;font-family:inherit}
+a{padding:7px 0}a:hover,button:hover{text-decoration:underline}
+#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+label{font-size:13px;color:var(--sub);font-weight:600;min-width:0}
+input{margin-top:5px;width:100%;min-width:0;height:44px;border:1px solid var(--edge);border-radius:10px;color:var(--ink);background:var(--bg);font:600 16px system-ui;padding:0 9px;text-align:right}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+label:last-child:nth-child(odd){grid-column:1/-1}
+output{display:block;background:var(--soft);padding:16px;border-radius:14px;color:var(--brand);font-weight:600}
+strong{display:block;font-size:clamp(21px,5vw,27px);letter-spacing:-.7px;line-height:1.35;margin:4px 0}
+.row{margin-top:7px;font-size:13px;color:var(--ink);flex-wrap:wrap}
+p,footer{font-size:12px;color:var(--sub)}p{margin:12px 0 6px}
+footer{border-top:1px solid var(--edge);margin-top:12px;padding-top:6px}
+@media(max-width:370px){.dates label{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<header><h1></h1><button type="button">초기화</button></header>
+<div id="fields"></div>
+<output aria-live="polite" aria-atomic="true"></output>
+<p></p>
+<footer><b>몇이지?</b><a target="_blank" rel="noopener noreferrer nofollow">전체 계산기 열기 ↗</a></footer>
+<noscript>계산하려면 자바스크립트를 켜 주세요.</noscript>
+</main>
+<script>
+'use strict';
+const params=new URLSearchParams(location.search);
+if(params.get('theme')==='dark')document.body.classList.add('dark');
+const DAY=86400000;
+const today=new Date();
+const midnight=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+const iso=n=>new Date(midnight+n*DAY).toISOString().slice(0,10);
+const num=(v,digits=0)=>v.toLocaleString('ko-KR',{maximumFractionDigits:digits});
+const won=v=>num(v)+'원';
+const tools=new Map([
+ ['compound',['복리 계산기',[['초기 투자금 (원)',10000000],['월 투자금 (원)',500000],['연 수익률 (%)',7,100,true],['기간 (년)',20,100,false,1]],
+ '연 수익률을 월 복리로 환산하고 매월 말에 납입합니다. 세금과 수수료는 제외한 예상치입니다.',
+ (a,b,r,y)=>{let v=a;const m=(1+r/100)**(1/12);for(let i=0;i<12*y;i++)v=v*m+b;
+ const principal=a+b*12*y;return ['예상 자산',won(v),['납입 원금',won(principal)],['예상 수익',won(v-principal)]]}]],
+ ['savings-interest',['적금 이자 계산기',[['월 납입액 (원)',500000],['기간 (개월)',12,600,false,1],['연 금리 (%)',3.5,100,true],['이자 세율 (%)',15.4,100,true]],
+ '매월 초 같은 금액을 납입하는 단리 적금 기준입니다. 실제 이자는 납입일에 따라 달라질 수 있습니다.',
+ (a,n,r,t)=>{const interest=a*r/1200*n*(n+1)/2*(1-t/100);return ['예상 만기 수령액',won(a*n+interest),['원금',won(a*n)],['세후 이자',won(interest)]]}]],
+ ['loan',['대출이자 계산기',[['대출금 (원)',100000000],['연 금리 (%)',4,100,true],['상환 기간 (개월)',360,600,false,1]],
+ '거치 기간 없이 원리금균등으로 상환하는 경우입니다. 고정금리 가정이며 수수료는 제외합니다.',
+ (a,r,n)=>{const m=r/1200,p=m?a*m/(-Math.expm1(-n*Math.log1p(m))):a/n;return ['예상 월 상환액',won(p),['총 이자',won(Math.max(0,p*n-a))],['총 상환액',won(p*n)]]}]],
+ ['discount',['할인율 계산기',[['상품 가격 (원)',50000],['할인율 (%)',20,100,true],['추가 할인율 (%)',10,100,true]],
+ '첫 할인 후 남은 가격에 추가 할인을 적용합니다. 할인 한도와 배송비는 제외합니다.',
+ (a,r,s)=>{const factor=(1-r/100)*(1-s/100),price=Math.round(a*factor);return ['최종 결제 금액',won(price),['절약 금액',won(a-price)],['실제 할인율',num((1-factor)*100,4)+'%']]}]],
+ ['days',['디데이 계산기',[['기준일',iso(0)],['목표일',iso(100)]],
+ '기준일을 0일로 계산합니다. 목표일이 지나면 D+로 표시합니다.',
+ (a,b)=>{const n=(b-a)/DAY;return ['목표일까지',n===0?'D-Day':(n>0?'D-':'D+')+num(Math.abs(n)),['두 날짜의 차이',num(Math.abs(n))+'일']]}]],
+ ['stock-average',['주식 평단 계산기',[['기존 평단 (원)',50000,1e10,true,0.01],['보유 수량 (주)',100,1e8,false,1],['추가 매수가 (원)',40000,1e10,true,0.01],['매수 수량 (주)',100,1e8,false,1]],
+ '매수 금액을 총 수량으로 나눈 평균 단가입니다. 정수 수량 기준이며 세금과 수수료는 제외합니다.',
+ (a,n,b,m)=>{const total=a*n+b*m;if(total>Number.MAX_SAFE_INTEGER)return ['계산 가능한 금액을 초과했습니다.',''];return ['매수 후 평단',num(total/(n+m),2)+'원',['총 수량',num(n+m)+'주'],['총 투자금',won(total)]]}]]
+]);
+const key=tools.has(params.get('tool'))?params.get('tool'):'compound';
+const [title,fields,note,compute]=tools.get(key);
+const el=s=>document.querySelector(s);
+document.title=title+' | 몇이지?';el('h1').textContent=title;el('p').textContent=note;
+el('a').href='https://myeotiji.kr/'+key;
+if(key==='days')el('#fields').className='dates';
+const inputs=fields.map(([name,value,max=1e12,decimal=false,min=0])=>{
+ const label=document.createElement('label'),input=document.createElement('input');
+ label.textContent=name;
+ if(typeof value==='string'){input.type='date';input.min='0001-01-01';input.max='9999-12-31'}
+ else{input.type='number';input.min=min;input.max=max;input.step=decimal?'0.01':'1';input.inputMode=decimal?'decimal':'numeric'}
+ input.defaultValue=value;label.append(input);el('#fields').append(label);return input
+});
+function update(){
+ const out=el('output');out.replaceChildren();
+ for(const [i,input] of inputs.entries()){
+   const invalid=!input.value||!input.validity.valid;
+   input.setAttribute('aria-invalid',String(invalid));
+   if(invalid){out.textContent=fields[i][0]+' 값을 확인해 주세요. '+(input.type==='date'?'':num(+input.min,2)+'~'+num(+input.max)+' 범위에서 '+(input.step==='1'?'정수로 입력하세요.':'소수 둘째 자리까지 입력하세요.'));return}
+ }
+ const [name,value,...rows]=compute(...inputs.map(x=>x.valueAsNumber));
+ const strong=document.createElement('strong');strong.textContent=value;out.append(name,strong);
+ for(const [label,amount] of rows){const row=document.createElement('div');row.className='row';const v=document.createElement('b');v.textContent=amount;row.append(label,v);out.append(row)}
+}
+el('#fields').addEventListener('input',update);
+el('button').onclick=()=>{inputs.forEach(x=>x.value=x.defaultValue);update()};
+update();
+</script>
+</body></html>

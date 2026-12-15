@@ -231,6 +231,11 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <section data-widget-link="" className="mx-auto max-w-5xl px-5 pb-10">
+        <Link href="/widgets" className="block rounded-2xl border border-blue-100 bg-blue-50 p-5 text-sm font-semibold text-blue-800 hover:bg-blue-100">
+          블로그에 무료 계산기 위젯 넣기 →
+        </Link>
+      </section>
     </main>
   );
 }

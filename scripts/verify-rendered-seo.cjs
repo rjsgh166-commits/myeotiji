@@ -27,7 +27,7 @@ function bodyText(source) {
   }
   source = source.replace(/<nav\b[^>]*data-mobile-ui="calculator-nav"[^>]*>[\s\S]*?<\/nav>/g, '');
   // New contextual navigation and share controls are checked separately.
-  source = source.replace(/<section data-(?:related-insights|result-share|article-share)=""[\s\S]*?<\/section>/g, '');
+  source = source.replace(/<section data-(?:related-insights|result-share|article-share|widget-link)=""[\s\S]*?<\/section>/g, '');
   const body = source.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1]
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ');
   decoder.innerHTML = body;
@@ -52,7 +52,7 @@ const sitemap = fs.readFileSync(path.join(output, 'sitemap.xml.body'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 const insights = urls.filter(url => new URL(url).pathname.startsWith('/insights/'));
 assert(insights.length >= 4);
-assert.equal(urls.length, 305 + insights.length);
+assert.equal(urls.length, 306 + insights.length);
 assert.equal(new Set(urls).size, urls.length);
 const hub = fs.readFileSync(path.join(output, 'insights.html'), 'utf8');
 const rssTag = '<link rel="alternate" type="application/rss+xml" href="https://myeotiji.kr/rss.xml"/>';
@@ -136,3 +136,7 @@ console.log(JSON.stringify({ status: 'PASS', koreanPagesPreserved: 46,
 
 const salaryPage = fs.readFileSync(path.join(output, 'salary.html'), 'utf8');
 assert(salaryPage.includes('data-related-insights=""') && salaryPage.includes('href="/insights/'));
+
+assert(urls.includes("https://myeotiji.kr/widgets"));
+assert(!urls.some(url => url.includes("/widget.html")));
+assert(fs.readFileSync(path.join(output,"widgets.html"),"utf8").includes('id="embed-code"'));

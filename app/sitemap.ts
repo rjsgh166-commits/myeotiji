@@ -12,6 +12,7 @@ const localizedUpdated = (locale: string) => ["en", "ja", "zh-hans"].includes(lo
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
+    "/widgets",
     "/job-change",
     "/salary",
     "/retirement",
@@ -175,7 +176,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dates of the initial rollout, not today's build date.
   const rollout = "2026-12-15";
   const changed = new Set<string>([
-    "", "/retirement", "/stock-average", "/insights",
+    "", "/widgets", "/retirement", "/stock-average", "/insights",
     ...posts.map(p => "/insights/" + p.slug),
     ...linked.keys(),
     ...LOCALES.map(locale => "/" + locale),
