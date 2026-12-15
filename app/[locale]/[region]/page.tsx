@@ -1,3 +1,4 @@
+import { snippets } from "../../_lib/searchSnippets";
 import { enhancedTitle } from "../../_lib/intl-enhancements/guides";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -13,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, region: tool } = await params;
   if (!isIntlLocale(locale) || !isIntlTool(tool)) notFound();
-  const copy = COPY[locale].tools[tool];
+  const copy = { ...COPY[locale].tools[tool], ...snippets[`/${locale}/${tool}`] };
   const extra = enhancedTitle(locale, tool);
   const description = copy.description + (extra ? ` ${extra}.` : "");
   const pathname = `/${locale}/${tool}`;
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function IntlToolPage({ params }: Props) {
   const { locale, region: tool } = await params;
   if (!isIntlLocale(locale) || !isIntlTool(tool)) notFound();
-  const copy = COPY[locale].tools[tool];
+  const copy = { ...COPY[locale].tools[tool], ...snippets[`/${locale}/${tool}`] };
   return <>
     <InternationalCalculatorSchema locale={locale} path={`/${locale}/${tool}`} title={copy.title} description={copy.description + (enhancedTitle(locale, tool) ? ` ${enhancedTitle(locale, tool)}.` : "")} />
     <InternationalCalculator locale={locale} tool={tool} guide={guideTeaserForCalculator(locale, tool)} />

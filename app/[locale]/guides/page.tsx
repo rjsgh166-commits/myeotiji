@@ -1,3 +1,4 @@
+import { guideDescriptions } from "../../_lib/searchSnippets";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,7 +13,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isIntlLocale(locale)) notFound();
-  const text = GUIDE_LABELS[locale], url = `/${locale}/guides`;
+  const text = { ...GUIDE_LABELS[locale], description: guideDescriptions[locale] ?? GUIDE_LABELS[locale].description }, url = `/${locale}/guides`;
   return { title: { absolute: text.title + " | Myeotiji" }, description: text.description,
     alternates: { canonical: url, languages: guideHubAlternates() },
     openGraph: { type: "website", title: text.title, description: text.description, url,
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GuideIndex({ params }: Props) {
   const { locale } = await params;
   if (!isIntlLocale(locale)) notFound();
-  const text = GUIDE_LABELS[locale], guides = guidesForLocale(locale), url = `/${locale}/guides`;
+  const text = { ...GUIDE_LABELS[locale], description: guideDescriptions[locale] ?? GUIDE_LABELS[locale].description }, guides = guidesForLocale(locale), url = `/${locale}/guides`;
   return <InternationalGuideShell locale={locale}>
     <JsonLd data={{ "@context": "https://schema.org", "@graph": [
       { "@type": "CollectionPage", "@id": SITE_URL + url, url: SITE_URL + url,

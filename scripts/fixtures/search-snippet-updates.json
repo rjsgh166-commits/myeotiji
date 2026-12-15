@@ -55,6 +55,18 @@
   ],
   "retirement.html": [
     {
+      "baseline": "<title>퇴직금 계산기 | 몇이지?</title>",
+      "current": "<title>퇴직금 계산기 · 재직기간과 1일 평균임금 계산 | 몇이지?</title>"
+    },
+    {
+      "baseline": "<meta property=\"og:title\" content=\"퇴직금 계산기 | 몇이지?\"/>",
+      "current": "<meta property=\"og:title\" content=\"퇴직금 계산기 · 재직기간과 1일 평균임금 계산 | 몇이지?\"/>"
+    },
+    {
+      "baseline": "<meta name=\"twitter:title\" content=\"퇴직금 계산기 | 몇이지?\"/>",
+      "current": "<meta name=\"twitter:title\" content=\"퇴직금 계산기 · 재직기간과 1일 평균임금 계산 | 몇이지?\"/>"
+    },
+    {
       "current": "<meta name=\"description\" content=\"입사일, 마지막 근무일, 최근 3개월 임금과 상여금·연차수당을 입력해 예상 퇴직금과 1일 평균임금을 계산해보세요. 계산에 반영한 재직기간도 함께 확인하세요.\"/>",
       "baseline": "<meta name=\"description\" content=\"입사일, 마지막 근무일, 최근 3개월 임금과 상여금·연차수당을 입력해 예상 퇴직금과 1일 평균임금을 계산해보세요.\"/>"
     },
@@ -87,17 +99,33 @@
   ],
   "compound.html": [
     {
+      "baseline": "<title>복리 계산기 | 몇이지?</title>",
+      "current": "<title>복리 계산기 · 매월 투자금에 따른 원금과 예상 수익 | 몇이지?</title>"
+    },
+    {
+      "baseline": "<meta property=\"og:title\" content=\"복리 계산기 | 몇이지?\"/>",
+      "current": "<meta property=\"og:title\" content=\"복리 계산기 · 매월 투자금에 따른 원금과 예상 수익 | 몇이지?\"/>"
+    },
+    {
       "current": "<meta name=\"description\" content=\"초기 투자금, 매월 투자금, 연 수익률, 기간을 입력해 복리로 불어나는 예상 자산과 투자수익을 계산하세요. 납입한 원금과 복리로 늘어난 수익을 나누어 확인할 수 있습니다.\"/>",
       "baseline": "<meta name=\"description\" content=\"초기 투자금, 매월 투자금, 연 수익률, 기간을 입력해 복리로 불어나는 예상 자산과 투자수익을 계산하세요.\"/>"
     }
   ],
   "savings-interest.html": [
     {
+      "baseline": "<title>적금 이자 계산기 | 몇이지?</title>",
+      "current": "<title>적금 이자 계산기 · 세전·세후 이자와 만기 수령액 | 몇이지?</title>"
+    },
+    {
       "current": "<meta name=\"description\" content=\"월 납입액, 적금 기간, 연 금리, 세율을 입력해 적금 원금과 세전·세후 이자, 만기 예상 수령액을 계산하세요. 세금이 최종 수령액에 얼마나 영향을 주는지도 확인할 수 있습니다.\"/>",
       "baseline": "<meta name=\"description\" content=\"월 납입액, 적금 기간, 연 금리, 세율을 입력해 적금 원금과 세전·세후 이자, 만기 예상 수령액을 계산하세요.\"/>"
     }
   ],
   "goal-savings.html": [
+    {
+      "baseline": "<title>목표금액 모으기 계산기 | 몇이지?</title>",
+      "current": "<title>목표금액 모으기 계산기 · 월 저축액별 달성 기간 비교 | 몇이지?</title>"
+    },
     {
       "current": "<meta name=\"description\" content=\"현재 자산, 매월 저축액, 예상 수익률을 입력해 목표금액까지 몇 년 몇 개월이 걸리는지 계산하세요. 매달 저축하는 금액을 바꿔 목표 달성 시점이 어떻게 달라지는지 비교해보세요.\"/>",
       "baseline": "<meta name=\"description\" content=\"현재 자산, 매월 저축액, 예상 수익률을 입력해 목표금액까지 몇 년 몇 개월이 걸리는지 계산하세요.\"/>"
@@ -141,6 +169,10 @@
   ],
   "unit-converter.html": [
     {
+      "baseline": "<title>단위변환 계산기 | 몇이지?</title>",
+      "current": "<title>단위변환 계산기 · 길이·넓이·무게·온도 환산 | 몇이지?</title>"
+    },
+    {
       "current": "<meta name=\"description\" content=\"길이, 넓이, 무게, 부피, 온도, 데이터 용량을 다양한 단위로 빠르게 변환하세요. 센티미터를 인치로, 킬로그램을 파운드로, 섭씨를 화씨로 바꿔 실제 환산 값을 확인할 수 있습니다.\"/>",
       "baseline": "<meta name=\"description\" content=\"길이, 넓이, 무게, 부피, 온도, 데이터 용량을 다양한 단위로 빠르게 변환하세요.\"/>"
     }
@@ -171,6 +203,32 @@
     {
       "current": "<meta name=\"description\" content=\"몇이지?의 급여·금융·부동산·복지·날짜·건강 등 계산 결과의 적용 범위와 참고사항을 안내합니다. 계산에 사용한 가정과 실제 지급액 또는 기관의 판단이 달라질 수 있는 경우를 확인하세요.\"/>",
       "baseline": "<meta name=\"description\" content=\"몇이지?의 급여·금융·부동산·복지·날짜·건강 등 계산 결과의 적용 범위와 참고사항을 안내합니다.\"/>"
+    }
+  ],
+  "index.html": [
+    {
+      "baseline": "<title>몇이지? | 생활 계산기 모음</title>",
+      "current": "<title>몇이지? | 연봉·퇴직금·대출이자·날짜 계산기 모음</title>"
+    },
+    {
+      "baseline": "<meta name=\"description\" content=\"연봉 실수령액, 퇴직금, 실업급여, 대출이자, 연차, 복리, 날짜, 중위소득 등 일상에서 필요한 계산을 쉽고 빠르게 확인하세요.\"/>",
+      "current": "<meta name=\"description\" content=\"연봉 실수령액과 퇴직금, 대출이자부터 연차와 디데이까지 필요한 계산기를 찾아보세요. 생활 분석에서는 전세와 월세처럼 고민되는 선택지를 내 조건에 맞춰 비교할 수 있습니다.\"/>"
+    },
+    {
+      "baseline": "<meta property=\"og:title\" content=\"몇이지? | 생활 계산기 모음\"/>",
+      "current": "<meta property=\"og:title\" content=\"몇이지? | 연봉·퇴직금·대출이자·날짜 계산기 모음\"/>"
+    },
+    {
+      "baseline": "<meta property=\"og:description\" content=\"일상에서 궁금한 숫자, 몇이지? 급여·금융·날짜·복지·생활 계산을 쉽고 빠르게 확인하세요.\"/>",
+      "current": "<meta property=\"og:description\" content=\"연봉 실수령액과 퇴직금, 대출이자부터 연차와 디데이까지 필요한 계산기를 찾아보세요. 생활 분석에서는 전세와 월세처럼 고민되는 선택지를 내 조건에 맞춰 비교할 수 있습니다.\"/>"
+    },
+    {
+      "baseline": "<meta name=\"twitter:title\" content=\"몇이지? | 생활 계산기 모음\"/>",
+      "current": "<meta name=\"twitter:title\" content=\"몇이지? | 연봉·퇴직금·대출이자·날짜 계산기 모음\"/>"
+    },
+    {
+      "baseline": "<meta name=\"twitter:description\" content=\"급여, 금융, 날짜, 복지, 생활까지 필요한 계산을 쉽고 빠르게 확인하세요.\"/>",
+      "current": "<meta name=\"twitter:description\" content=\"연봉 실수령액과 퇴직금, 대출이자부터 연차와 디데이까지 필요한 계산기를 찾아보세요. 생활 분석에서는 전세와 월세처럼 고민되는 선택지를 내 조건에 맞춰 비교할 수 있습니다.\"/>"
     }
   ]
 }

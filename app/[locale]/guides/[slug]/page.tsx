@@ -1,3 +1,4 @@
+import { snippets } from "../../../_lib/searchSnippets";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,12 +18,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const guide = findGuide(locale, slug);
   if (!guide) notFound();
-  return { title: { absolute: guide.title + " | Myeotiji" }, description: guide.description,
+  const title = snippets[guidePath(guide)]?.title ?? guide.title;
+  return { title: { absolute: title + " | Myeotiji" }, description: guide.description,
     alternates: { canonical: guidePath(guide), languages: guideAlternates(guide) },
-    openGraph: { type: "article", title: guide.title, description: guide.description,
+    openGraph: { type: "article", title, description: guide.description,
       url: guidePath(guide), publishedTime: guide.published, modifiedTime: guide.updated,
       locale: OG_LOCALES[guide.locale], images: ["/opengraph-image.png"] },
-    twitter: { card: "summary", title: guide.title + " | Myeotiji", description: guide.description, images: ["/twitter-image.png"] },
+    twitter: { card: "summary", title: title + " | Myeotiji", description: guide.description, images: ["/twitter-image.png"] },
   };
 }
 export default async function GuideArticle({ params }: Props) {

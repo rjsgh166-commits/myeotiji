@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { SITE_NAME, SITE_URL } from "../_lib/site";
 import Link from "next/link";
 import CalculatorSearch from "../_components/CalculatorSearch";
 import RecentCalculators from "../_components/RecentCalculators";
@@ -6,6 +8,21 @@ import {
   CALCULATOR_CATEGORIES,
   CALCULATORS,
 } from "../_lib/calculators";
+
+const title = "몇이지? | 연봉·퇴직금·대출이자·날짜 계산기 모음";
+const description = "연봉 실수령액과 퇴직금, 대출이자부터 연차와 디데이까지 필요한 계산기를 찾아보세요. 생활 분석에서는 전세와 월세처럼 고민되는 선택지를 내 조건에 맞춰 비교할 수 있습니다.";
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  openGraph: {
+    title, description, type: "website", locale: "ko_KR", siteName: SITE_NAME, url: "/",
+    images: [{ url: `${SITE_URL}/opengraph-image.png`, type: "image/png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    title, description, card: "summary",
+    images: [{ url: `${SITE_URL}/twitter-image.png`, type: "image/png", width: 1200, height: 630 }],
+  },
+};
 
 const situations = [
   ["💼", "이직이 이득일까?", "연봉·시간·통근까지 비교", "/job-change"],
