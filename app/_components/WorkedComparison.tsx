@@ -1,3 +1,4 @@
+import RelatedInsights from "./RelatedInsights";
 import Link from "next/link";
 
 type Example = {
@@ -338,8 +339,11 @@ const examples: Record<string, Example> = {
 
 export default function WorkedComparison({ pathname }: { pathname: string }) {
   const example = examples[pathname];
-  if (!example) return null;
+  const articles = <RelatedInsights tool={pathname.slice(1)} />;
+  if (!example) return articles;
   return (
+    <>
+    {articles}
     <section
       data-worked-example
       className="mx-auto max-w-4xl px-5 py-8 text-slate-900"
@@ -369,5 +373,6 @@ export default function WorkedComparison({ pathname }: { pathname: string }) {
         </Link>
       </div>
     </section>
+    </>
   );
 }

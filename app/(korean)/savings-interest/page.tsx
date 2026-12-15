@@ -1,5 +1,7 @@
 "use client";
 
+import ResultShare from "../../_components/ResultShare";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import MoneyInput from "../../_components/MoneyInput";
@@ -133,6 +135,14 @@ export default function SavingsInterestPage() {
             </p>
           </section>
         </div>
+
+        {result && Number.isFinite(result.maturity) && (
+          <ResultShare path="/savings-interest" title="적금 계산 결과" lines={[
+            { label: "만기 수령액", value: won(result.maturity) + "원" },
+            { label: "납입 원금", value: won(result.principal) + "원" },
+            { label: "세후 이자", value: won(result.afterTaxInterest) + "원" },
+          ]} />
+        )}
 
         <RelatedCalculators currentHref="/savings-interest" />
       </div>

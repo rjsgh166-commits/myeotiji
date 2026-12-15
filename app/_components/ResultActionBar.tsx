@@ -72,7 +72,8 @@ export default function ResultActionBar({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
       trackEvent("result_share", { calculator, method: "clipboard" });
-    } catch {
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
       try {
         const textarea = document.createElement("textarea");
         textarea.value = text;
@@ -80,13 +81,14 @@ export default function ResultActionBar({
         textarea.style.opacity = "0";
         document.body.appendChild(textarea);
         textarea.select();
-        document.execCommand("copy");
+        const ok = document.execCommand("copy");
         textarea.remove();
+        if (!ok) throw new Error("Copy unavailable");
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1600);
         trackEvent("result_share", { calculator, method: "fallback" });
       } catch {
-        // 공유가 지원되지 않는 브라우저에서는 조용히 종료합니다.
+        window.prompt("아래 내용을 복사해 주세요.", text);
       }
     }
   };
@@ -124,7 +126,7 @@ export default function ResultActionBar({
       ctx.fillStyle = line.strong ? palette.primary : "#0f172a";
       ctx.font = `${line.strong ? "900" : "800"} ${line.strong ? 42 : 34}px system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif`;
       ctx.textAlign = "right";
-      ctx.fillText(line.value, 930, y);
+      ctx.fillText(line.value, 930, y, 520);
       ctx.textAlign = "left";
       ctx.strokeStyle = "#e2e8f0";
       ctx.lineWidth = 2;

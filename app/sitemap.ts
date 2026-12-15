@@ -1,3 +1,4 @@
+import { routeDates } from "./_lib/routeDates";
 import { posts } from "./(korean)/insights/catalog";
 import type { MetadataRoute } from "next";
 import { COUNTRY_TOOLS } from "./_lib/countryTools";
@@ -160,5 +161,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: guideHubAlternates("/editorial-policy") } },
   ]);
 
-  return [...koreanPages, ...globalPages, ...countryPages, ...guidePages, ...guideHubs, ...LOCALES.flatMap(locale => ["privacy", "terms", "contact"].map(page => ({ url: `${SITE_URL}/${locale}/${page}`, lastModified: locale !== "zh-hans" && page === "privacy" ? "2026-11-15" : localizedUpdated(locale), changeFrequency: "yearly" as const })))];
+  const pages: MetadataRoute.Sitemap = [...koreanPages, ...globalPages, ...countryPages, ...guidePages, ...guideHubs, ...LOCALES.flatMap(locale => ["privacy", "terms", "contact"].map(page => ({ url: `${SITE_URL}/${locale}/${page}`, lastModified: locale !== "zh-hans" && page === "privacy" ? "2026-11-15" : localizedUpdated(locale), changeFrequency: "yearly" as const })))];
+
+  const history = routeDates();
+  const linked = new Map<string, string>();
+  for (const post of posts) {
+    const date = post.modified ?? post.date;
+    for (const [tool] of post.links) {
+      const key = "/" + tool;
+      if (date > (linked.get(key) ?? "")) linked.set(key, date);
+    }
+  }
+  // Dates of the initial rollout, not today's build date.
+  const rollout = "2026-12-15";
+  const changed = new Set<string>([
+    "", "/retirement", "/stock-average", "/insights",
+    ...posts.map(p => "/insights/" + p.slug),
+    ...linked.keys(),
+    ...LOCALES.map(locale => "/" + locale),
+    ...LOCALES.filter(locale => !["en", "ja", "zh-hans"].includes(locale)).map(locale => "/" + locale + "/guides"),
+    "/en/days", "/en/age", "/en/compound", "/en/unit-converter", "/ja/age", "/ja/days",
+    "/ja/unit-converter", "/zh-hans/age", "/zh-hans/discount", "/zh-hans/unit-converter",
+    "/es/days", "/fr/days", "/en/guides/stacked-discounts", "/zh-hans/guides/stacked-discounts",
+  ]);
+  return pages.map(page => {
+    const key = page.url.slice(SITE_URL.length);
+    const declared = page.lastModified instanceof Date ? page.lastModified.toISOString().slice(0,10) : page.lastModified;
+    const latest = [declared, history.get(key), linked.get(key), changed.has(key) ? rollout : ""]
+      .filter((date): date is string => !!date).sort().pop();
+    return latest ? { ...page, lastModified: latest } : page;
+  });
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import ResultShare from "../../_components/ResultShare";
+
 import { useMemo, useState } from "react";
 import RelatedCalculators from "../../_components/RelatedCalculators";
 
@@ -374,6 +376,14 @@ export default function RetirementPage() {
             </p>
           </div>
         </section>
+
+        {result.valid && result.eligible && (
+          <ResultShare path="/retirement" title="퇴직금 계산 결과" lines={[
+            { label: "예상 퇴직금", value: formatWon(result.retirementPay) },
+            { label: "재직 기간", value: result.serviceDays.toLocaleString("ko-KR") + "일" },
+            { label: "적용 일급", value: formatWon(result.appliedDailyWage) },
+          ]} />
+        )}
 
         <RelatedCalculators currentHref="/retirement" />
       </div>

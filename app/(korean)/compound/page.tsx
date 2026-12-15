@@ -1,5 +1,7 @@
 "use client";
 
+import ResultShare from "../../_components/ResultShare";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import MoneyInput from "../../_components/MoneyInput";
@@ -175,6 +177,14 @@ export default function CompoundPage() {
               ))}
             </div>
           </section>
+        )}
+
+        {result && Number.isFinite(result.balance) && (
+          <ResultShare path="/compound" title="복리 계산 결과" lines={[
+            { label: "예상 자산", value: won(result.balance) + "원" },
+            { label: "납입 원금", value: won(result.contributed) + "원" },
+            { label: "예상 수익", value: won(result.profit) + "원" },
+          ]} />
         )}
 
         <RelatedCalculators currentHref="/compound" />

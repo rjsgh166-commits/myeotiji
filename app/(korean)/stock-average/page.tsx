@@ -1,5 +1,7 @@
 "use client";
 
+import ResultShare from "../../_components/ResultShare";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import RelatedCalculators from "../../_components/RelatedCalculators";
@@ -566,6 +568,14 @@ export default function StockAveragePage() {
             특정 종목의 매수·매도를 권유하지 않아요.
           </p>
         </section>
+
+        {result.valid && result.targetValid && Number.isFinite(result.newAverage) && (
+          <ResultShare path="/stock-average" title="주식 평단 계산 결과" lines={[
+            { label: "매수 후 평단", value: formatPrice(result.newAverage) },
+            { label: "총 보유 수량", value: formatQuantity(result.totalQuantity) },
+            { label: "총 투자금", value: formatWon(result.totalInvestment) },
+          ]} />
+        )}
 
         <RelatedCalculators currentHref="/stock-average" />
       </div>

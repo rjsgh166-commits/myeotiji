@@ -1,3 +1,4 @@
+import ArticleShare from "./ArticleShare";
 import { evidence, reviewed } from "./evidence";
 import { readable } from "./reading";
 import { notFound } from "next/navigation";
@@ -139,6 +140,7 @@ export function Article({ slug }: { slug: string }) {
           </small>
           <Scenario id={p.model} />
         </details>
+        <ArticleShare title={p.title} url={url} date={p.modified ?? p.date} />
         <section id="basis" className={css.basis}>
           <h2>계산 근거와 적용 범위</h2>
           <p>{basis.formula}</p>

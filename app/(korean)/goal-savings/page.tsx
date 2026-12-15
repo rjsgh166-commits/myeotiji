@@ -1,5 +1,7 @@
 "use client";
 
+import ResultShare from "../../_components/ResultShare";
+
 import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import MoneyInput from "../../_components/MoneyInput";
@@ -139,6 +141,14 @@ export default function GoalSavingsPage() {
             </p>
           </section>
         </div>
+
+        {result && !("unreachable" in result) && (
+          <ResultShare path="/goal-savings" title="목표 저축 계산 결과" lines={[
+            { label: "예상 소요 기간", value: result.months === 0 ? "목표 달성" : Math.floor(result.months / 12) + "년 " + result.months % 12 + "개월" },
+            { label: "납입 원금", value: won(result.contributions) + "원" },
+            { label: "예상 수익", value: won(result.profit) + "원" },
+          ]} />
+        )}
 
         <RelatedCalculators currentHref="/goal-savings" />
       </div>

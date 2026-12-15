@@ -26,7 +26,7 @@ export default async function InternationalHome({ params }: Props) {
   if (!isIntlLocale(locale)) notFound();
   const text = COPY[locale];
   const search = GUIDE_LABELS[locale];
-  const featuredGuides = guidesForLocale(locale).filter(guide => guide.kind === "country" || ["compound", "discount", "fee"].includes(guide.tool));
+  const featuredGuides = guidesForLocale(locale);
   return (
     <main lang={text.tag} className="min-h-screen bg-[#f7f8fa] text-slate-950">
       <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">

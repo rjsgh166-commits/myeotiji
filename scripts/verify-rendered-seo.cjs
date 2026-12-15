@@ -26,6 +26,8 @@ function bodyText(source) {
     source = dom.serialize(); dom.window.close();
   }
   source = source.replace(/<nav\b[^>]*data-mobile-ui="calculator-nav"[^>]*>[\s\S]*?<\/nav>/g, '');
+  // New contextual navigation and share controls are checked separately.
+  source = source.replace(/<section data-(?:related-insights|result-share|article-share)=""[\s\S]*?<\/section>/g, '');
   const body = source.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1]
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ');
   decoder.innerHTML = body;
@@ -76,6 +78,7 @@ for (const url of insights) {
   const route = new URL(url).pathname;
   assert(hub.includes('href="' + route + '"'), route);
   const article = fs.readFileSync(path.join(output, route.slice(1)+'.html'), 'utf8');
+  assert(article.includes('data-article-share=""') && article.includes('출처 복사'), route);
   assert(article.includes(rssTag), route);
   const dom = new JSDOM(article);
   const doc = dom.window.document;
@@ -130,3 +133,6 @@ assert(!notFound.includes("adsbygoogle.js"), "404 must not load AdSense");
 assert(/name="robots" content="noindex/.test(notFound));
 console.log(JSON.stringify({ status: 'PASS', koreanPagesPreserved: 46,
   internationalPages: international, sitemapUrls: urls.length, global404Noindex: true }));
+
+const salaryPage = fs.readFileSync(path.join(output, 'salary.html'), 'utf8');
+assert(salaryPage.includes('data-related-insights=""') && salaryPage.includes('href="/insights/'));
