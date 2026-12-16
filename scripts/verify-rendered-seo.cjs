@@ -27,7 +27,8 @@ function bodyText(source) {
   }
   source = source.replace(/<nav\b[^>]*data-mobile-ui="calculator-nav"[^>]*>[\s\S]*?<\/nav>/g, '');
   // New contextual navigation and share controls are checked separately.
-  source = source.replace(/<section data-(?:related-insights|result-share|article-share|widget-link|check-log|leave-tools|fee-tools|operator|review-process)=""[\s\S]*?<\/section>/g, '');
+  source = source.replace(/<section data-(?:related-insights|result-share|article-share|widget-link|home-reading|check-log|leave-tools|fee-tools|operator|review-process)=""[\s\S]*?<\/section>/g, '');
+  source = source.replace(/<a data-directory=""[^>]*>전체 서비스 보기<\/a>/g, '');
   const body = source.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1]
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ');
   decoder.innerHTML = body;
@@ -39,7 +40,13 @@ for (const [file, expected] of Object.entries(baseline)) {
   const source = fs.readFileSync(path.join(output, file), 'utf8');
   assert.equal((source.match(/<section data-worked-example/g) || []).length, calculators.has(file) ? 1 : 0, file + ": worked comparison count");
   let normalizedHead = metaTags(source);
-  if (file === "insights/2027.html") normalizedHead = normalizedHead.split("\n").filter(tag => !tag.includes('type="application/rss+xml"')).join("\n");
+  if (file === "index.html") {
+    const home = new JSDOM(source).window.document;
+    assert(home.querySelector('link[type="application/rss+xml"][href="https://myeotiji.kr/rss.xml"]'));
+    assert(home.querySelector('footer a[href="/sitemap"]'));
+    assert.equal(home.querySelectorAll('[data-home-reading] a[href^="/insights/"]').length, 3);
+  }
+  if (file === "index.html" || file === "insights/2027.html") normalizedHead = normalizedHead.split("\n").filter(tag => !tag.includes('type="application/rss+xml"')).join("\n");
   for(const replacement of snippetUpdates[file] || []) {
     assert(normalizedHead.includes(replacement.current), `${file}: intended search snippet missing`);
     normalizedHead = normalizedHead.replace(replacement.current, replacement.baseline);

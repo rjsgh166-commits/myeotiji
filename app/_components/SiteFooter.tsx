@@ -23,6 +23,7 @@ export default function SiteFooter() {
           <div>
             <p className="text-sm font-bold text-gray-900">서비스</p>
             <div className="mt-3 flex flex-col gap-2 text-sm text-gray-500">
+              <Link data-directory="" href="/sitemap" className="hover:text-gray-900">전체 서비스 보기</Link>
               <Link href="/guides" className="hover:text-gray-900">
                 계산 가이드
               </Link>

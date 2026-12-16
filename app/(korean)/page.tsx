@@ -1,3 +1,4 @@
+import { posts } from "./insights/catalog";
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "../_lib/site";
 import Link from "next/link";
@@ -13,6 +14,10 @@ const title = "몇이지? | 연봉·퇴직금·대출이자·날짜 계산기 �
 const description = "연봉 실수령액과 퇴직금, 대출이자부터 연차와 디데이까지 필요한 계산기를 찾아보세요. 생활 분석에서는 전세와 월세처럼 고민되는 선택지를 내 조건에 맞춰 비교할 수 있습니다.";
 export const metadata: Metadata = {
   title: { absolute: title },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": SITE_URL + "/rss.xml" },
+  },
   description,
   openGraph: {
     title, description, type: "website", locale: "ko_KR", siteName: SITE_NAME, url: "/",
@@ -203,6 +208,33 @@ export default function Home() {
             <Link href="/median-income" className="text-blue-700 hover:text-blue-900">중위소득 →</Link>
             <Link href="/holiday-tracker/2027" className="text-blue-700 hover:text-blue-900">황금연휴 →</Link>
           </div>
+        </div>
+      </section>
+
+      <section data-home-reading="" className="mx-auto max-w-6xl px-5 pb-12 sm:pb-14">
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="text-xl font-black sm:text-2xl">최신 생활 분석</h2>
+          <Link href="/insights" className="py-3 text-sm font-bold text-blue-700">전체 보기 →</Link>
+        </div>
+        <div className="mt-3 grid gap-3 md:grid-cols-3">
+          {posts.slice(0, 3).map(post => (
+            <Link key={post.slug} href={"/insights/" + post.slug}
+              className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-blue-400">
+              <span className="text-xs font-bold text-blue-700">{post.category}</span>
+              <span className="mt-2 block break-keep font-bold leading-7">{post.title}</span>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2 text-sm font-semibold text-slate-700">
+          {[
+            ["/holiday-tracker/2027/seollal", "2027 설 연휴"],
+            ["/holiday-tracker/2027/pto-1", "연차 하루로 쉬는 날"],
+            ["/guides/lunar-birthday", "음력 생일 찾기"],
+            ["/guides/stacked-discount", "중복 할인 계산법"],
+            ["/guides/stock-average", "주식 평단 계산법"],
+          ].map(([href, label]) => (
+            <Link key={href} href={href} className="rounded-full bg-white px-4 py-3 hover:text-blue-700">{label}</Link>
+          ))}
         </div>
       </section>
 
