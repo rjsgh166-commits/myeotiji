@@ -8,7 +8,7 @@ const fields:Record<string,[string,number,number,number,number?]>={
   interest:["연 금리 (%)",3,0,100,3],
   tax:["세율 (%)",15.4,0,100,2],
   target:["원하는 세후 월 이자 (만원)",100,1,10000],
-  birth:["태어난 해",1969,1900,2026],
+  birth:["태어난 해",1969,1900,new Date().getUTCFullYear()],
   month:["태어난 달",5,1,12],
   day:["태어난 날 (양력)",10,1,31],
   base:["정상 월 연금액 (만원)",100,1,10000],

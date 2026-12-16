@@ -20,12 +20,12 @@ Module._load = function(id,...args){
   return original.call(this,id,...args);
 };
 const expected = {
-  "/deposit-monthly": "principal interest tax target",
-  "/family-birthday": "birth month day",
-  "/pension-age": "birth month",
-  "/retirement-runway": "asset cost age start income other rate inflation end",
-  "/retirement-goal": "age end cost asset start income other rate inflation",
-  "/pension-compare": "birth base years",
+  "/deposit-monthly": "211,500원",
+  "/family-birthday": "2029년 5월 10일",
+  "/pension-age": "만 65세",
+  "/retirement-runway": "81세 8개월",
+  "/retirement-goal": "300,000,000원",
+  "/pension-compare": "700,000원",
   "/job-change": "7,486,468원",
   "/salary": "예상 월 실수령액3,571,533원",
   "/retirement": "예상 퇴직금8,812,388원",
@@ -88,3 +88,29 @@ assert.equal(quote("deduct","100","100","0"),null);
 assert.equal(settlement(100,"1.5","0","0","0"),null);
 assert.deepEqual(settlement(10000,"10","7000","3","200"),{fees:5000,net:95000,profit:25000,margin:"25.00%"});
 console.log(CALCULATORS.length+" calculator render checks and 16 boundary checks passed");
+
+{
+const {deposit,pensionAge,pensionComparison,retirement}=require('../app/(korean)/_planning/model.ts')
+assert.equal(deposit(100000000,3,15.4).net,211500)
+assert.equal(deposit(500000000,0,15.4).net,0)
+assert.deepEqual([1952,1953,1956,1957,1960,1961,1964,1965,1968,1969].map(pensionAge),[60,61,61,62,62,63,63,64,64,65])
+for(let y=1;y<=5;y++){
+ const {early,late,normalCatch,lateCatch}=pensionComparison(1000000,y)
+ assert.equal(early,1e6-y*60000);assert.equal(late,1e6+y*72000)
+ for(let m=0;m<250;m++){
+ assert.equal(m*1e6>=(m+12*y)*early,m>=normalCatch)
+ assert.equal((m-12*y)*late>=m*1e6,m>=lateCatch)
+ }}
+const v={asset:20000,age:65,end:90,income:100,start:65,rate:0,cost:200,other:0,inflation:0}
+assert.equal(retirement(v).exhausted,200)
+assert.equal(retirement({...v,start:68}).needed,33600)
+assert.equal(retirement({...v,start:68,income:400}).needed,7200)
+for (const rate of [-5,0,3,8])for(const inflation of [0,2,5])for(const start of [65,70,85]){
+ const k={...v,rate,inflation,start}
+ const a=retirement(k).needed
+ assert.equal(retirement({...k,asset:a}).exhausted,-1)
+ assert(retirement({...k,asset:a-1}).exhausted>=0)
+}
+console.log('all model checks passed')
+
+}

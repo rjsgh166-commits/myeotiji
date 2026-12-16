@@ -12,7 +12,7 @@ export default function Results({tool,v}:{tool:string;v:Values}){
     const required=net>0?Math.ceil(v.target*10000/deposit(1,v.interest,v.tax).net-1e-6):0;
     return <>{label("세후 월평균",won(net))}{label("세전 월평균",won(gross))}
       {label("세후 연 이자",won(net*12))}
-      {label("목표 월 이자에 필요한 원금",net>0?won(required):"금리가 0%이면 이자가 없어요")}
+      {label("목표 월 이자에 필요한 원금",net>0?won(required):"세후 이율이 0%라 목표 달성 불가")}
       <p>원금 × 연 금리 ÷ 12에서 세금을 차감합니다. 역산한 원금은 원 단위로 올립니다.</p></>;
   }
   if(tool==="family-birthday"){
