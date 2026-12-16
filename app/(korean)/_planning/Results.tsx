@@ -2,8 +2,8 @@ import { deposit, pensionAge, pensionComparison, retirement, type Values } from 
 
 const won=(n:number)=>Math.round(n).toLocaleString("ko-KR")+"원";
 const age=(months:number)=>Math.floor(months/12)+"세"+(months%12?" "+months%12+"개월":"");
-const label=(text:string,value:string)=><div style={{display:"grid",gap:4,padding:"12px 0",borderBottom:"1px solid #cbdcef"}} key={text}>
-  <span>{text}</span><strong style={{fontSize:21,color:"#103f91",overflowWrap:"anywhere"}}>{value}</strong></div>;
+const label=(text:string,value:string)=><div className="planning-value grid gap-1 rounded-2xl border border-gray-200 p-4" key={text}>
+  <span className="font-semibold">{text}</span><strong className="text-xl font-black text-gray-900 tabular-nums">{value}</strong></div>;
 
 export default function Results({tool,v}:{tool:string;v:Values}){
   const normal=pensionAge(v.birth);
