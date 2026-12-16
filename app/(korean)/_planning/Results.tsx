@@ -14,21 +14,6 @@ export default function Results({tool,v}:{tool:string;v:Values}){
       {label("목표 월 이자에 필요한 원금",required!==null?required.toLocaleString("ko-KR")+"원":"세후 이율이 0%라 목표 달성 불가")}
       <p>원금 × 연 금리 ÷ 12에서 세금을 차감합니다. 연 이자와 월평균은 각각 원 단위로 반올림합니다. 역산한 원금은 원 단위로 올립니다.</p></>;
   }
-  if(tool==="family-birthday"){
-    const birthday=(year:number)=>{
-      const d=new Date(Date.UTC(year,v.month-1,v.day));
-      return d.getUTCMonth()!==v.month-1?year+"년 · 2월 29일 없음":
-        year+"년 "+v.month+"월 "+v.day+"일 ("+"일월화수목금토"[d.getUTCDay()]+")";
-    };
-    if(new Date(Date.UTC(v.birth,v.month-1,v.day)).getUTCMonth()!==v.month-1)
-      return <p role="alert">태어난 해에 없는 날짜예요. 월과 일을 확인하세요.</p>;
-    return <>{label("환갑 · 만 60세",birthday(v.birth+60))}
-      {["칠순","팔순","구순"].map((title,i)=>{
-        const n=70+i*10;
-        return <div key={title}>{label(title+" · 세는나이 "+n+"세",birthday(v.birth+n-1))}
-        <p>만 {n}세 생일은 {birthday(v.birth+n)}</p></div>;
-      })}</>;
-  }
   if(tool==="pension-age"){
     const when=(n:number)=>"만 "+n+"세 · "+(v.birth+n)+"년 "+v.month+"월";
     return <>{label("정상 수령 연령 도달",when(normal))}
