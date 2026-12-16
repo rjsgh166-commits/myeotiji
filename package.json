@@ -18,7 +18,8 @@
     "test:number-input": "node scripts/verify-localized-number.cjs",
     "test:consent": "node scripts/verify-regional-consent.cjs",
     "test:usage": "node scripts/verify-usage-analytics.cjs",
-    "test:mobile": "node scripts/verify-mobile-navigation.cjs"
+    "test:mobile": "node scripts/verify-mobile-navigation.cjs",
+    "postbuild": "npm install --prefix /tmp/myeotiji-ui --no-audit --no-fund --ignore-scripts playwright-core@1.51.1 @sparticuz/chromium@133.0.0 && NODE_PATH=/tmp/myeotiji-ui/node_modules node scripts/qa-planning.cjs"
   },
   "dependencies": {
     "korean-lunar-calendar": "^0.4.0",
