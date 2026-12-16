@@ -65,3 +65,12 @@ body:has(main[data-planning]) {
   font-size: clamp(1.375rem, 6vw, 1.875rem);
   line-height: 1.35;
 }
+
+main[data-guide="planning"] { color-scheme: light; word-break: keep-all; overflow-wrap: anywhere; }
+main[data-guide="planning"] :is(p,li) { font-size: 1.0625rem; line-height: 1.85; }
+main[data-guide="planning"] table { min-width: 0; font-variant-numeric: tabular-nums; }
+main[data-guide="planning"] :is(td,th) { padding-inline: .5rem; font-size: 1rem; }
+@media (max-width: 480px) {
+  main[data-guide="planning"] .px-6 { padding-inline: .875rem; }
+  main[data-guide="planning"] :is(td,th) { padding-inline: .2rem; font-size: .875rem; word-break: normal; }
+}

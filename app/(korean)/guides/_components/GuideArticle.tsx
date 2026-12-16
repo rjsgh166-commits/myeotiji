@@ -33,7 +33,7 @@ export default function GuideArticle({ guide }: { guide: Guide }) {
   };
 
   return (
-    <main className="min-h-screen bg-[#f7f8fa] text-slate-950">
+    <main data-guide={guide.more ? "planning" : undefined} className="min-h-screen bg-[#f7f8fa] text-slate-950">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -66,6 +66,7 @@ export default function GuideArticle({ guide }: { guide: Guide }) {
             <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600">
               {guide.intro}
             </p>
+            {guide.more && <Link className="mt-4 inline-block rounded-xl bg-blue-600 px-4 py-3 font-bold text-white" href={guide.calculator.href}>{guide.calculator.label} →</Link>}
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3 text-xs leading-5 text-slate-500 ring-1 ring-slate-100">
               <div>
@@ -114,6 +115,20 @@ export default function GuideArticle({ guide }: { guide: Guide }) {
                     </ul>
                   ) : null}
 
+                  {section.chart && (
+                    <figure className="mt-5 space-y-4 rounded-2xl bg-blue-50 p-4">
+                      {section.chart.items.map(([name,value])=>(
+                        <div key={name}>
+                          <div className="flex flex-wrap justify-between gap-1 font-bold text-blue-950">
+                            <span>{name}</span><span>{value.toLocaleString("ko-KR")}{section.chart!.unit}</span>
+                          </div>
+                          <div aria-hidden className="mt-1 rounded-full bg-blue-100">
+                            <div className="h-3 rounded-full bg-blue-600" style={{width: (100*value/Math.max(...section.chart!.items.map(row=>row[1])))+"%"}} />
+                          </div>
+                        </div>
+                      ))}
+                    </figure>
+                  )}
                   {section.table ? (
                     <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200">
                       {section.table.title ? (
@@ -147,6 +162,7 @@ export default function GuideArticle({ guide }: { guide: Guide }) {
                       </div>
                     </div>
                   ) : null}
+                  {section.note && <p className="mt-3 leading-7 text-slate-700">{section.note}</p>}
                 </section>
               ))}
             </div>
@@ -162,6 +178,9 @@ export default function GuideArticle({ guide }: { guide: Guide }) {
 
             <section className="mt-11 border-t border-slate-100 pt-9">
               <p className="text-xs font-black tracking-wider text-blue-700">FAQ</p>
+              {guide.more && <nav aria-label="이어서 확인하기" className="mb-6 grid gap-3">
+                {guide.more.map(([href,title])=><Link className="font-bold text-blue-700 hover:underline" key={href} href={href}>{title} →</Link>)}
+              </nav>}
               <h2 className="mt-2 text-xl font-black">자주 묻는 질문</h2>
               <div className="mt-5 divide-y divide-slate-100 rounded-2xl border border-slate-200 px-5">
                 {guide.faqs.map((faq) => (

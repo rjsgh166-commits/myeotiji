@@ -16,6 +16,10 @@ export default function Page(){
     intro="부모님 생신 잔치, 몇 년에 준비할까요? 양력 생일 기준입니다. 예시 값을 바꾸면 바로 계산돼요."
     calculator={<Planner tool="family-birthday" keys={["birth","month","day"]}/>}
   >
+    <Link href="/guides/family-birthday" className="block rounded-2xl bg-blue-50 p-4 font-bold text-blue-800 hover:underline">
+      <span className="block text-sm text-blue-700">계산 가이드</span>
+      환갑은 만 60세, 칠순은 만 69세에 챙길까? →
+    </Link>
     <h2 className="text-lg font-bold text-gray-900">계산 기준과 주의사항</h2>
     <p>환갑은 태어난 해에서 60년 뒤입니다. 칠순부터는 전통 세는나이와 만 나이 기준을 모두 표시해요. 가족이 어떤 기준으로 기념하는지 먼저 확인하세요.</p>
     <a style={{color:"#1552aa",textDecoration:"underline"}} href="https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=328507">국립국어원 잔치 나이 안내</a> · 2026.12.16 기준

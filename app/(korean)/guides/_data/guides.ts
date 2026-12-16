@@ -1,8 +1,15 @@
+import { planning } from "./planning";
 import type { Metadata } from "next";
 
 import { SITE_NAME, SITE_URL } from "../../../_lib/site";
 
 export type GuideKey =
+  | "pension-age"
+  | "pension-compare"
+  | "retirement-runway"
+  | "retirement-goal"
+  | "deposit-monthly"
+  | "family-birthday"
   | "fee-calculation"
   | "2027-holidays"
   | "age"
@@ -21,6 +28,8 @@ type GuideSection = {
   paragraphs?: string[];
   bullets?: string[];
   table?: GuideTable;
+  note?: string;
+  chart?: { items: [string, number][]; unit: string };
 };
 
 type GuideSource = {
@@ -50,9 +59,11 @@ export type Guide = {
   faqs: { question: string; answer: string }[];
   sources: GuideSource[];
   related: GuideKey[];
+  more?: [string, string][];
 };
 
 export const GUIDES: Record<GuideKey, Guide> = {
+  ...planning,
   "fee-calculation": {
     key: "fee-calculation",
     category: "돈 · 정산",
@@ -624,6 +635,7 @@ export function buildGuideMetadata(key: GuideKey): Metadata {
     creator: SITE_NAME,
     publisher: SITE_NAME,
     alternates: { canonical: guidePath(key) },
+    twitter: { card: "summary", title: guide.title, description: guide.metaDescription ?? guide.description },
     openGraph: {
       type: "article",
       url: guidePath(key),
