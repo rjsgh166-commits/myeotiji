@@ -54,6 +54,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calorie-burn",
     "/dog-age",
     "/guides",
+    "/guides/pension-age",
+    "/guides/pension-compare",
+    "/guides/retirement-runway",
+    "/guides/retirement-goal",
+    "/guides/deposit-monthly",
+    "/guides/family-birthday",
     "/guides/fee-calculation",
     "/guides/2027-holidays",
     "/guides/age",
@@ -79,6 +85,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const editorialGuides = new Set([
     "/guides",
+    "/guides/pension-age",
+    "/guides/pension-compare",
+    "/guides/retirement-runway",
+    "/guides/retirement-goal",
+    "/guides/deposit-monthly",
+    "/guides/family-birthday",
     "/guides/fee-calculation",
     "/guides/2027-holidays",
     "/guides/age",
@@ -91,6 +103,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Report real content-update dates, not the current build date.
   // Avoid fabricating freshness signals for unchanged URLs.
   const materiallyUpdated: Record<string, string> = {
+    "/guides": "2026-12-16",
+    "/guides/pension-age": "2026-12-16",
+    "/guides/pension-compare": "2026-12-16",
+    "/guides/retirement-runway": "2026-12-16",
+    "/guides/retirement-goal": "2026-12-16",
+    "/guides/deposit-monthly": "2026-12-16",
+    "/guides/family-birthday": "2026-12-16",
     "/job-change": "2026-12-14",
     "/hourly-monthly": "2026-12-14",
     "/savings-interest": "2026-12-14",

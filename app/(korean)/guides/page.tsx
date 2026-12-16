@@ -6,7 +6,7 @@ import { GUIDE_KEYS, GUIDES, guidePath } from "./_data/guides";
 export const metadata: Metadata = {
   title: "계산 가이드 | 숫자를 계산하기 전에 알아둘 기준",
   description:
-    "수수료, 만나이, 음력 생일, 2027 공휴일, 중복 할인, 주식 평단처럼 자주 헷갈리는 계산 원리와 공식 자료를 몇이지? 가이드에서 확인하세요.",
+    "국민연금 수령 나이와 조기·연기 수령액, 은퇴 생활비, 예금 월 이자, 환갑과 칠순부터 수수료와 할인까지 실제 계산 예시와 공식 자료를 주제별로 확인하세요.",
   alternates: { canonical: "/guides" },
 };
 
@@ -24,8 +24,14 @@ export default function GuidesPage() {
           </p>
         </header>
 
-        <section className="mt-9 grid gap-4 md:grid-cols-2">
-          {GUIDE_KEYS.map((key) => {
+        <nav aria-label="가이드 주제" className="mt-6 flex flex-wrap gap-2">
+          <Link className="rounded-xl bg-blue-600 px-4 py-3 font-bold text-white" href="#planning">연금·노후·예금·생신</Link>
+          <Link className="rounded-xl bg-white px-4 py-3 font-bold text-blue-800 ring-1 ring-gray-200" href="#everyday">돈·날짜·생활</Link>
+        </nav>
+        {(["planning","everyday"] as const).map(group => (
+        <section key={group} id={group} className="mt-9 grid scroll-mt-24 gap-4 md:grid-cols-2">
+          <h2 className="text-2xl font-black md:col-span-2">{group==="planning"?"연금과 노후 준비 · 가족 생신":"일상에서 자주 쓰는 계산"}</h2>
+          {GUIDE_KEYS.filter(key => Boolean(GUIDES[key].more) === (group==="planning")).map((key) => {
             const guide = GUIDES[key];
             return (
               <article key={key} className="flex h-full flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
@@ -33,8 +39,8 @@ export default function GuidesPage() {
                   <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">{guide.category}</span>
                   <span className="text-xs font-semibold text-slate-400">{guide.readTime}</span>
                 </div>
-                <h2 className="mt-4 text-xl font-black leading-8 tracking-tight">{guide.shortTitle}</h2>
-                <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">{guide.description}</p>
+                <h3 className="mt-4 text-xl font-black leading-8 tracking-tight">{guide.shortTitle}</h3>
+                <p className="mt-3 flex-1 text-base leading-7 text-slate-600">{guide.description}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   <Link href={guidePath(key)} className="inline-flex min-h-11 items-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white hover:bg-slate-800">
                     가이드 읽기 →
@@ -47,6 +53,7 @@ export default function GuidesPage() {
             );
           })}
         </section>
+        ))}
 
         <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
