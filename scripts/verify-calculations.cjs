@@ -119,3 +119,23 @@ for (const rate of [-5,0,3,8])for(const inflation of [0,2,5])for(const start of 
 console.log('all model checks passed')
 
 }
+
+{
+  const {convert,anniversary,countdown}=require("../app/(korean)/family-birthday/calendar.ts");
+  const check=(y,m,d,kind,expected)=>assert.equal(convert(y,m,d,kind).time,Date.parse(expected));
+  check(2026,1,1,"regular","2026-02-17");
+  check(2027,8,15,"regular","2027-09-15");
+  check(2025,6,1,"leap","2025-07-25");
+  check(2025,6,1,"regular","2025-06-25");
+  check(2050,11,18,"regular","2050-12-31");
+  assert.ok(convert(2050,11,19,"regular").error);
+  assert.ok(convert(2026,6,1,"leap").error);
+  assert.ok(convert(2026,2,29,"solar").error);
+  assert.ok(convert(2026,1,31,"regular").error);
+  assert.ok(anniversary(2026,6,1,"leap",false).error);
+  assert.equal(anniversary(2026,6,1,"leap",true).time,convert(2026,6,1,"regular").time);
+  assert.equal(anniversary(2025,6,1,"leap",true).time,Date.parse("2025-07-25"));
+  assert.equal(countdown(0,0),"오늘");
+  assert.equal(countdown(86400000,0),"D-1");
+  console.log("Birthday conversion and intercalary checks passed");
+}

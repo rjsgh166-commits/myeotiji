@@ -10,7 +10,7 @@ export type CalculatorItem = {
 
 export const CALCULATORS: CalculatorItem[] = [
   {"href":"/deposit-monthly","title":"예금 월 이자","shortTitle":"예금 월 이자","description":"목돈을 맡기면 세금 떼고 매달 얼마일까요?","category":"finance","icon":"🏦","aliases":["예금이자","월지급식","세후","이자생활"]},
-  {"href":"/family-birthday","title":"환갑·칠순·팔순","shortTitle":"환갑·칠순·팔순","description":"부모님 생신 잔치, 몇 년에 준비할까요?","category":"date","icon":"🎂","aliases":["회갑","고희","구순","생신"]},
+  {"href":"/family-birthday","title":"환갑·칠순·팔순","shortTitle":"환갑·칠순·팔순","description":"양력·음력 생신과 잔치 날짜, 남은 일수","category":"date","icon":"🎂","aliases":["회갑","고희","구순","생신","음력생신","음력생일","윤달생신"]},
   {"href":"/pension-age","title":"국민연금 수령 나이","shortTitle":"국민연금 수령 나이","description":"내 출생연도라면 몇 살부터 받을 수 있을까요?","category":"pension","icon":"📅","aliases":["노령연금","개시일","국민연금","수령시기"]},
   {"href":"/retirement-runway","title":"노후자금 소진 시점","shortTitle":"노후자금 소진 시점","description":"매달 생활비를 꺼내 쓰면 몇 살까지 버틸까요?","category":"pension","icon":"🌿","aliases":["은퇴","생활비","자산","수명"]},
   {"href":"/retirement-goal","title":"은퇴 필요자금","shortTitle":"은퇴 필요자금","description":"목표 나이까지 생활하려면 얼마를 준비해야 할까요?","category":"pension","icon":"🎯","aliases":["은퇴자금","부족액","노후준비"]},
