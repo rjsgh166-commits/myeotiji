@@ -20,6 +20,12 @@ Module._load = function(id,...args){
   return original.call(this,id,...args);
 };
 const expected = {
+  "/deposit-monthly": "principal interest tax target",
+  "/family-birthday": "birth month day",
+  "/pension-age": "birth month",
+  "/retirement-runway": "asset cost age start income other rate inflation end",
+  "/retirement-goal": "age end cost asset start income other rate inflation",
+  "/pension-compare": "birth base years",
   "/job-change": "7,486,468원",
   "/salary": "예상 월 실수령액3,571,533원",
   "/retirement": "예상 퇴직금8,812,388원",
