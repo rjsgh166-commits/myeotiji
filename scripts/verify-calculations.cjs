@@ -92,6 +92,11 @@ console.log(CALCULATORS.length+" calculator render checks and 16 boundary checks
 {
 const {deposit,pensionAge,pensionComparison,retirement}=require('../app/(korean)/_planning/model.ts')
 assert.equal(deposit(100000000,3,15.4).net,211500)
+assert.equal(deposit(200000,6.5,15.4).net,917)
+assert.equal(deposit(200000,6.5,15.4).annual,10998)
+assert.equal(deposit(100000000,3,15.4,1000000).required,BigInt(472813239))
+assert.equal(deposit(100000000,0,15.4,1).required,null)
+assert.equal(deposit(10000,0.001,99.99,100000000).required,BigInt("1200000000000000000"))
 assert.equal(deposit(500000000,0,15.4).net,0)
 assert.deepEqual([1952,1953,1956,1957,1960,1961,1964,1965,1968,1969].map(pensionAge),[60,61,61,62,62,63,63,64,64,65])
 for(let y=1;y<=5;y++){

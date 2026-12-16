@@ -8,12 +8,11 @@ const label=(text:string,value:string)=><div style={{display:"grid",gap:4,paddin
 export default function Results({tool,v}:{tool:string;v:Values}){
   const normal=pensionAge(v.birth);
   if(tool==="deposit-monthly"){
-    const {gross,net}=deposit(v.principal*10000,v.interest,v.tax);
-    const required=net>0?Math.ceil(v.target*10000/deposit(1,v.interest,v.tax).net-1e-6):0;
+    const {gross,net,annual,required}=deposit(v.principal*10000,v.interest,v.tax,v.target*10000);
     return <>{label("세후 월평균",won(net))}{label("세전 월평균",won(gross))}
-      {label("세후 연 이자",won(net*12))}
-      {label("목표 월 이자에 필요한 원금",net>0?won(required):"세후 이율이 0%라 목표 달성 불가")}
-      <p>원금 × 연 금리 ÷ 12에서 세금을 차감합니다. 역산한 원금은 원 단위로 올립니다.</p></>;
+      {label("세후 연 이자",won(annual))}
+      {label("목표 월 이자에 필요한 원금",required!==null?required.toLocaleString("ko-KR")+"원":"세후 이율이 0%라 목표 달성 불가")}
+      <p>원금 × 연 금리 ÷ 12에서 세금을 차감합니다. 연 이자와 월평균은 각각 원 단위로 반올림합니다. 역산한 원금은 원 단위로 올립니다.</p></>;
   }
   if(tool==="family-birthday"){
     const birthday=(year:number)=>{
@@ -53,10 +52,10 @@ export default function Results({tool,v}:{tool:string;v:Values}){
   if(v.end<=v.age) return <p role="alert">목표 나이를 시작 나이보다 높게 입력하세요.</p>;
   const goal=tool==="retirement-goal";
   const result=retirement(v);
-  const duration=(m:number)=>m<0?v.end+"세까지 충당 가능":age(v.age*12+m)+"부터 부족";
+  const duration=(m:number)=>m<0?v.end+"세 생일 직전까지 충당 가능":age(v.age*12+m)+"부터 부족";
   const value=goal?won(result.needed*10000):duration(result.exhausted);
   const max=Math.max(1,...result.balance);
-  return <>{label(goal?"시작 시점에 필요한 자금":"생활비를 충당할 수 있는 기간",value)}
+  return <>{label(goal?"시작 시점에 필요한 자금":"생활비가 처음 부족해지는 시점",value)}
     {goal?label(result.needed>v.asset?"추가로 필요한 금액":"여유 자금",won(Math.abs(result.needed-v.asset)*10000)):
       label("목표 나이까지 필요한 원금",won(result.needed*10000))}
     {[-10,10].filter(d=>d+v.cost>0).map(d=>{

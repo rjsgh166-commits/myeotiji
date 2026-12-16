@@ -38,8 +38,8 @@ export default function Planner({tool,keys}:{tool:string;keys:string[]}){
     return <div key={k} style={{minWidth:0}}>
       <label>{name}
         <input style={{display:"block",background:"white",color:"#102542",width:"100%",fontSize:20,padding:"10px",borderRadius:10,border:"1px solid #8297b4"}}
-          value={val} id={k} aria-invalid={!valid} maxLength={String(max).length+(precision?precision+1:0)+(min<0?1:0)}
-          inputMode={min<0?"text":precision?"decimal":"numeric"} onChange={e=>set(e.target.value)}/>
+          value={val} id={k} aria-invalid={!valid} maxLength={k==="birth"?4:undefined}
+          inputMode={min<0?"text":precision?"decimal":"numeric"} onChange={e=>set(e.target.value)} onFocus={e=>e.currentTarget.select()}/>
       </label>
       {!valid?<span style={{color:"#a21a12"}}>{min}~{max} 범위의 {precision?"소수 "+precision+"자리 이내 숫자":"정수"}를 입력하세요.</span>:
       name.includes("만원")?<small>{(v[k]*10000).toLocaleString("ko-KR")}원</small>:null}
@@ -49,9 +49,10 @@ export default function Planner({tool,keys}:{tool:string;keys:string[]}){
     </div>;
   });
   return <>
+    <a href="#planning-result" style={{display:"inline-block",marginBottom:16,color:"#174fa1",textDecoration:"underline",paddingBlock:8}}>계산 결과 바로 보기 ↓</a>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,240px),1fr))",gap:16}}>{inputs}</div>
     <button type="button" style={{cursor:"pointer",paddingBlock:14,color:"#174fa1",textDecoration:"underline"}} onClick={()=>setRaw({})}>예시로 초기화</button>
-    <section aria-live="polite" style={{background:"#eff6ff",padding:18,borderRadius:18}}>
+    <section id="planning-result" tabIndex={-1} aria-live="polite" style={{scrollMarginTop:90,background:"#eff6ff",padding:18,borderRadius:18}}>
       {errors.length?<p>{errors[0]} 입력값을 확인하세요.</p>:<Results tool={tool} v={v}/>}
     </section>
   </>;

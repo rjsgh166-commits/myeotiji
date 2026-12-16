@@ -1,10 +1,23 @@
 export const pensionAge = (y:number) =>
   y < 1953 ? 60 : y < 1957 ? 61 : y < 1961 ? 62 : y < 1965 ? 63 : y < 1969 ? 64 : 65;
 
-export const deposit = (amount:number, rate:number, tax:number) => {
-  const gross = amount * rate / 1200;
-  return { gross, net: gross * (1 - tax/100) };
-};
+// Annual rate in thousandths of a percent, tax in hundredths.
+// Round the annual and monthly figures separately, not twelve rounded payments.
+export function deposit(amount:number, rate:number, tax:number, target=0) {
+  const milli = BigInt(Math.round(rate * 1000));
+  const numerator = milli * BigInt(10000 - Math.round(tax * 100));
+  const denominator = BigInt(12000000000);
+  const product = BigInt(amount) * numerator;
+  const rounded = (n:bigint) => Number((n + denominator / BigInt(2)) / denominator);
+  return {
+    gross: rounded(BigInt(amount) * milli * BigInt(10000)),
+    net: rounded(product),
+    annual: rounded(product * BigInt(12)),
+    required: numerator > BigInt(0)
+      ? (BigInt(target) * denominator + numerator - BigInt(1)) / numerator
+      : null,
+  };
+}
 
 export function pensionComparison(base:number, years:number) {
   const early = base * (100 - 6*years)/100;
