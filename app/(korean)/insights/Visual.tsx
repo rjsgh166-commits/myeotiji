@@ -158,6 +158,11 @@ function Lines({
 }
 function Graphic({ slug }: { slug: string }) {
   switch (slug) {
+    case "december-january-retirement":
+      return <>{[9,10].map(m=><div key={m} style={{marginBlock:16}}>
+      <b>{m===9?"12월 1일 퇴직 · 91일":"1월 1일 퇴직 · 92일"}</b>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:3,marginTop:6}}>
+      {[9,10,11,12].map(x=><div key={x} style={{textAlign:"center",fontSize:17,background:x<m||x>m+2?"#fff":x===9||x===12?"#164574":"#dfedff",color:x===m-1||x===m+3||x===10||x===11?"#132f51":"white"}}>{x}월<br/>{x<m||x>m+2?"—":x%2?"30일":"31일"}</div>)}</div></div>)}</>;
     case "salary-raise-5":
       return <>{[2,4,6].map(d=><div key={d} style={{marginBlock:14}}>
         공제 {d}만 원 · <b>입금 증가 {20-d}만 원</b>
