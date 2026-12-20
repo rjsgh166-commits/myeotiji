@@ -10,6 +10,14 @@ const saving: Source = [
 ];
 export const reviewed = "2026-12-14";
 export const evidence: Record<string, Evidence> = {
+  "pension-gap":{
+    scope:"2026년 12월 20일 기준 가상 가구입니다. 물가와 이자, 별도 비상금, 첫 입금일 이후 지출은 제외합니다.",
+    formula:"필요 현금 = 월 생활비 × 전체 개월 수 − 월 생활비와 세후 수입 중 작은 금액 × 공백 중 일한 개월 수. 매달 부족액을 따로 더해 대조했습니다. 조기·연기연금과 개인별 수급액은 계산하지 않습니다.",
+    references:[
+      ["https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do","국민연금공단 · 노령연금 가입기간, 개시 연령과 청구처 (2026-12-20 확인)"],
+      ["https://m.nps.or.kr/pnsinfo/ntpsklg/getOHAF0048M0.do?menuId=MN24001117&tab=tab2","국민연금공단 · 지급 기간과 정기 지급일 (2026-12-20 확인)"]
+    ]
+  },
   "december-january-retirement":{
  scope:"일반 퇴직금 대상자로 중간정산과 제외 기간이 없다고 가정합니다. 확정기여형(DC) 계좌에는 적용하지 않습니다. 임금과 통상임금은 사례용 가정이며 퇴직소득세는 제외했습니다.",
  formula:"세전 퇴직금 = (석 달 산입 임금 ÷ 해당 일수와 하루 통상임금 중 큰 값) × 30 × 재직일수 ÷ 365. 통상임금 하한이 작동하지 않을 때 두 금액이 같아지는 석 달 임금은 910만 원 × 92 ÷ 91 × 3,650 ÷ 3,681입니다. 날짜 차와 분수 계산으로 세 사례를 검산했습니다.",

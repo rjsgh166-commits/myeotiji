@@ -8,6 +8,35 @@ const { JSDOM } = require('jsdom');
 const output = path.resolve(__dirname, '../.next/server/app');
 const baseline = require('./fixtures/korean-v35-seo.json');
 Object.assign(baseline, Object.fromEntries(Object.entries(require('./fixtures/content-review-2026-12.json')).map(([file, body]) => [file, { ...baseline[file], body }])));
+// Rendered on main 8546422 after adding the six pension, savings and family guides.
+const planningReview = {
+  "guides.html": {
+    "head": "77a19c5419f6f1de9a30fe4c211f322d7f45e40491e15f14ff146f2053a44058",
+    "body": "3e1a437143704229ff32a60fd0228e6687c643101cdb6fb63bdd1ec8636783ab"
+  },
+  "index.html": {
+    "body": "543b21a8e794a91ad8cae24d9e9b8ee56fd4ef5fae0d7340c7855b058919c73b"
+  },
+  "guides/stacked-discount.html": {
+    "head": "e0d2ac8b642d1fe04216245369c129beb74dbda845adf8069aa06b2af6fb72eb"
+  },
+  "guides/2027-holidays.html": {
+    "head": "08f9af6b01818f9df6a7f336a706e6a655eee9eec24069fd4c20ac8b3e0afde6"
+  },
+  "guides/age.html": {
+    "head": "960b3c59f225d36bd23f2369b364476f8f0ddb22210608555348d79fe68882e0"
+  },
+  "guides/lunar-birthday.html": {
+    "head": "1e3fe638ebddd56764d779f27260a69a00ef08d4e4224434f797c33a48e7a179"
+  },
+  "guides/stock-average.html": {
+    "head": "780b5d13dcad73d2b624da93a5d05b1343bb8110b576b28cbc5a09a3ce57fb62"
+  },
+  "guides/fee-calculation.html": {
+    "head": "28879587f76e1ec43fbbd5d601e806b7317f9b95079dd4c5123998c93a3f9bcf"
+  }
+};
+for (const [file, hashes] of Object.entries(planningReview)) Object.assign(baseline[file], hashes);
 const snippetUpdates = require('./fixtures/search-snippet-updates.json');
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 function metaTags(source) {
@@ -36,6 +65,8 @@ function bodyText(source) {
 }
 const calculators = new Set([...fs.readFileSync(path.join(__dirname, "../app/_lib/calculators.ts"), "utf8").matchAll(/href: "\/([^"]+)"/g)].map(match => match[1] + ".html"));
 assert.equal(calculators.size, 24);
+const planningCalculators = [...fs.readFileSync(path.join(__dirname, "../app/_lib/calculators.ts"), "utf8").matchAll(/"href":"\/([^"]+)"/g)].map(match => match[1] + ".html");
+assert.equal(planningCalculators.length, 6);
 for (const [file, expected] of Object.entries(baseline)) {
   const source = fs.readFileSync(path.join(output, file), 'utf8');
   assert.equal((source.match(/<section data-worked-example/g) || []).length, calculators.has(file) ? 1 : 0, file + ": worked comparison count");
@@ -63,7 +94,7 @@ const sitemap = fs.readFileSync(path.join(output, 'sitemap.xml.body'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 const insights = urls.filter(url => new URL(url).pathname.startsWith('/insights/'));
 assert(insights.length >= 4);
-assert.equal(urls.length, 306 + insights.length);
+assert.equal(urls.length, 318 + insights.length);
 assert.equal(new Set(urls).size, urls.length);
 const hub = fs.readFileSync(path.join(output, 'insights.html'), 'utf8');
 const rssTag = '<link rel="alternate" type="application/rss+xml" href="https://myeotiji.kr/rss.xml"/>';
@@ -114,7 +145,7 @@ for (const url of insights) {
   assert(story.querySelector('#basis time') && story.querySelector('a[href="#basis"]'), route);
   dom.window.close();
   assert(article.includes('href="/insights"') && article.includes('rel="canonical" href="'+url+'"'),route);
-  assert([...calculators].some(file => article.includes('href="/'+file.slice(0,-5)+'"')),route);
+  assert([...calculators, ...planningCalculators].some(file => article.includes('href="/'+file.slice(0,-5)+'"')),route);
 }
 let international = 0;
 for (const url of urls) {

@@ -158,6 +158,11 @@ function Lines({
 }
 function Graphic({ slug }: { slug: string }) {
   switch (slug) {
+    case "pension-gap":
+      return <div style={{fontSize:18,color:"#142f51"}}>
+        <Bars rows={[1,2,3,4,5].map(year => [year+"년 차",year===1?1800:2880,year===1?"1,800만 원":"2,880만 원"])} />
+        <p>{readable("첫해 1,800만 원")}<br />{readable("이후 4년간 1억 1,520만 원")}</p>
+      </div>;
     case "december-january-retirement":
       return <>{[9,10].map(m=><div key={m} style={{marginBlock:16}}>
       <b>{m===9?"12월 1일 퇴직 · 91일":"1월 1일 퇴직 · 92일"}</b>
