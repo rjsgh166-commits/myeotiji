@@ -146,6 +146,16 @@ export default function AnnualLeavePage() {
           </div>
         </section>
 
+        <section className="mt-5 rounded-3xl bg-white p-5 text-sm leading-6 text-gray-700 sm:p-6">
+          <h2 className="text-lg font-bold text-gray-950">3년차 연차는 15일일까요, 16일일까요?</h2>
+          <p className="mt-3">입사 3년차에 들어가는 날과 만 3년을 채우는 날은 1년 차이가 나요. 2024년 7월 1일 입사 후 계속 근무하고 매년 출근율이 80% 이상인 경우를 볼게요.</p>
+          <dl className="mt-3 divide-y divide-slate-200">
+            <div className="py-2"><dt className="font-bold">2026년 7월 1일 · 만 2년</dt><dd>3년차가 시작되며 입사일 기준 연차 15일이 발생합니다.</dd></div>
+            <div className="py-2"><dt className="font-bold">2027년 7월 1일 · 만 3년</dt><dd>4년차에 들어서면서 가산 휴가 1일을 더해 16일이 됩니다.</dd></div>
+          </dl>
+          <p className="mt-2">위 연차 일수 계산은 해당 기준일의 발생분만 보여 줍니다. 이미 쓴 휴가는 아래 잔여 연차에서 빼세요.</p>
+          <a className="inline-block py-3 font-bold text-blue-800 underline" href="https://www.law.go.kr/법령/근로기준법/제60조">근로기준법 제60조 확인</a>
+        </section>
         <nav aria-label="근속기간과 연차 활용" className="mt-4 grid gap-2 text-sm font-bold text-blue-800 sm:grid-cols-3">
           <Link className="rounded-xl bg-blue-50 p-4" href="/days?mode=work">근속연수와 총 경과일 계산 →</Link>
           <Link className="rounded-xl bg-blue-50 p-4" href="/insights/first-year-leave">1년 미만 연차 발생 기준과 입사월별 예시 →</Link>

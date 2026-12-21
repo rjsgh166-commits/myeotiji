@@ -1,3 +1,4 @@
+import { GuideCalendar } from "./MonthGrid";
 import Link from "next/link";
 import ResultActionBar from "../../../../_components/ResultActionBar";
 import HolidayPlannerButton from "./HolidayPlannerButton";
@@ -100,6 +101,13 @@ export default function HolidayGuidePage({ guide }: { guide: HolidayGuide }) {
           ))}
         </section>
 
+        <GuideCalendar slug={guide.slug} />
+        {guide.slug === "chuseok" && (
+          <Link className="mt-4 block rounded-xl bg-blue-50 p-4 font-bold text-blue-800" href="/insights/2027-no-friday">금요일을 비울 수 없다면? 추석 전 월요일에 쉬는 일정 비교 →</Link>
+        )}
+        {guide.slug.startsWith("pto-") && (
+          <Link className="mt-4 block rounded-xl bg-blue-50 p-4 font-bold text-blue-800" href="/annual-leave">휴가를 정하기 전에 남은 연차 일수 계산하기 →</Link>
+        )}
         <section id="plans" className="mt-10 scroll-mt-20">
           <h2 className="text-2xl font-bold">{guide.planHeading}</h2>
           <p className="mt-2 text-sm leading-6 text-slate-500">{guide.planIntro}</p>

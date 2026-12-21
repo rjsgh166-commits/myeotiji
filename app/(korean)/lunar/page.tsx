@@ -458,7 +458,7 @@ export default function LunarPage() {
                   NEXT 5 YEARS
                 </p>
                 <h2 className="mt-2 text-lg font-bold">
-                  음력 생일·기념일의 5년간 양력 날짜
+                  <span id="lunar-years" tabIndex={-1} className="scroll-mt-24">음력 생일·기념일의 5년간 양력 날짜</span>
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-gray-500">
                   입력한 음력 {pad(Number(month))}월 {pad(Number(day))}일이
@@ -509,7 +509,7 @@ export default function LunarPage() {
         )}
 
         <section className="mt-6 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-200 sm:p-8">
-          <h2 className="text-lg font-bold">음력 계산기 사용 예시</h2>
+          <h2 className="text-lg font-bold">음력 양력 계산, 어느 방향으로 바꿀까요?</h2>
 
           <div className="mt-5 grid gap-4 text-sm leading-6 text-gray-600 md:grid-cols-2">
             <div className="rounded-2xl bg-gray-50 p-5">
@@ -530,8 +530,13 @@ export default function LunarPage() {
         </section>
 
         <section className="mt-5 rounded-2xl bg-blue-50 p-5 text-sm leading-6">
-          <h2 className="font-bold text-blue-950">올해 부모님 음력 생신을 찾으시나요?</h2>
+          <h2 className="font-bold text-blue-950">음력 생일 계산기에 태어난 해를 넣어야 하나요?</h2>
           <p className="mt-2">음력 → 양력에서 출생 연도 대신 생신을 챙길 음력 연도를 입력하세요. 음력 12월 생신은 양력으로 이듬해가 될 수 있어요. 윤달에 태어나셨다면 가족이 평달에도 챙기는지 먼저 확인해 보세요.</p>
+          <p className="mt-2">예를 들어 매년 음력 8월 15일에 생일을 챙긴다면 2027년 평달 8월 15일은 양력 9월 15일 수요일이에요. 아래 버튼을 누르면 입력값이 이 예시로 바뀌고 5년치 결과가 표시돼요.</p>
+          <button type="button" className="mt-3 rounded-xl bg-blue-700 px-4 py-3 font-bold text-white" onClick={() => {
+            setMode("lunar-to-solar"); setYear("2027"); setMonth("08"); setDay("15"); setIsLeapMonth(false);
+            requestAnimationFrame(() => document.getElementById("lunar-years")?.focus());
+          }}>음력 8월 15일 예시 적용하기 ↑</button>
           <Link href="/family-birthday" className="mt-2 block py-3 font-bold text-blue-800">출생일로 다음 생신과 환갑·칠순 날짜 찾기 →</Link>
           <Link href="/guides/lunar-birthday" className="block py-3 font-bold text-blue-800">음력 생일과 윤달 계산 예시 보기 →</Link>
         </section>

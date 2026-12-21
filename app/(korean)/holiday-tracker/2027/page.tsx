@@ -1,3 +1,4 @@
+import { events, holidays, MonthGrid } from "./_components/MonthGrid";
 import type { Metadata } from "next";
 import Link from "next/link";
 import RelatedCalculators from "../../../_components/RelatedCalculators";
@@ -38,35 +39,6 @@ const twoDayPlans = [
   { rank: "3", period: "4/30(금) ~ 5/5(수)", days: "6일", pto: "4/30(금), 5/4(화)", note: "노동절·어린이날 사이 연결" },
 ] as const;
 
-const events: readonly [number, number, number, string][] = [
-  [1, 1, 1, "신정"],
-  [2, 6, 8, "설날 연휴"],
-  [2, 9, 9, "설날 대체공휴일"],
-  [3, 1, 1, "삼일절"],
-  [5, 1, 1, "노동절"],
-  [5, 3, 3, "노동절 대체공휴일"],
-  [5, 5, 5, "어린이날"],
-  [5, 13, 13, "부처님오신날"],
-  [6, 6, 6, "현충일"],
-  [7, 17, 17, "제헌절"],
-  [7, 19, 19, "제헌절 대체공휴일"],
-  [8, 15, 15, "광복절"],
-  [8, 16, 16, "광복절 대체공휴일"],
-  [9, 14, 16, "추석 연휴"],
-  [10, 3, 3, "개천절"],
-  [10, 4, 4, "개천절 대체공휴일"],
-  [10, 9, 9, "한글날"],
-  [10, 11, 11, "한글날 대체공휴일"],
-  [12, 25, 25, "성탄절"],
-  [12, 27, 27, "성탄절 대체공휴일"],
-];
-const weekdays = "일월화수목금토";
-function dateLabel(month: number, day: number) {
-  return `${month}/${day}(${weekdays[new Date(Date.UTC(2027, month - 1, day)).getUTCDay()]})`;
-}
-const holidays = events.map(([month, start, end, name]) => [
-  dateLabel(month, start) + (start === end ? "" : "~" + dateLabel(month, end)), name,
-]);
 const monthLinks: Record<number, string> = { 2: "seollal", 5: "may", 9: "chuseok", 10: "october" };
 
 function YearCalendar() {
@@ -77,8 +49,6 @@ function YearCalendar() {
       <div className="mt-4 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 12 }, (_, i) => {
           const month = i + 1;
-          const first = new Date(Date.UTC(2027, i, 1)).getUTCDay();
-          const count = new Date(Date.UTC(2027, month, 0)).getUTCDate();
           const list = events.filter(([m]) => m === month);
           const slug = monthLinks[month];
           return (
@@ -88,19 +58,7 @@ function YearCalendar() {
                 {list[0]?.[3] ?? "별도 공휴일 없음"}{list.length > 1 && " 외 " + (list.length - 1) + "건"}
               </summary>
               <div className="px-4 pb-4">
-                <div className="grid grid-cols-7 text-center text-sm leading-8">
-                  {[...weekdays].map(day => <span key={day} className="font-bold">{day}</span>)}
-                  {Array.from({ length: count }, (_, j) => {
-                    const day = j + 1;
-                    const event = list.find(([, start, end]) => start <= day && day <= end);
-                    const weekDay = (first + j) % 7;
-                    return <span key={day} style={j === 0 ? { gridColumnStart: first + 1 } : undefined}
-                      className={event ? "rounded-lg bg-rose-100 font-bold text-rose-800" : weekDay === 0 ? "text-rose-700" : weekDay === 6 ? "text-blue-700" : ""}>
-                      {day}
-                    </span>;
-                  })}
-                </div>
-                {list.map(([, start, end, name]) => <p className="mt-2 text-sm" key={name}>{start}{end !== start && "–" + end}일 · {name}</p>)}
+                <MonthGrid month={month} />
                 {slug && <Link href={"/holiday-tracker/2027/" + slug} className="mt-2 block py-3 text-sm font-bold text-blue-700">{month}월 연차 날짜 비교하기 →</Link>}
               </div>
             </details>
@@ -187,12 +145,16 @@ export default function Holiday2027Page() {
         </section>
 
         <YearCalendar />
+        <p className="mt-3 text-sm leading-6 text-slate-700">
+          7월 17일 제헌절은 토요일이라 19일 월요일까지 사흘을 쉴 수 있어요. 주 5일 근무라면 16일 금요일에 연차를 써서 4일로 늘릴 수 있습니다.{" "}
+          <Link href="/annual-leave" className="font-bold text-blue-800 underline">내 잔여 연차 계산하기</Link>
+        </p>
 
         <section className="mt-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-2xl font-bold">2027 연휴 상세 가이드</h2>
-              <p className="mt-2 text-sm text-slate-500">연차 개수와 시기별로 바로 찾을 수 있게 정리했어요.</p>
+              <h2 className="text-2xl font-bold">2027년 연차 쓰기 좋은 날은 언제일까요?</h2>
+              <p className="mt-2 text-sm text-slate-500">긴 여행은 9월 추석, 짧은 여행 두 번은 10월이 좋아요. 연차 하루만 쓸 수 있다면 설·5월·추석을 비교해 보세요.</p>
             </div>
             <Link href="/holiday-tracker" className="text-sm font-bold text-blue-600 hover:text-blue-700">남은 연차 전체 최적화 →</Link>
           </div>

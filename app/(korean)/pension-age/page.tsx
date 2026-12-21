@@ -30,13 +30,16 @@ export default function Page(){
         </tr>
       ))}</tbody>
     </table>
-    <p>예를 들어 1964년 5월생은 2027년 5월에 만 63세가 됩니다. 1965년 5월생은 기준 연령이 만 64세로 바뀌어 2029년 5월에 도달해요.</p>
+    <h3 className="pt-3 font-bold">1964년생과 1965년생의 국민연금 수령 시기가 왜 2년 차이 날까요?</h3>
+    <p>같은 5월생이라도 1964년생은 만 63세가 되는 2027년 5월, 1965년생은 만 64세가 되는 2029년 5월에 정상 수령 연령에 도달해요. 두 출생연도 사이에서 기준 연령이 한 살 올라가기 때문입니다.</p>
+    <h3 className="pt-3 font-bold">국민연금 조기수령 나이가 되면 바로 받을 수 있나요?</h3>
+    <p>1965년생은 만 59세부터 조기노령연금을 검토할 수 있어요. 가입기간과 소득 요건을 충족하고 직접 청구해야 하며, 앞당긴 기간에 따라 연금액이 줄어듭니다.</p>
     <h2 className="text-lg font-bold text-gray-900">계산 기준과 주의사항</h2>
     <p>일반 노령연금 가입기간 10년 이상을 전제로 한 연령 도달 시점입니다. 실제 첫 입금월은 청구와 자격에 따라 달라집니다. 조기 수령은 소득이 있는 업무에 종사하지 않는 등 요건이 있습니다.</p>
     <a style={{color:"#1552aa",textDecoration:"underline"}} href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do">국민연금공단 노령연금 안내</a> · 2026.12.16 기준
     <nav aria-label="관련 계산기" className="grid gap-3 border-t border-gray-200 pt-4 font-bold text-blue-700 sm:grid-cols-2">
       
-      <Link className="block py-3 font-bold text-blue-800" href="/pension-compare">국민연금 조기·연기 비교 계산기 →</Link>
+      <Link className="block py-3 font-bold text-blue-800" href="/pension-compare">조기수령과 정상 수령의 월 연금액 비교하기 →</Link>
       <Link href="/retirement-runway">노후자금 소진 시점 계산기 →</Link>
     </nav>
   </PlanningPage>;

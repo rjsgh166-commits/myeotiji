@@ -552,7 +552,7 @@ export default function DaysPage() {
               <div className="flex items-start gap-3">
                 <div className="text-3xl">{currentMode.icon}</div>
                 <div>
-                  <h2 className="text-xl font-black">{currentMode.label}</h2>
+                  <h2 id="date-input" tabIndex={-1} className="scroll-mt-24 text-xl font-black">{currentMode.label}</h2>
                   <p className="mt-1 text-sm leading-6 text-gray-500">
                     {currentMode.description}
                   </p>
@@ -692,9 +692,24 @@ export default function DaysPage() {
           />
         </section>
 
+        <section aria-label="날짜 계산 방법" className="mt-6 grid gap-4 sm:grid-cols-2">
+          {([
+            ["work", "근속연수 계산기에서 입사일도 하루로 셀까요?", "1월 1일에 입사했다면 1월 2일에는 하루가 지났어요. 재직기간은 입사일부터 오늘까지의 경과일로 계산하므로 실제 출근 일수와 달라요.", "입사일로 근속기간 계산"],
+            ["couple", "커플 디데이 계산기에서 100일은 언제인가요?", "처음 만난 날부터 1일째로 세요. 2027년 1월 1일에 만났다면 99일 뒤인 4월 10일이 100일째입니다.", "우리의 100일과 1,000일 확인"],
+          ] as const).map(([key, heading, example, label]) => (
+            <div key={key} className="rounded-2xl bg-white p-5 text-sm leading-6">
+              <h2 className="text-base font-bold">{heading}</h2>
+              <p className="mt-2 text-gray-700">{example}</p>
+              <button type="button" className="mt-2 min-h-12 text-left font-bold text-blue-800 underline" onClick={() => {
+                selectMode(key);
+                requestAnimationFrame(() => document.getElementById("date-input")?.focus());
+              }}>{label} ↑</button>
+            </div>
+          ))}
+        </section>
         <section className="mt-6 rounded-2xl bg-white p-5">
-          <h2 className="font-bold">10,000일은 몇 년일까요?</h2>
-          <p className="mt-2 text-sm leading-6 text-gray-700">약 27년 4개월입니다. 중간에 낀 윤년과 월별 일수에 따라 날짜가 달라져요. 예를 들어 2000년 1월 1일에 태어났다면 10,000일이 지난 날은 2027년 5월 19일이에요.</p>
+          <h2 className="font-bold">태어난 지 10,000일은 몇 살일까요?</h2>
+          <p className="mt-2 text-sm leading-6 text-gray-700">만 27세로, 생일에서 약 4개월이 더 지난 때입니다. 중간에 낀 윤년과 월별 일수에 따라 날짜가 달라져요. 예를 들어 2000년 1월 1일에 태어났다면 10,000일이 지난 날은 2027년 5월 19일이에요.</p>
         </section>
         <section className="mt-10 rounded-2xl border border-blue-100 bg-blue-50 p-5 sm:p-6" aria-labelledby="days-pregnancy-link-title">
           <h2 id="days-pregnancy-link-title" className="text-base font-black text-gray-900">출산 예정일까지 남은 날짜가 궁금한가요?</h2>

@@ -67,7 +67,7 @@ export default function CompoundPage() {
         <header className="mt-7">
           <p className="text-sm font-bold text-blue-600">INVESTMENT</p>
           <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
-            복리 계산기 · 월 적립식과 거치식
+            적립식 복리 계산기 · 거치식과 비교
           </h1>
           <p className="mt-3 text-sm leading-6 text-gray-500">
             매달 적립만 한다면 초기 투자금을 0원으로, 목돈을 한 번만 넣는다면 매월 투자금을 0원으로 설정하세요. 두 금액을 함께 입력해도 돼요.
@@ -124,7 +124,7 @@ export default function CompoundPage() {
             </label>
           </section>
 
-          <section className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
+          <section id="compound-summary" tabIndex={-1} aria-label="복리 계산 결과" className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
             {result ? (
               <>
                 <div className="rounded-2xl bg-blue-600 p-6 text-white">
@@ -154,7 +154,7 @@ export default function CompoundPage() {
               </div>
             )}
 
-            <p className="mt-5 text-xs leading-5 text-gray-400">
+            <p className="mt-5 text-xs leading-5 text-gray-600">
               연 수익률이 매년 동일하게 유지된다고 가정하고 월 단위로 복리 계산하며,
               매월 투자금은 월말에 납입하는 것으로 계산합니다. 세금·수수료는 제외합니다.
             </p>
@@ -189,6 +189,17 @@ export default function CompoundPage() {
             { label: "예상 수익", value: won(result.profit) + "원" },
           ]} />
         )}
+
+        <section className="mt-6 rounded-3xl bg-white p-5 text-sm leading-6 sm:p-6">
+          <h2 className="text-lg font-bold">매달 50만 원씩 20년을 모으면 얼마일까요?</h2>
+          <p className="mt-2">목돈 없이 매월 말에 50만 원씩 240번 넣으면 원금은 1억 2,000만 원이에요. 연 5%의 수익률이 일정하다고 가정하면 세금과 수수료를 빼기 전 예상 자산은 약 2억 290만 원입니다.</p>
+          <h3 className="mt-4 font-bold">월복리 계산기마다 결과가 다른 이유</h3>
+          <p className="mt-1">여기서는 12개월 동안 복리로 정확히 5%가 되도록 월 수익률을 약 0.4074%로 환산합니다. 연 5%를 단순히 12로 나누거나 월초에 납입하면 결과가 달라져요.</p>
+          <button type="button" className="mt-3 rounded-xl bg-blue-700 px-4 py-3 font-bold text-white" onClick={() => {
+            setInitial("0"); setMonthly("500000"); setRate("5"); setYears("20");
+            requestAnimationFrame(() => document.getElementById("compound-summary")?.focus());
+          }}>입력값을 월 50만 원 · 연 5% · 20년으로 변경 ↑</button>
+        </section>
 
         <Link href="/goal-savings" className="mt-5 block rounded-2xl bg-blue-50 p-5 font-bold text-blue-800">목표 금액을 모으려면 매달 얼마가 필요할까요? →</Link>
         <RelatedCalculators currentHref="/compound" />
