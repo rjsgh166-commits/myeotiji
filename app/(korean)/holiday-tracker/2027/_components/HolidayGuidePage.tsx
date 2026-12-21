@@ -58,6 +58,11 @@ export default function HolidayGuidePage({ guide }: { guide: HolidayGuide }) {
           <p className="mt-5 text-sm font-bold text-amber-700">{guide.eyebrow}</p>
           <h1 className="mt-2 max-w-4xl text-3xl font-bold tracking-tight sm:text-5xl">{guide.title}</h1>
           <p className="mt-5 max-w-4xl text-sm leading-7 text-slate-600 sm:text-base">{guide.description}</p>
+          <nav aria-label="일정 탐색" className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
+            <a href="#plans" className="rounded-xl bg-blue-700 px-4 py-3 text-white">연차 신청일 비교</a>
+            <Link href="/holiday-tracker/2027#calendar" className="rounded-xl border border-blue-200 bg-white px-4 py-3 text-blue-800">2027년 달력</Link>
+            <Link href="/guides/2027-holidays" className="rounded-xl bg-white px-4 py-3 text-blue-800">대체공휴일 목록</Link>
+          </nav>
         </header>
 
         <section className="mt-8 overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-orange-50 p-6 sm:p-8">
@@ -95,7 +100,7 @@ export default function HolidayGuidePage({ guide }: { guide: HolidayGuide }) {
           ))}
         </section>
 
-        <section className="mt-10">
+        <section id="plans" className="mt-10 scroll-mt-20">
           <h2 className="text-2xl font-bold">{guide.planHeading}</h2>
           <p className="mt-2 text-sm leading-6 text-slate-500">{guide.planIntro}</p>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
@@ -140,7 +145,7 @@ export default function HolidayGuidePage({ guide }: { guide: HolidayGuide }) {
 
         <section className="mt-10 rounded-3xl bg-blue-600 p-6 text-white sm:p-8">
           <p className="text-sm font-semibold text-white">남은 연차가 더 있다면</p>
-          <h2 className="mt-2 text-2xl font-bold">한 번의 연휴 말고, 1년 전체 연차를 최적화하세요.</h2>
+          <h2 className="mt-2 text-2xl font-bold">남은 연차로 다른 달에는 얼마나 쉴 수 있을까요?</h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-white">남은 연차를 입력하면 한 번 길게 · 효율 최우선 · 자주 쉬기 기준으로 서로 겹치지 않는 연휴 포트폴리오를 계산합니다.</p>
           <div className="mt-5"><HolidayPlannerButton ptoBudget={guide.plannerBudget} style={guide.plannerStyle} /></div>
         </section>

@@ -4,7 +4,7 @@ import RelatedCalculators from "../../../_components/RelatedCalculators";
 import ResultActionBar from "../../../_components/ResultActionBar";
 
 export const metadata: Metadata = {
-  title: "2027 황금연휴 | 연차 2일로 추석 9일 쉬기",
+  title: "2027년 달력·황금연휴 | 월별 공휴일과 연차 추천",
   description:
     "우주항공청 2027년 월력요항 공식 기준. 2027년 공휴일 72일, 주5일제 휴일 119일, 3일 이상 연휴 10번과 연차 1~2일 황금연휴 조합을 확인하세요.",
   keywords: [
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "article",
     url: "/holiday-tracker/2027",
-    title: "2027 황금연휴 | 연차 2일로 추석 9일 쉬기",
+    title: "2027년 달력·황금연휴 | 월별 공휴일과 연차 추천",
     description: "우주항공청 2027년 월력요항 기준으로 가장 좋은 연차 조합을 확인하세요.",
   },
 };
@@ -38,28 +38,79 @@ const twoDayPlans = [
   { rank: "3", period: "4/30(금) ~ 5/5(수)", days: "6일", pto: "4/30(금), 5/4(화)", note: "노동절·어린이날 사이 연결" },
 ] as const;
 
-const holidays = [
-  ["1/1(금)", "신정"],
-  ["2/6(토)~2/8(월)", "설날 연휴"],
-  ["2/9(화)", "설날 대체공휴일"],
-  ["3/1(월)", "삼일절"],
-  ["5/1(토)", "노동절"],
-  ["5/3(월)", "노동절 대체공휴일"],
-  ["5/5(수)", "어린이날"],
-  ["5/13(목)", "부처님오신날"],
-  ["6/6(일)", "현충일"],
-  ["7/17(토)", "제헌절"],
-  ["7/19(월)", "제헌절 대체공휴일"],
-  ["8/15(일)", "광복절"],
-  ["8/16(월)", "광복절 대체공휴일"],
-  ["9/14(화)~9/16(목)", "추석 연휴"],
-  ["10/3(일)", "개천절"],
-  ["10/4(월)", "개천절 대체공휴일"],
-  ["10/9(토)", "한글날"],
-  ["10/11(월)", "한글날 대체공휴일"],
-  ["12/25(토)", "성탄절"],
-  ["12/27(월)", "성탄절 대체공휴일"],
-] as const;
+const events: readonly [number, number, number, string][] = [
+  [1, 1, 1, "신정"],
+  [2, 6, 8, "설날 연휴"],
+  [2, 9, 9, "설날 대체공휴일"],
+  [3, 1, 1, "삼일절"],
+  [5, 1, 1, "노동절"],
+  [5, 3, 3, "노동절 대체공휴일"],
+  [5, 5, 5, "어린이날"],
+  [5, 13, 13, "부처님오신날"],
+  [6, 6, 6, "현충일"],
+  [7, 17, 17, "제헌절"],
+  [7, 19, 19, "제헌절 대체공휴일"],
+  [8, 15, 15, "광복절"],
+  [8, 16, 16, "광복절 대체공휴일"],
+  [9, 14, 16, "추석 연휴"],
+  [10, 3, 3, "개천절"],
+  [10, 4, 4, "개천절 대체공휴일"],
+  [10, 9, 9, "한글날"],
+  [10, 11, 11, "한글날 대체공휴일"],
+  [12, 25, 25, "성탄절"],
+  [12, 27, 27, "성탄절 대체공휴일"],
+];
+const weekdays = "일월화수목금토";
+function dateLabel(month: number, day: number) {
+  return `${month}/${day}(${weekdays[new Date(Date.UTC(2027, month - 1, day)).getUTCDay()]})`;
+}
+const holidays = events.map(([month, start, end, name]) => [
+  dateLabel(month, start) + (start === end ? "" : "~" + dateLabel(month, end)), name,
+]);
+const monthLinks: Record<number, string> = { 2: "seollal", 5: "may", 9: "chuseok", 10: "october" };
+
+function YearCalendar() {
+  return (
+    <section id="calendar" className="mt-8 scroll-mt-20">
+      <h2 className="text-2xl font-bold">2027년 월별 공휴일 달력</h2>
+      <p className="mt-2 text-sm leading-6 text-slate-600">월을 눌러 날짜를 펼쳐보세요. 붉은 배경은 공휴일과 대체공휴일입니다.</p>
+      <div className="mt-4 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 12 }, (_, i) => {
+          const month = i + 1;
+          const first = new Date(Date.UTC(2027, i, 1)).getUTCDay();
+          const count = new Date(Date.UTC(2027, month, 0)).getUTCDate();
+          const list = events.filter(([m]) => m === month);
+          const slug = monthLinks[month];
+          return (
+            <details key={month} className="min-w-0 rounded-2xl border border-slate-200 bg-white">
+              <summary className="cursor-pointer px-4 py-4 text-sm font-bold">
+                <span className="mr-3 text-lg">{month}월</span>
+                {list[0]?.[3] ?? "별도 공휴일 없음"}{list.length > 1 && " 외 " + (list.length - 1) + "건"}
+              </summary>
+              <div className="px-4 pb-4">
+                <div className="grid grid-cols-7 text-center text-sm leading-8">
+                  {[...weekdays].map(day => <span key={day} className="font-bold">{day}</span>)}
+                  {Array.from({ length: count }, (_, j) => {
+                    const day = j + 1;
+                    const event = list.find(([, start, end]) => start <= day && day <= end);
+                    const weekDay = (first + j) % 7;
+                    return <span key={day} style={j === 0 ? { gridColumnStart: first + 1 } : undefined}
+                      className={event ? "rounded-lg bg-rose-100 font-bold text-rose-800" : weekDay === 0 ? "text-rose-700" : weekDay === 6 ? "text-blue-700" : ""}>
+                      {day}
+                    </span>;
+                  })}
+                </div>
+                {list.map(([, start, end, name]) => <p className="mt-2 text-sm" key={name}>{start}{end !== start && "–" + end}일 · {name}</p>)}
+                {slug && <Link href={"/holiday-tracker/2027/" + slug} className="mt-2 block py-3 text-sm font-bold text-blue-700">{month}월 연차 날짜 비교하기 →</Link>}
+              </div>
+            </details>
+          );
+        })}
+      </div>
+      <Link className="mt-3 inline-block py-3 text-sm font-bold text-blue-700" href="/guides/2027-holidays">대체공휴일 7일과 휴일 수 계산 기준 보기 →</Link>
+    </section>
+  );
+}
 
 const septemberDays = Array.from({ length: 30 }, (_, index) => index + 1);
 const holidayDays = new Set([14, 15, 16]);
@@ -110,24 +161,32 @@ export default function Holiday2027Page() {
 
         <header className="mt-7">
           <div className="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">공식 월력요항 반영</div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">🍯 2027 황금연휴</h1>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">2027년 달력과 황금연휴</h1>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">
-            우주항공청이 2026년 6월 29일 발표한 「2027년 월력요항」을 기준으로 공휴일과 대체공휴일을 확인하고, 연차 1~2일을 붙였을 때 길게 쉴 수 있는 조합을 정리했어요.
+            주말과 공휴일에 쉬는 직장인이라면 설에는 연차 하루로 5일, 추석에는 이틀로 9일을 이어 쉴 수 있어요. 2027년 월력요항을 기준으로 월별 일정과 연차 신청일을 비교해 보세요.
           </p>
+          <nav aria-label="연휴 바로가기" className="mt-4 flex flex-wrap gap-2">
+            <a href="#calendar" className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-bold text-white">월별 달력</a>
+            {[["seollal", "설날"], ["chuseok", "추석"], ["pto-1", "연차 하루"], ["pto-2", "연차 이틀"]].map(([slug, label]) => (
+              <Link key={slug} className="rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm font-bold text-blue-800" href={"/holiday-tracker/2027/" + slug}>{label}</Link>
+            ))}
+          </nav>
         </header>
 
-        <section className="mt-7 grid gap-3 sm:grid-cols-3">
+        <section className="mt-7 grid grid-cols-3 gap-2">
           {[
             ["72일", "관공서 공휴일"],
             ["119일", "주5일제 실질 휴일"],
             ["10번", "3일 이상 연휴"],
           ].map(([value, label]) => (
-            <div key={label} className="rounded-2xl border border-slate-200 bg-white p-5 text-center">
+            <div key={label} className="rounded-2xl border border-slate-200 bg-white px-1 py-4 text-center">
               <p className="text-3xl font-bold text-blue-600">{value}</p>
               <p className="mt-1 text-xs font-semibold text-slate-500">{label}</p>
             </div>
           ))}
         </section>
+
+        <YearCalendar />
 
         <section className="mt-8">
           <div className="flex flex-wrap items-end justify-between gap-3">

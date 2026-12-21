@@ -3,8 +3,8 @@ import HolidayGuidePage from "../_components/HolidayGuidePage";
 import { GUIDES } from "../_lib/guides";
 
 export const metadata: Metadata = {
-  title: '2027 설날 연휴 | 연차 1일로 5일, 2일로 6일',
-  description: '2027 설날은 2월 7일이며 2월 6~9일 4일 연휴입니다. 연차 1일이면 5일, 2일이면 6일 쉬는 추천 조합을 확인하세요.',
+  title: '2027년 설날 연휴 날짜와 2월 대체공휴일 | 연차 앞뒤 비교',
+  description: '2027년 설날은 2월 7일입니다. 2월 6일부터 9일 대체공휴일까지의 기본 일정과 금요일이나 수요일에 연차를 쓸 때 달라지는 귀성·귀경 일정, 복귀일을 비교해 보세요.',
   keywords: [
     '2027 설날',
     '2027 설날 연휴',
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "article",
     url: "/holiday-tracker/2027/seollal",
-    title: '2027 설날 연휴 | 연차 1일로 5일, 2일로 6일',
-    description: '2027 설날은 2월 7일이며 2월 6~9일 4일 연휴입니다. 연차 1일이면 5일, 2일이면 6일 쉬는 추천 조합을 확인하세요.',
+    title: '2027년 설날 연휴 날짜와 2월 대체공휴일 | 연차 앞뒤 비교',
+    description: '2027년 설날은 2월 7일입니다. 2월 6일부터 9일 대체공휴일까지의 기본 일정과 금요일이나 수요일에 연차를 쓸 때 달라지는 귀성·귀경 일정, 복귀일을 비교해 보세요.',
   },
 };
 

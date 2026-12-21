@@ -120,6 +120,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/age": "2026-12-14",
     "/lunar": "2026-12-14",
     "/holiday-tracker": "2026-12-14",
+    ...Object.fromEntries([...holidayGuides].map(route => [route, "2026-12-21"])),
+    "/guides/2027-holidays": "2026-12-21",
     "/discount": "2026-12-14",
     "/unit-converter": "2026-12-14",
     "/calorie-burn": "2026-12-14",
