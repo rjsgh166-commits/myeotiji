@@ -16,7 +16,7 @@ export default function HolidayGuidePage({ guide }: { guide: HolidayGuide }) {
         headline: guide.title,
         description: guide.description,
         datePublished: "2026-09-04",
-        dateModified: "2026-09-04",
+        dateModified: "2026-12-21",
         mainEntityOfPage: `https://myeotiji.kr${canonical}`,
         publisher: { "@type": "Organization", name: "몇이지?", url: "https://myeotiji.kr" },
         citation: OFFICIAL_URL,
