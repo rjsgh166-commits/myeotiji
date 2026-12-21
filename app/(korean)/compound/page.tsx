@@ -22,24 +22,25 @@ export default function CompoundPage() {
     const annual = Number(rate) / 100;
     const y = Number(years);
 
-    if (start < 0 || payment < 0 || annual < 0 || !(y > 0)) return null;
+    if (!rate.trim() || ![start, payment, annual].every(Number.isFinite) || start < 0 || payment < 0 || annual < 0 || !Number.isInteger(y) || y < 1 || y > 100) return null;
 
     const totalMonths = Math.round(y * 12);
     const monthlyRate =
       annual === 0 ? 0 : Math.pow(1 + annual, 1 / 12) - 1;
 
     let balance = start;
-    const checkpoints: { year: number; balance: number }[] = [];
+    const checkpoints: { year: number; balance: number; principal: number }[] = [];
 
     for (let month = 1; month <= totalMonths; month += 1) {
       balance *= 1 + monthlyRate;
       balance += payment;
+      if (!Number.isFinite(balance)) return null;
 
       if (month % 12 === 0) {
         const year = month / 12;
 
         if (year === 1 || year === Math.round(y) || year % 5 === 0) {
-          checkpoints.push({ year, balance });
+          checkpoints.push({ year, balance, principal: start + payment * month });
         }
       }
     }
@@ -52,7 +53,7 @@ export default function CompoundPage() {
       contributed,
       profit,
       multiple: contributed > 0 ? balance / contributed : 0,
-      checkpoints: checkpoints.slice(-6),
+      checkpoints,
     };
   }, [initial, monthly, rate, years]);
 
@@ -66,10 +67,10 @@ export default function CompoundPage() {
         <header className="mt-7">
           <p className="text-sm font-bold text-blue-600">INVESTMENT</p>
           <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
-            복리 계산기
+            복리 계산기 · 월 적립식과 거치식
           </h1>
           <p className="mt-3 text-sm leading-6 text-gray-500">
-            처음 넣는 돈과 매월 투자할 금액을 입력하면 장기 복리 효과를 계산해요.
+            매달 적립만 한다면 초기 투자금을 0원으로, 목돈을 한 번만 넣는다면 매월 투자금을 0원으로 설정하세요. 두 금액을 함께 입력해도 돼요.
           </p>
         </header>
 
@@ -149,7 +150,7 @@ export default function CompoundPage() {
               </>
             ) : (
               <div className="rounded-2xl bg-gray-50 p-6 text-sm text-gray-500">
-                입력값을 확인해주세요.
+                투자기간은 1~100년 사이의 정수로 입력하고 금액과 연 수익률을 확인하세요.
               </div>
             )}
 
@@ -162,17 +163,19 @@ export default function CompoundPage() {
 
         {result && result.checkpoints.length > 0 && (
           <section className="mt-6 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
-            <h2 className="text-lg font-bold">기간별 예상 자산</h2>
+            <h2 className="text-lg font-bold">기간별 투자 원금과 복리 수익</h2>
             <div className="mt-4 divide-y divide-gray-100">
               {result.checkpoints.map((item) => (
                 <div
                   key={item.year}
-                  className="flex items-center justify-between gap-4 py-3"
+                  className="grid gap-1 py-4 [overflow-wrap:anywhere] sm:grid-cols-[5rem_1fr_1fr_1fr] sm:gap-3"
                 >
                   <span className="text-sm font-semibold text-gray-500">
                     {item.year}년 후
                   </span>
-                  <span className="text-sm font-black">{won(item.balance)}원</span>
+                  <span className="text-sm">원금 {won(item.principal)}원</span>
+                  <span className="text-sm text-blue-800">수익 {won(item.balance-item.principal)}원</span>
+                  <span className="text-sm font-black">합계 {won(item.balance)}원</span>
                 </div>
               ))}
             </div>
@@ -187,6 +190,7 @@ export default function CompoundPage() {
           ]} />
         )}
 
+        <Link href="/goal-savings" className="mt-5 block rounded-2xl bg-blue-50 p-5 font-bold text-blue-800">목표 금액을 모으려면 매달 얼마가 필요할까요? →</Link>
         <RelatedCalculators currentHref="/compound" />
       </div>
     </main>

@@ -7,6 +7,14 @@ import RelatedCalculators from "../../_components/RelatedCalculators";
 
 type Mode = "solar-to-lunar" | "lunar-to-solar";
 
+// Reject ordinary-month substitutions when the requested leap month is absent.
+function setExactLunarDate(calendar: KoreanLunarCalendar, year: number, month: number, day: number, leap: boolean) {
+  if (!calendar.setLunarDate(year, month, day, leap)) return false;
+  const actual = calendar.getLunarCalendar();
+  return actual.year === year && actual.month === month && actual.day === day &&
+    Boolean(actual.intercalation) === leap;
+}
+
 function pad(value: number) {
   return String(value).padStart(2, "0");
 }
@@ -232,7 +240,7 @@ export default function LunarPage() {
       };
     }
 
-    const ok = calendar.setLunarDate(y, m, d, isLeapMonth);
+    const ok = setExactLunarDate(calendar, y, m, d, isLeapMonth);
 
     if (!ok) {
       return {
@@ -281,7 +289,7 @@ export default function LunarPage() {
     return Array.from({ length: 5 }, (_, index) => {
       const lunarYear = startYear + index;
       const calendar = new KoreanLunarCalendar();
-      const ok = calendar.setLunarDate(
+      const ok = setExactLunarDate(calendar,
         lunarYear,
         lunarMonth,
         lunarDay,
@@ -322,7 +330,7 @@ export default function LunarPage() {
           <div>
             <p className="mb-2 text-sm font-bold text-blue-600">날짜 · 생활</p>
             <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
-              음력 계산기
+              음력 양력 변환기
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-500 sm:text-base">
               양력 날짜를 음력으로, 음력 날짜를 양력으로 간편하게 변환해 보세요.
@@ -450,7 +458,7 @@ export default function LunarPage() {
                   NEXT 5 YEARS
                 </p>
                 <h2 className="mt-2 text-lg font-bold">
-                  앞으로 5개년 양력 날짜
+                  음력 생일·기념일의 5년간 양력 날짜
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-gray-500">
                   입력한 음력 {pad(Number(month))}월 {pad(Number(day))}일이
@@ -515,13 +523,18 @@ export default function LunarPage() {
             <div className="rounded-2xl bg-gray-50 p-5">
               <p className="mb-1 font-bold text-gray-800">음력 → 양력</p>
               <p>
-                음력 생일이나 제사 날짜를 입력하면 해당 연도의 양력 날짜와
-                앞으로 5개년 날짜까지 한 번에 확인할 수 있어요.
+                음력 생일이나 제사 날짜를 입력하면 입력한 해부터 5년간의 양력 날짜를 확인할 수 있어요.
               </p>
             </div>
           </div>
         </section>
 
+        <section className="mt-5 rounded-2xl bg-blue-50 p-5 text-sm leading-6">
+          <h2 className="font-bold text-blue-950">올해 부모님 음력 생신을 찾으시나요?</h2>
+          <p className="mt-2">음력 → 양력에서 출생 연도 대신 생신을 챙길 음력 연도를 입력하세요. 음력 12월 생신은 양력으로 이듬해가 될 수 있어요. 윤달에 태어나셨다면 가족이 평달에도 챙기는지 먼저 확인해 보세요.</p>
+          <Link href="/family-birthday" className="mt-2 block py-3 font-bold text-blue-800">출생일로 다음 생신과 환갑·칠순 날짜 찾기 →</Link>
+          <Link href="/guides/lunar-birthday" className="block py-3 font-bold text-blue-800">음력 생일과 윤달 계산 예시 보기 →</Link>
+        </section>
         <RelatedCalculators currentHref="/lunar" />
       </div>
     </main>

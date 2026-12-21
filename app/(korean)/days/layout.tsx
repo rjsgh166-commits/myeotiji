@@ -3,9 +3,8 @@ import type { ReactNode } from "react";
 import CalculatorSeoContent from "../../_components/CalculatorSeoContent";
 
 export const metadata: Metadata = {
-  title: "며칠이지? 날짜·D-Day 계산기",
-  description:
-    "태어난 지 며칠, 만난 지 며칠, 입사 후 근속기간, 전역·시험 D-Day, 특정 날짜의 요일까지 한 번에 계산해보세요. 커플 기념일은 처음 만난 날을 1일째로 계산합니다.",
+  title: "날짜 계산기 · 디데이, 근속기간, 태어난 지 1만 일",
+  description: "생년월일로 태어난 지 10,000일이 되는 날짜를 확인하세요. 입사일 기준 근속연수와 총 근무 경과일, 커플 기념일, 시험·전역 디데이와 요일도 계산할 수 있어요.",
   keywords: [
     "며칠 계산기",
     "몇일 계산기",
@@ -31,15 +30,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ko_KR",
     url: "/days",
-    title: "며칠이지? 날짜·D-Day 계산기 | 몇이지?",
-    description:
-      "태어난 날부터 커플 기념일, 입사 근속기간, 전역일, 시험일, 특정 날짜의 요일까지 계산해보세요.",
+    title: "날짜 계산기 · 디데이, 근속기간, 태어난 지 1만 일 | 몇이지?",
+    description: "생년월일로 태어난 지 10,000일이 되는 날짜를 확인하세요. 입사일 기준 근속연수와 총 근무 경과일, 커플 기념일, 시험·전역 디데이와 요일도 계산할 수 있어요.",
   },
   twitter: {
     card: "summary",
-    title: "며칠이지? 날짜·D-Day 계산기 | 몇이지?",
-    description:
-      "태어난 지 며칠, 만난 지 며칠, 근속기간, 전역·시험 D-Day와 날짜별 요일까지 빠르게 계산하세요.",
+    title: "날짜 계산기 · 디데이, 근속기간, 태어난 지 1만 일 | 몇이지?",
+    description: "생년월일로 태어난 지 10,000일이 되는 날짜를 확인하세요. 입사일 기준 근속연수와 총 근무 경과일, 커플 기념일, 시험·전역 디데이와 요일도 계산할 수 있어요.",
   },
 };
 

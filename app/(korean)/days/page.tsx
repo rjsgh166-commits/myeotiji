@@ -26,6 +26,8 @@ type BirthResultData =
       calendar: CalendarSpan;
       nextMilestone: number;
       milestoneDate: DateParts;
+      tenThousand: DateParts;
+      ordinal: DateParts;
     };
 
 type CoupleResultData =
@@ -92,8 +94,8 @@ const MODES: Array<{
   {
     id: "work",
     icon: "💼",
-    label: "입사한 지 얼마나 됐지?",
-    shortLabel: "입사한 지",
+    label: "근속연수 계산기",
+    shortLabel: "근속기간",
     description: "입사일부터 오늘까지의 근속기간을 계산해요.",
   },
   {
@@ -309,7 +311,7 @@ export default function DaysPage() {
     const nextMilestone = (Math.floor(elapsed / 1000) + 1) * 1000;
     const milestoneDate = addDays(start, nextMilestone);
 
-    return { elapsed, calendar, nextMilestone, milestoneDate } as const;
+    return { elapsed, calendar, nextMilestone, milestoneDate, tenThousand: addDays(start, 10000), ordinal: addDays(start, 9999) } as const;
   }, [birthDate, todayParts]);
 
   const coupleResult = useMemo<CoupleResultData | null>(() => {
@@ -512,7 +514,7 @@ export default function DaysPage() {
           <div className="border-b border-gray-100 px-5 py-7 sm:px-8 sm:py-9">
             <p className="text-sm font-bold text-blue-600">DATE & D-DAY</p>
             <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
-              며칠이지?
+              날짜 계산기 · 기념일과 디데이
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-500 sm:text-base">
               태어난 날부터 커플 기념일, 입사 근속기간, 전역일, 시험일,
@@ -690,6 +692,10 @@ export default function DaysPage() {
           />
         </section>
 
+        <section className="mt-6 rounded-2xl bg-white p-5">
+          <h2 className="font-bold">10,000일은 몇 년일까요?</h2>
+          <p className="mt-2 text-sm leading-6 text-gray-700">약 27년 4개월입니다. 중간에 낀 윤년과 월별 일수에 따라 날짜가 달라져요. 예를 들어 2000년 1월 1일에 태어났다면 10,000일이 지난 날은 2027년 5월 19일이에요.</p>
+        </section>
         <section className="mt-10 rounded-2xl border border-blue-100 bg-blue-50 p-5 sm:p-6" aria-labelledby="days-pregnancy-link-title">
           <h2 id="days-pregnancy-link-title" className="text-base font-black text-gray-900">출산 예정일까지 남은 날짜가 궁금한가요?</h2>
           <p className="mt-2 text-sm leading-6 text-gray-600">
@@ -792,11 +798,16 @@ function BirthResult({ result }: { result: BirthResultData | null }) {
         value={`${number(result.elapsed)}일`}
         subtitle={`${result.calendar.years}년 ${result.calendar.months}개월 ${result.calendar.days}일이 지났어요.`}
       />
-      <div className="rounded-2xl border border-gray-200 p-5">
+      <div className="rounded-2xl bg-blue-50 p-5 text-sm leading-6 text-blue-950">
+        <p className="font-bold">태어난 지 10,000일</p>
+        <p className="mt-1 text-lg font-bold">{formatKoreanDate(result.tenThousand)}</p>
+        <p className="mt-2">태어난 날을 1일째로 세면 10,000일째는 하루 전인 {formatKoreanDate(result.ordinal)}이에요.</p>
+      </div>
+      {result.nextMilestone !== 10000 && <div className="rounded-2xl border border-gray-200 p-5">
         <p className="text-sm font-bold">다음 천 일 기념일 🎉</p>
         <p className="mt-2 text-2xl font-black">{number(result.nextMilestone)}일</p>
         <p className="mt-1 text-sm text-gray-500">{formatKoreanDate(result.milestoneDate)}</p>
-      </div>
+      </div>}
     </div>
   );
 }
@@ -848,6 +859,7 @@ function WorkResult({ result }: { result: WorkResultData | null }) {
         <p className="mt-2 text-xl font-black">{formatKoreanDate(result.nextAnniversary)}</p>
         <p className="mt-1 text-sm text-gray-500">{number(result.anniversaryRemaining)}일 남았어요.</p>
       </div>
+      <Link href="/annual-leave" className="block rounded-2xl bg-blue-700 p-4 text-center text-sm font-bold text-white">입사일 기준 연차 발생일수 계산하기 →</Link>
       <Link
         href="/retirement"
         className="flex items-center justify-between rounded-2xl bg-blue-50 p-5 text-sm font-bold text-blue-700 transition hover:bg-blue-100"

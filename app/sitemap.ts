@@ -103,6 +103,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Report real content-update dates, not the current build date.
   // Avoid fabricating freshness signals for unchanged URLs.
   const materiallyUpdated: Record<string, string> = {
+    "/family-birthday": "2026-12-21",
+    "/pension-age": "2026-12-21",
     "/guides": "2026-12-16",
     "/guides/pension-age": "2026-12-16",
     "/guides/pension-compare": "2026-12-16",
@@ -118,7 +120,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/fee": "2026-12-14",
     "/median-income": "2026-12-14",
     "/age": "2026-12-14",
-    "/lunar": "2026-12-14",
+    "/lunar": "2026-12-21",
     "/holiday-tracker": "2026-12-14",
     ...Object.fromEntries([...holidayGuides].map(route => [route, "2026-12-21"])),
     "/guides/2027-holidays": "2026-12-21",
@@ -128,15 +130,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/dog-age": "2026-12-14",
     "/insights": posts[0].date,
     ...Object.fromEntries(posts.map(post => ["/insights/" + post.slug, post.modified ?? post.date])),
-    "/annual-leave": "2026-12-14",
+    "/annual-leave": "2026-12-21",
     "/weekly-pay": "2026-12-14",
     "/retirement": "2026-12-14",
     "/unemployment": "2026-12-14",
     "/salary": "2026-12-14",
     "/loan": "2026-12-14",
-    "/compound": "2026-12-14",
+    "/compound": "2026-12-21",
     "/rent-conversion": "2026-12-14",
-    "/days": "2026-12-14",
+    "/days": "2026-12-21",
     "/due-date": "2026-12-14",
     "/guides/editorial-policy": "2026-12-14",
   };

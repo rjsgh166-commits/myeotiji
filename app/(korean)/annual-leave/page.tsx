@@ -45,10 +45,10 @@ export default function AnnualLeavePage() {
         <header className="mt-7">
           <p className="text-sm font-bold text-blue-600">WORK</p>
           <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
-            연차 발생일수 계산기
+            연차 계산기 · 입사일 기준 발생일수
           </h1>
           <p className="mt-3 text-sm leading-6 text-gray-500">
-            입사일 기준으로 현재까지 발생한 법정 연차를 계산해요.
+            입사일과 기준일을 입력하면 근속연수와 해당 시점의 연차를 계산해요. 아래에서 사용한 연차를 빼고 잔여 일수도 확인할 수 있어요.
           </p>
         </header>
 
@@ -123,7 +123,7 @@ export default function AnnualLeavePage() {
                 )}
 
                 <div className="mt-3 rounded-2xl bg-gray-50 p-5">
-                  <p className="text-xs font-bold text-gray-400">다음 기준일</p>
+                  <p className="text-xs font-bold text-gray-400">{result.type === "monthly" && result.current !== null && result.current < 11 ? "다음 월 개근 기준일" : "다음 입사 기념일"}</p>
                   <p className="mt-2 text-lg font-black">{formatKoreanDate(result.nextDate)}</p>
                 </div>
               </>
@@ -145,6 +145,12 @@ export default function AnnualLeavePage() {
             <p>• 계산 결과는 입사일 기준 법정 발생 구조를 보여주며, 이미 사용한 연차·소멸한 연차는 별도로 반영하지 않습니다.</p>
           </div>
         </section>
+
+        <nav aria-label="근속기간과 연차 활용" className="mt-4 grid gap-2 text-sm font-bold text-blue-800 sm:grid-cols-3">
+          <Link className="rounded-xl bg-blue-50 p-4" href="/days?mode=work">근속연수와 총 경과일 계산 →</Link>
+          <Link className="rounded-xl bg-blue-50 p-4" href="/insights/first-year-leave">1년 미만 연차 발생 기준과 입사월별 예시 →</Link>
+          <Link className="rounded-xl bg-blue-50 p-4" href="/holiday-tracker/2027">2027년 남은 연차로 휴가 계획하기 →</Link>
+        </nav>
 
         <section data-leave-tools="" className="mt-6 space-y-4 rounded-3xl bg-white p-6 shadow-sm">
           <h2 className="text-xl font-bold">잔여 연차와 예상 연차수당</h2>

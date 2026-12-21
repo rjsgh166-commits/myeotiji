@@ -19,7 +19,7 @@ export default function Results({tool,v}:{tool:string;v:Values}){
     return <>{label("정상 수령 연령 도달",when(normal))}
       {label("조기 수령 최저 연령",when(normal-5))}
       {label("5년 전액 연기 기준",when(normal+5))}
-      <p>1952년생까지 60세, 1953~56년생 61세, 1957~60년생 62세, 1961~64년생 63세, 1965~68년생 64세, 1969년생부터 65세입니다.</p></>;
+      <p>위 연월은 해당 나이가 되는 시점입니다. 아래 출생연도별 표에서 조기·정상 수령 기준을 비교하세요.</p></>;
   }
   if(tool==="pension-compare"){
     const base=v.base*10000, y=v.years;
