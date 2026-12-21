@@ -10,6 +10,15 @@ const saving: Source = [
 ];
 export const reviewed = "2026-12-14";
 export const evidence: Record<string, Evidence> = {
+  "leave-or-pay":{
+    scope:"2026년 12월 21일 기준. 상시 5인 이상 사업장에서 주 40시간 일하는 월급제 근로자의 예시입니다. 정산 가능한 연차만 반영하고 퇴직금·상여금 변동은 제외합니다.",
+    formula:"미사용 수당 = (잔여 일수 − 사용 일수) × 하루 수당. 전액 수당에서 연차를 모두 쓸 때 늘어나는 급여를 빼면 수당 선택의 이득입니다. 하루씩 수당을 더해 표와 비교하고 추가 급여를 손익분기점에서 1원씩 바꿔 검산했습니다. 단가와 급여는 사례용 가정입니다.",
+    references:[
+      ["https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029727971","근로기준법 제60조 제5항 · 휴가 시기와 임금 (2026-12-21 확인)"],
+      ["https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&joNo=006100000&lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&mode=10","근로기준법 제61조 · 연차 사용 촉진과 보상 예외 (2026-12-21 확인)"],
+      ["https://1350.moel.go.kr/rtmview.do?id=1000319220&page=1&type=ALL","고용노동부 1350 · 퇴직 시 미사용 연차수당과 지급기한 (2026-12-21 확인)"]
+    ]
+  },
   "pension-gap":{
     scope:"2026년 12월 20일 기준 가상 가구입니다. 물가와 이자, 별도 비상금, 첫 입금일 이후 지출은 제외합니다.",
     formula:"필요 현금 = 월 생활비 × 전체 개월 수 − 월 생활비와 세후 수입 중 작은 금액 × 공백 중 일한 개월 수. 매달 부족액을 따로 더해 대조했습니다. 조기·연기연금과 개인별 수급액은 계산하지 않습니다.",

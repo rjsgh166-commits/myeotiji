@@ -158,6 +158,13 @@ function Lines({
 }
 function Graphic({ slug }: { slug: string }) {
   switch (slug) {
+    case "leave-or-pay":
+      return <div style={{color:"#102c50",fontSize:17}}>
+        {[["23일 수","출근"],["24일 목","출근"],["25~27일","휴일·주말"],["28일 월","마지막 출근"],["29일 화","연차 1일째"],["30일 수","연차 2일째"]].map(([day,label],i)=>
+          <div key={day} style={{display:"flex",justifyContent:"space-between",padding:"7px 9px",marginTop:3,background:i>3?"#cfe6ff":i===2?"#eee":"#f1f7ff"}}>
+            <span>{day}</span><b>{label}</b>
+          </div>)}
+      </div>;
     case "pension-gap":
       return <div style={{fontSize:18,color:"#142f51"}}>
         <Bars rows={[1,2,3,4,5].map(year => [year+"년 차",year===1?1800:2880,year===1?"1,800만 원":"2,880만 원"])} />
