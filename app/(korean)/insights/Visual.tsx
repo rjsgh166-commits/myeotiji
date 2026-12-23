@@ -165,6 +165,11 @@ function Graphic({ slug }: { slug: string }) {
             <span>{day}</span><b>{label}</b>
           </div>)}
       </div>;
+    case "couple-pension":
+      return <div style={{fontSize:18,color:"#142f51"}}>
+        <Bars rows={[["한 분만",110,"110만 원"],["배우자 80만 원",30,"30만 원"],["배우자 110만 원",0,"0원"],["배우자 140만 원",0,"0원"]]} />
+        <div style={{display:"flex",justifyContent:"space-between"}}><span>0원</span><span>55만 원</span><span>110만 원</span></div>
+      </div>;
     case "pension-gap":
       return <div style={{fontSize:18,color:"#142f51"}}>
         <Bars rows={[1,2,3,4,5].map(year => [year+"년 차",year===1?1800:2880,year===1?"1,800만 원":"2,880만 원"])} />

@@ -38,6 +38,61 @@ const planningReview = {
 };
 for (const [file, hashes] of Object.entries(planningReview)) Object.assign(baseline[file], hashes);
 const snippetUpdates = require('./fixtures/search-snippet-updates.json');
+// Rendered separately from main a2d70cd before the couple-pension article.
+// Compare the full current head for pages whose old snippet fixtures expired.
+const decemberReview = {
+  "guides.html": {
+    "body": "bb6d24bc21220bce342141be62c384207f6b111a766735895f22f25d768f99f1"
+  },
+  "days.html": {
+    "head": "85fe10a79f4c5e3b8319943638a8956d29f06a0b94b87a7e4c1f351558512c38",
+    "body": "2f6bd2eecc674bc051171963b5022fef32d0c76b642e57b0f266b3b23e7e5b1c"
+  },
+  "compound.html": {
+    "head": "6869569ce0deb34bdab04a0d1078c81ab1072e5d06eebe3139874c0e76e48c0a",
+    "body": "8decc61fde41e46a0b38948a0221db66364c9a0eb0d1661a02787a5b7180f4ab"
+  },
+  "lunar.html": {
+    "head": "482547dfda3124e0725220087b56a8a2fa184c9fbc0470e4ee6a0bbadc3c8124",
+    "body": "36540119c60e0c3506843b61f01ec93699bb3231ea2f6c13f6f85bad40e2b724"
+  },
+  "annual-leave.html": {
+    "head": "d8573fd476d530ac44f0e3fd79488fca66ff9ffdd98108cdfef47413c91eaf1e",
+    "body": "f71a829fdbead367d004a18bbd003b1d1c4281d212075385a0ced6c65456dc12"
+  },
+  "holiday-tracker/2027.html": {
+    "head": "1a67bc9cecda9df647ff5c9f5345d41877610549aa5835c62cac4b0a48ebbc10",
+    "body": "c3c89cf5de9d85d32b928d4420c075a867534a2151938fbcec083fe1dc3274bf"
+  },
+  "guides/2027-holidays.html": {
+    "head": "fbeccd71f8d5e9107b8d7776855df8c2dc79f0d40f0cc43832b0aa723e9cfd8f",
+    "body": "b0b5f9c7258cd1ee16bd6fc98cc0901c9ec2c3270cc0d5ec5c5a1731cf0567dc"
+  },
+  "holiday-tracker/2027/pto-1.html": {
+    "head": "543ae92c2260da7b8ae47079677ba3fb0e5e19fa71959f5edd18e3776ecb8891",
+    "body": "83889ddc1b00e0c476d2acf708423cf65cf973421f56a48cc25e0af31751e516"
+  },
+  "holiday-tracker/2027/pto-2.html": {
+    "head": "986659c0607537435b3319e919eab7d4c94d6a95ec3ca9265ee6f21243403372",
+    "body": "4778dbd5f9ab0320ea5b7fd39f7cf9360dda91135ecf6d44f73f46233085bc35"
+  },
+  "holiday-tracker/2027/chuseok.html": {
+    "body": "1dd3e765dea988128b2917749c4728d6577c98860690114c31b0327950a889f9"
+  },
+  "holiday-tracker/2027/october.html": {
+    "body": "8983a2509fa41798403ebb32da9b6c3be821318db3dea0121b406cfe268f50bc"
+  },
+  "holiday-tracker/2027/may.html": {
+    "body": "94451604daa8c1362378c0c2d0b7ed4a357f2a2c21fe77be944acfac840e7c32"
+  },
+  "holiday-tracker/2027/seollal.html": {
+    "head": "c5ca7a1679e499c9d9f0eafe917a66a03f65da3f4512483a5c0b35c106db3d7a",
+    "body": "716c90583f611d245ed663381ff62a61e9e9673a23c65ae2f02642945d922052"
+  }
+};
+for (const [file, hashes] of Object.entries(decemberReview)) {
+  Object.assign(baseline[file], hashes);
+}
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 function metaTags(source) {
   const head = source.includes('<head>') ? source.match(/<head>([\s\S]*?)<\/head>/)[1] : source;
@@ -78,7 +133,7 @@ for (const [file, expected] of Object.entries(baseline)) {
     assert.equal(home.querySelectorAll('[data-home-reading] a[href^="/insights/"]').length, 3);
   }
   if (file === "index.html" || file === "insights/2027.html") normalizedHead = normalizedHead.split("\n").filter(tag => !tag.includes('type="application/rss+xml"')).join("\n");
-  for(const replacement of snippetUpdates[file] || []) {
+  for(const replacement of (decemberReview[file]?.head ? [] : snippetUpdates[file] || [])) {
     assert(normalizedHead.includes(replacement.current), `${file}: intended search snippet missing`);
     normalizedHead = normalizedHead.replace(replacement.current, replacement.baseline);
   }

@@ -128,6 +128,8 @@ export function Article({ slug }: { slug: string }) {
             ))}
           </section>
         ))}
+        {slug === "couple-pension" && <p><Link href="/pension-age" style={{color:"#164ea0",textDecoration:"underline"}}>출생연도로 두 분의 국민연금 개시 나이 비교하기</Link></p>}
+        {slug === "pension-gap" && <p><Link href="/insights/couple-pension" style={{color:"#164ea0",textDecoration:"underline"}}>한 분이 이미 연금을 받는다면? 배우자 연금 시작 전후의 생활비 비교</Link></p>}
         {p.visual.position === "late" && figure}
         <section id="faq">
           <h2>{p.faq[0]}</h2>
@@ -174,7 +176,7 @@ export function Article({ slug }: { slug: string }) {
         <section>
           <h2>관련 계산기로 이동</h2>
           <p>계산기는 기본값으로 열립니다. 비교할 조건을 직접 입력해 주세요.</p>
-          {p.links.map(([href, label]) => (
+          {p.links.filter(([href]) => slug !== "couple-pension" || href !== "pension-age").map(([href, label]) => (
             <Link key={href} className={css.cta} href={"/" + href}>
               {label} →
             </Link>

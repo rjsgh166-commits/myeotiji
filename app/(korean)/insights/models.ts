@@ -126,6 +126,20 @@ export const models: Record<string, Model> = {
         "전액 수당은 잔여 일수와 하루 단가의 곱입니다. 모두 사용할 때의 추가 급여는 수당을 제외한 세전 급여 차액입니다."];
     }
   },
+  couple:{
+    base:"매달 실제 쓰는 돈과 세후 입금액을 만 원 단위로 입력하세요. 배우자 연금이 이번 달부터 들어오면 남은 기간은 0개월입니다.",
+    fields:[["월 생활비",0,2000,1,250,"만 원"],["먼저 받는 월 연금",0,1000,1,140,"만 원"],["배우자 월 연금",0,1000,1,80,"만 원"],["남은 기간",0,240,1,36,"개월"]],
+    calc:([cost,first,second,months])=>{
+      const before=Math.max(0,cost-first), balance=first+second-cost, after=Math.max(0,-balance);
+      return [months+"개월간 필요액",formatMan(before*months),
+        balance===0?"두 분이 받으면 생활비와 딱 맞습니다.":"두 분이 받으면 매달 "+formatMan(Math.abs(balance))+(balance>0?" 남습니다.":" 부족합니다."),
+        "월별 비교 (만 원)",table(["시기","연금 합계","인출액"],[[false,"한 분",n(first),n(before)],[false,"두 분",n(first+second),n(after)]]),
+        "배우자 연금이 시작된 뒤 1년간 꺼낼 돈은 "+formatMan(after*12)+"입니다.",
+        "월 인출액",bars([["한 분",before],["두 분",after]],formatMan),
+        "0원부터 두 금액 중 큰 값까지 같은 비율입니다. 남는 돈은 제외합니다.",
+        "한 분만 받을 때의 월 부족액에 남은 개월 수를 곱합니다."];
+    }
+  },
   bridge:{
     base:"한 달에 쓰는 돈과 일해서 남는 돈을 만 원 단위로 적으세요. 퇴직 직후부터 일하고 계약이 끝나면 수입은 없다고 봅니다.",
     fields:[["월 생활비",0,2000,1,240,"만 원"],["월 세후 수입",0,2000,1,90,"만 원"],["일하는 기간",0,60,1,12,"개월"]],
