@@ -110,7 +110,9 @@ export default function Scenario({ id }: { id: string }) {
           )}
         </div>
       </section>
-      {!valid ? (
+      {valid && id === "workdays" && values[0]+values[1]>19 ? (
+        <p role="status">9월 휴무와 연차 합계는 최대 19일입니다. 중복 날짜를 빼 주세요.</p>
+      ) : !valid ? (
         <p role="status">
           표시된 입력 범위를 확인해 주세요. 올바른 값을 입력하면 결과가 다시
           표시됩니다.

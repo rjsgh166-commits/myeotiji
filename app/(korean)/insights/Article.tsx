@@ -128,6 +128,8 @@ export function Article({ slug }: { slug: string }) {
             ))}
           </section>
         ))}
+        {slug === "workdays-2027" && <p><Link href="/holiday-tracker/2027" style={{color:"#164ea0",textDecoration:"underline"}}>2027년 달력에서 연차로 이어 쉴 날짜 찾기</Link></p>}
+        {slug === "2027-no-friday" && <p><Link href="/insights/workdays-2027" style={{color:"#164ea0",textDecoration:"underline"}}>2027년 12개월 출근일과 연차 배치 비교하기</Link></p>}
         {slug === "couple-pension" && <p><Link href="/pension-age" style={{color:"#164ea0",textDecoration:"underline"}}>출생연도로 두 분의 국민연금 개시 나이 비교하기</Link></p>}
         {slug === "pension-gap" && <p><Link href="/insights/couple-pension" style={{color:"#164ea0",textDecoration:"underline"}}>한 분이 이미 연금을 받는다면? 배우자 연금 시작 전후의 생활비 비교</Link></p>}
         {p.visual.position === "late" && figure}

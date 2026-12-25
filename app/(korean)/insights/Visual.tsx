@@ -165,6 +165,18 @@ function Graphic({ slug }: { slug: string }) {
             <span>{day}</span><b>{label}</b>
           </div>)}
       </div>;
+    case "workdays-2027":
+      return <div style={{color:"#122f50",fontSize:18}}>
+        {[[2,28,8,9],[5,31,3,5,13]].map(([month,end,...off])=>
+          <div key={month} style={{marginBottom:14}}>
+            <b>{month}월 · {18+off.length}일 − {off.length}일 = 18일</b>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:3,textAlign:"center"}}>
+              {["월","화","수","목","금"].map(day=><b key={day}>{day}</b>)}
+              {Array.from({length:end},(_,i)=>i+1).filter(d=>(new Date(Date.UTC(2027,month-1,d)).getUTCDay()+6)%7<5).map(d=>
+                <span key={d} aria-label={d+"일 "+(off.includes(d)?"휴일":"출근")} style={{background:off.includes(d)?"#ffe0b0":"#dbeafe",lineHeight:1.8}}>{off.includes(d)?"×":d}</span>)}
+            </div>
+          </div>)}
+      </div>;
     case "couple-pension":
       return <div style={{fontSize:18,color:"#142f51"}}>
         <Bars rows={[["한 분만",110,"110만 원"],["배우자 80만 원",30,"30만 원"],["배우자 110만 원",0,"0원"],["배우자 140만 원",0,"0원"]]} />
