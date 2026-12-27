@@ -126,6 +126,28 @@ export const models: Record<string, Model> = {
         "전액 수당은 잔여 일수와 하루 단가의 곱입니다. 모두 사용할 때의 추가 급여는 수당을 제외한 세전 급여 차액입니다."];
     }
   },
+  payday:{
+    base:"원금은 만 원, 매달 부족한 생활비는 원으로 입력하세요. 12개월 동안 이자를 받고 나서 생활비를 씁니다.",
+    fields:[["예금 원금",0,100000,1,10000,"만 원"],["월지급식 연 금리",0,12,0.01,2.4,"%"],["만기식 연 금리",0,12,0.01,2.6,"%"],["월 부족액",0,10000000,1,200000,"원"]],
+    calc:([principal,a,b,cost])=>{
+      const net=(rate:number,periods:number)=>Math.round(principal*Math.round(rate*100)*846/(1000*periods));
+      const monthly=net(a,12), end=net(b,1);
+      const reserve=(regular:number,last:number)=>{
+        let balance=0, low=0;
+        for(let m=1;m<=12;m++){balance+=regular+(m===12?last:0)-cost; low=Math.min(low,balance);}
+        return Math.abs(low);
+      };
+      const first=reserve(monthly,0), second=reserve(0,end), diff=end-monthly*12;
+      const won=(v:number)=>[Math.floor(v/1e8)+"억",Math.floor(v%1e8/1e4).toLocaleString("ko-KR")+"만",n(v%10000)].filter(t=>!["0억","0만","0"].includes(t)).join(" ").replace(/(억|만)$/,"$1 ")+"원";
+      const cash=(v:number)=>v?won(v).replaceAll(" ","\u00a0"):"0원";
+      return ["월지급식 예비비",cash(first),"만기식 예비비는 "+cash(second)+"입니다.",
+        "세후 입금액 (원)",table(["지급","매회(1~11)","12번째"],[[false,"매월",n(monthly),n(monthly)],[false,"만기","0",n(end)]]),
+        diff===0?"연간 세후 이자가 같습니다.":(diff>0?"만기식":"월지급식")+"의 세후 이자가 연간 "+cash(Math.abs(diff))+" 더 많습니다.",
+        "처음 필요한 예비비",bars([["매월",first],["만기",second]],cash),
+        "0원에서 시작합니다. 긴 막대가 더 많은 예비비를 뜻합니다.",
+        "매달 이자를 더하고 생활비를 뺀 뒤 가장 크게 모자라는 금액을 찾습니다."];
+    }
+  },
   workdays:{
     base:"9월에 원래 출근할 19일 중 서로 다른 날짜만 세세요. 다른 달에는 추가 휴무가 없다고 봅니다.",
     fields:[["9월 회사 휴무",0,19,1,1,"일"],["9월 개인 연차",0,19,1,1,"일"]],

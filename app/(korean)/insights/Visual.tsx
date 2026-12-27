@@ -165,6 +165,15 @@ function Graphic({ slug }: { slug: string }) {
             <span>{day}</span><b>{label}</b>
           </div>)}
       </div>;
+    case "deposit-payday":
+      return <div style={{fontSize:18,color:"#122f50"}}>
+        {["매월 16만 9,200원","만기 한 번 219만 9,600원"].map((label,k)=><div key={label} style={{marginBottom:16}}>
+          <b>{label}</b>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(6,1fr)",gap:3,textAlign:"center",marginTop:6}}>
+            {Array.from({length:12},(_,i)=>{const paid=!k||i===11;return <div key={i} style={{background:paid?"#cfe5ff":"#edf1f7"}} aria-label={(i+1)+"개월째 "+(paid?"입금":"없음")}>{i+1}<br/>{paid?"●":"—"}</div>})}
+          </div>
+        </div>)}
+      </div>;
     case "workdays-2027":
       return <div style={{color:"#122f50",fontSize:18}}>
         {[[2,28,8,9],[5,31,3,5,13]].map(([month,end,...off])=>
