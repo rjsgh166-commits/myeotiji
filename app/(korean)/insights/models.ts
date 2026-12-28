@@ -126,6 +126,23 @@ export const models: Record<string, Model> = {
         "전액 수당은 잔여 일수와 하루 단가의 곱입니다. 모두 사용할 때의 추가 급여는 수당을 제외한 세전 급여 차액입니다."];
     }
   },
+  january:{
+    base:"2026년 7월 입사 후 개근한 경우입니다. 두 기준을 함께 비교하도록 사용량은 공통으로 가능한 0~5일만 입력합니다.",
+    fields:[["7월 입사일",1,31,1,15,"일"],["이미 쓴 연차",0,5,1,3,"일"],["쉬고 싶은 기간",1,15,1,3,"일"]],
+    calc:([day,used,want])=>{
+      const days=(Date.UTC(2027,0,1)-Date.UTC(2026,6,day))/86400000;
+      const monthly=day===1?6:5, bonus=Math.ceil(15*days/365);
+      const hire=monthly-used, fiscal=hire+bonus;
+      const label=(x:number)=>x+"일";
+      const gap=(v:number)=>v<want?label(want-v)+" 부족":v===want?"딱 맞음":label(v-want)+" 남음";
+      return ["1월 1일 잔액 차이",label(bonus),"개근 "+label(monthly)+"에서 "+label(used)+"을 뺀 뒤 회계연도 예시에만 비례분을 더합니다.",
+        label(want)+" 휴가 계획",table(["기준","잔액","계획 대비"],[[false,"입사일",label(hire),gap(hire)],[false,"회계연도",label(fiscal),gap(fiscal)]]),
+        "재직 "+label(days)+"에 해당하는 비례분을 하루 단위로 올린 예시입니다.",
+        "1월 1일 잔액 비교",bars([["입사일",hire],["회계연도",fiscal]],label),
+        "두 막대는 0일부터 "+label(fiscal)+"까지입니다. 희망 휴가는 아직 빼지 않았습니다.",
+        "7월 1일 입사자는 6개월, 나머지는 5개월을 채웠습니다. 비례분은 15 × 재직 일수 ÷ 365를 올립니다."];
+    }
+  },
   payday:{
     base:"원금은 만 원, 매달 부족한 생활비는 원으로 입력하세요. 12개월 동안 이자를 받고 나서 생활비를 씁니다.",
     fields:[["예금 원금",0,100000,1,10000,"만 원"],["월지급식 연 금리",0,12,0.01,2.4,"%"],["만기식 연 금리",0,12,0.01,2.6,"%"],["월 부족액",0,10000000,1,200000,"원"]],

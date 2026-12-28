@@ -165,6 +165,17 @@ function Graphic({ slug }: { slug: string }) {
             <span>{day}</span><b>{label}</b>
           </div>)}
       </div>;
+    case "january-leave":
+      return <div style={{fontSize:18,color:"#112e52"}}>
+        {["입사일 기준 · 2일","회계연도 예시 · 9일"].map((label,k)=>
+          <div key={label} style={{marginBottom:14}}>
+            <b>{label}</b>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(9,1fr)",gap:2,marginTop:5}}>
+              {Array.from({length:k?9:2},(_,i)=><span key={i} style={{textAlign:"center",background:i<2?"#d2e7ff":"#ffebbc",lineHeight:2}}>{i<2?"●":"+"}</span>)}
+            </div>
+          </div>)}
+        <p>● 개근분 2일<br/>+ 비례분 7일</p>
+      </div>;
     case "deposit-payday":
       return <div style={{fontSize:18,color:"#122f50"}}>
         {["매월 16만 9,200원","만기 한 번 219만 9,600원"].map((label,k)=><div key={label} style={{marginBottom:16}}>

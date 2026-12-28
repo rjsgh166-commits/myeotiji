@@ -128,6 +128,8 @@ export function Article({ slug }: { slug: string }) {
             ))}
           </section>
         ))}
+        {slug === "january-leave" && <p><Link href="/annual-leave" style={{color:"#164ea0",textDecoration:"underline"}}>입사일과 기준일을 넣어 개근분 확인하기</Link></p>}
+        {slug === "first-year-leave" && <p><Link href="/insights/january-leave" style={{color:"#164ea0",textDecoration:"underline"}}>7월 입사자의 1월 잔액과 회계연도 비례분 비교하기</Link></p>}
         {slug === "deposit-payday" && <p><Link href="/deposit-monthly" style={{color:"#164ea0",textDecoration:"underline"}}>예금 원금별 세후 월평균 이자 계산하기</Link></p>}
         {slug === "couple-pension" && <p><Link href="/insights/deposit-payday" style={{color:"#164ea0",textDecoration:"underline"}}>예금 이자로 생활비를 채울 때 필요한 예비비 비교하기</Link></p>}
         {slug === "workdays-2027" && <p><Link href="/holiday-tracker/2027" style={{color:"#164ea0",textDecoration:"underline"}}>2027년 달력에서 연차로 이어 쉴 날짜 찾기</Link></p>}
@@ -180,7 +182,7 @@ export function Article({ slug }: { slug: string }) {
         <section>
           <h2>관련 계산기로 이동</h2>
           <p>계산기는 기본값으로 열립니다. 비교할 조건을 직접 입력해 주세요.</p>
-          {p.links.filter(([href]) => (slug !== "couple-pension" || href !== "pension-age") && (slug !== "deposit-payday" || href !== "deposit-monthly")).map(([href, label]) => (
+          {p.links.filter(([href]) => (slug !== "january-leave" || href !== "annual-leave") && (slug !== "couple-pension" || href !== "pension-age") && (slug !== "deposit-payday" || href !== "deposit-monthly")).map(([href, label]) => (
             <Link key={href} className={css.cta} href={"/" + href}>
               {label} →
             </Link>
