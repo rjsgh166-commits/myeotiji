@@ -1,15 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import RelatedCalculators from "../../_components/RelatedCalculators";
 
-type WageYear = 2026 | 2027;
+import { defaultWageYear, minimumWageSelection, MINIMUM_WAGE, type WageYear } from "./rules";
 
-const MINIMUM_WAGE: Record<WageYear, number> = {
-  2026: 10_320,
-  2027: 10_700,
-};
+function subscribeWageYear(refresh: () => void) {
+  const timer = window.setInterval(refresh, 60_000);
+  window.addEventListener("focus", refresh);
+  document.addEventListener("visibilitychange", refresh);
+  return () => {
+    window.clearInterval(timer);
+    window.removeEventListener("focus", refresh);
+    document.removeEventListener("visibilitychange", refresh);
+  };
+}
+// Static server markup is an explicitly labeled 2026 example. The browser
+// switches the untouched default pair together after hydration.
+const serverWageYear = (): WageYear => 2026;
 
 function digitsOnly(value: string) {
   return value.replace(/[^\d]/g, "");
@@ -77,8 +86,9 @@ function ResultRow({
 }
 
 export default function WeeklyPayPage() {
-  const [wageYear, setWageYear] = useState<WageYear>(2026);
-  const [hourlyWage, setHourlyWage] = useState("10,320");
+  const defaultYear = useSyncExternalStore(subscribeWageYear, defaultWageYear, serverWageYear);
+  const [selection, setSelection] = useState<ReturnType<typeof minimumWageSelection> | null>(null);
+  const { year: wageYear, hourlyWage } = selection ?? minimumWageSelection(defaultYear);
   const [weeklyHours, setWeeklyHours] = useState("20");
   const [fullAttendance, setFullAttendance] = useState(true);
   const [relationshipForWeek, setRelationshipForWeek] = useState(true);
@@ -86,8 +96,7 @@ export default function WeeklyPayPage() {
   const minimumWage = MINIMUM_WAGE[wageYear];
 
   const selectWageYear = (year: WageYear) => {
-    setWageYear(year);
-    setHourlyWage(MINIMUM_WAGE[year].toLocaleString("ko-KR"));
+    setSelection(minimumWageSelection(year));
   };
 
   const result = useMemo(() => {
@@ -154,7 +163,7 @@ export default function WeeklyPayPage() {
               <p className="mt-1 text-sm text-blue-800">2027년 10,700원은 확정값이며 2027년 1월 1일부터 적용돼요.</p>
             </div>
             <span className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-blue-700 shadow-sm">
-              {wageYear === 2026 ? "현재 적용" : "2027.1.1 적용"}
+              {wageYear}년 계산 기준
             </span>
           </div>
 
@@ -189,7 +198,7 @@ export default function WeeklyPayPage() {
                     type="text"
                     inputMode="numeric"
                     value={hourlyWage}
-                    onChange={(e) => setHourlyWage(formatMoneyInput(e.target.value))}
+                    onChange={(e) => setSelection({ year: wageYear, hourlyWage: formatMoneyInput(e.target.value) })}
                     placeholder={minimumWage.toLocaleString("ko-KR")}
                     className="h-14 w-full rounded-2xl border border-gray-200 bg-white px-4 pr-12 text-right text-lg font-bold outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
                   />
