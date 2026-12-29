@@ -1,4 +1,6 @@
 // Exercise the actual client component with a fixed clock and the server HTML.
+// Hosted production builds set NODE_ENV=production; React.act is test-only.
+process.env.NODE_ENV = "test";
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const ts = require("typescript");
