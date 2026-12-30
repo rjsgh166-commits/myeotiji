@@ -165,6 +165,19 @@ function Graphic({ slug }: { slug: string }) {
             <span>{day}</span><b>{label}</b>
           </div>)}
       </div>;
+    case "repay-or-deposit":
+      return <div style={{color:"#112e52",fontSize:18}}>
+        <strong>세로선 = 수수료 8만 원</strong>
+        {[[3,36550],[6,73100],[7,85283],[12,146200]].map(([m,v])=>
+          <div key={m} style={{marginTop:12}}>
+            <div style={{display:"flex",justifyContent:"space-between"}}><b>{m}개월</b><span>{v.toLocaleString("ko-KR")}원</span></div>
+            <div style={{height:18,background:"#e6edf6",position:"relative"}}>
+              <div style={{background:v<80000?"#456694":"#087765",width:v/1600+"%",height:"100%"}}/>
+              <span style={{position:"absolute",left:"50%",top:-2,bottom:-2,borderLeft:"3px solid #102340",boxShadow:"-1px 0 white"}}/>
+            </div>
+          </div>)}
+        <div style={{display:"flex",justifyContent:"space-between",marginTop:7}}><span>0원</span><span>8만 원</span><span>16만 원</span></div>
+      </div>;
     case "january-leave":
       return <div style={{fontSize:18,color:"#112e52"}}>
         {["입사일 기준 · 2일","회계연도 예시 · 9일"].map((label,k)=>

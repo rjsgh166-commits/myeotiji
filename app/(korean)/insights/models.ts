@@ -126,6 +126,24 @@ export const models: Record<string, Model> = {
         "전액 수당은 잔여 일수와 하루 단가의 곱입니다. 모두 사용할 때의 추가 급여는 수당을 제외한 세전 급여 차액입니다."];
     }
   },
+  repayDeposit:{
+    base:"같은 기간의 연 금리를 넣으세요. 수수료는 은행에서 조회한 원화 금액입니다. 원금은 만 원 단위입니다.",
+    fields:[["여유자금",1,100000,1,1000,"만 원"],["대출 연 금리",0,20,0.01,4,"%"],["예금 연 금리",0,15,0.01,3,"%"],["비교 기간",1,36,1,12,"개월"],["중도상환수수료",0,30000000,1,80000,"원"]],
+    calc:([principal,loanRate,depositRate,months,fee])=>{
+      const saved=Math.round(principal*Math.round(loanRate*100)*months/12);
+      const interest=Math.round(principal*Math.round(depositRate*100)*months*846/12000);
+      const limit=saved-interest, gain=limit-fee;
+      const cash=(x:number)=>[Math.floor(x/1e8)+"억",n(Math.floor(x%1e8/1e4))+"만",n(x%1e4)].filter(t=>!["0억","0만","0"].includes(t)).join(" ").replace(/(억|만)$/,"$1 ").replaceAll(" "," ")+"원";
+      const money=(x:number)=>x?cash(x):"0원";
+      return [months+"개월 비교",gain===0?"같음":gain>0?"상환 유리":"예금 유리",
+        gain?"차이는 "+money(Math.abs(gain))+"입니다.":"두 선택의 손익이 같습니다.",
+        "비용과 이자 (원)",table(["항목","상환","예금"],[[false,"이자",n(saved),n(interest)],[false,"비용",n(fee),"0"],[true,"순이득",n(saved-fee),n(interest)]]),
+        limit<0?"수수료가 없어도 예금이 유리합니다.":"수수료가 "+money(limit)+"이면 손익이 같습니다.",
+        "상환이 유리하려면?",bars([["아끼는 이자",saved],["세후 이자 + 수수료",interest+fee]],money),
+        "0원부터 같은 비율입니다. 위 막대가 더 길면 상환이 유리합니다.",
+        "대출 이자 절감액에서 수수료와 포기할 세후 예금 이자를 차감합니다. 원금은 양쪽에서 제외합니다."];
+    }
+  },
   january:{
     base:"2026년 7월 입사 후 개근한 경우입니다. 두 기준을 함께 비교하도록 사용량은 공통으로 가능한 0~5일만 입력합니다.",
     fields:[["7월 입사일",1,31,1,15,"일"],["이미 쓴 연차",0,5,1,3,"일"],["쉬고 싶은 기간",1,15,1,3,"일"]],
