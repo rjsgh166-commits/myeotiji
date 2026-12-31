@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "test:calculations": "node scripts/verify-calculations.cjs && node scripts/verify-weekly-pay.cjs && node scripts/verify-unemployment.cjs",
+    "test:calculations": "node scripts/verify-calculations.cjs && node scripts/verify-weekly-pay.cjs && node scripts/verify-unemployment.cjs && node scripts/verify-salary.cjs",
     "build": "npm run test:calculations && next build",
     "start": "next start",
     "lint": "eslint",
