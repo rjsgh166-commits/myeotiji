@@ -2,11 +2,8 @@
 
 import MobileCalculatorNav from "../../_components/MobileCalculatorNav";
 
-import { useEffect, useMemo, useState } from "react";
-import {
-  calculateIncomeTax2026,
-  calculateLocalIncomeTax,
-} from "./incomeTaxTable";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { calculateSalary, defaultSalaryPeriod, restoredSalaryPeriod, SALARY_PERIOD_LABEL, type SalaryPeriod, type SalaryResult } from "./rules";
 import RelatedCalculators from "../../_components/RelatedCalculators";
 import ResultActionBar from "../../_components/ResultActionBar";
 import DecisionSummaryCard from "../../_components/DecisionSummaryCard";
@@ -25,84 +22,6 @@ const formatSignedWon = (value: number) => {
   const sign = rounded > 0 ? "+" : rounded < 0 ? "-" : "";
   return `${sign}${Math.abs(rounded).toLocaleString("ko-KR")}원`;
 };
-
-const floorWon = (value: number) => Math.floor(Math.max(0, value));
-
-type SalaryResult = {
-  monthlyGross: number;
-  taxFreeWon: number;
-  monthlyTaxable: number;
-  nationalPension: number;
-  healthInsurance: number;
-  longTermCare: number;
-  employmentInsurance: number;
-  incomeTax: number;
-  localIncomeTax: number;
-  totalDeduction: number;
-  netSalary: number;
-};
-
-function calculateSalary(
-  annualSalaryManwon: number,
-  monthlyTaxFreeManwon: number,
-  familyCount: number,
-  childrenCount: number,
-): SalaryResult {
-  const annualSalaryWon = Math.max(0, annualSalaryManwon) * 10_000;
-  const monthlyGross = annualSalaryWon / 12;
-  const taxFreeWon = Math.min(
-    Math.max(0, monthlyTaxFreeManwon) * 10_000,
-    monthlyGross,
-  );
-  const monthlyTaxable = Math.max(0, monthlyGross - taxFreeWon);
-
-  // 2026년 기준 근로자 부담분
-  // 국민연금: 4.75%, 기준소득월액 하한/상한 적용
-  const pensionBase = Math.min(Math.max(monthlyTaxable, 410_000), 6_590_000);
-  const nationalPension =
-    monthlyTaxable > 0 ? floorWon(pensionBase * 0.0475) : 0;
-
-  // 건강보험: 근로자 부담 3.595%
-  const healthInsurance = floorWon(monthlyTaxable * 0.03595);
-
-  // 장기요양보험: 건강보험료 × (0.9448 / 7.19)
-  const longTermCare = floorWon(healthInsurance * (0.9448 / 7.19));
-
-  // 고용보험: 근로자 부담 0.9%
-  const employmentInsurance = floorWon(monthlyTaxable * 0.009);
-
-  // 2026.03.01 근로소득 간이세액표 기준
-  const incomeTax = calculateIncomeTax2026(
-    monthlyTaxable,
-    Math.max(1, familyCount),
-    Math.max(0, childrenCount),
-  );
-  const localIncomeTax = calculateLocalIncomeTax(incomeTax);
-
-  const totalDeduction =
-    nationalPension +
-    healthInsurance +
-    longTermCare +
-    employmentInsurance +
-    incomeTax +
-    localIncomeTax;
-
-  const netSalary = Math.max(0, monthlyGross - totalDeduction);
-
-  return {
-    monthlyGross,
-    taxFreeWon,
-    monthlyTaxable,
-    nationalPension,
-    healthInsurance,
-    longTermCare,
-    employmentInsurance,
-    incomeTax,
-    localIncomeTax,
-    totalDeduction,
-    netSalary,
-  };
-}
 
 function ResultRow({
   label,
@@ -174,7 +93,23 @@ function ComparisonCard({
   );
 }
 
+function subscribePeriod(refresh: () => void) {
+  const timer = window.setInterval(refresh, 60_000);
+  window.addEventListener("focus", refresh);
+  document.addEventListener("visibilitychange", refresh);
+  return () => {
+    window.clearInterval(timer);
+    window.removeEventListener("focus", refresh);
+    document.removeEventListener("visibilitychange", refresh);
+  };
+}
+const serverSalaryPeriod = (): SalaryPeriod => "2026H2";
+
 export default function SalaryPage() {
+  const automaticPeriod = useSyncExternalStore(subscribePeriod, defaultSalaryPeriod, serverSalaryPeriod);
+  const [selectedPeriod, setSelectedPeriod] = useState<SalaryPeriod | null>(null);
+  const salaryPeriod = selectedPeriod ?? automaticPeriod;
+  const periodLabel = SALARY_PERIOD_LABEL[salaryPeriod];
   const [view, setView] = useState<"single" | "compare">("single");
   const [isExample, setIsExample] = useState(true);
   const [annualSalary, setAnnualSalary] = useState(5000); // 만원
@@ -195,6 +130,9 @@ export default function SalaryPage() {
     };
 
     if (Object.keys(transferred).length > 0) setIsExample(false);
+    const legacyInput = Object.keys(transferred).length > 0 || ["a", "b", "taxFree", "family", "children", "view"].some(key => params.has(key));
+    const restoredPeriod = restoredSalaryPeriod(transferred.salaryPeriod ?? params.get("salaryPeriod"), legacyInput);
+    if (restoredPeriod) setSelectedPeriod(restoredPeriod);
     const restoredView = transferred.view ?? params.get("view");
     const hasCompareTransfer = transferred.compareSalary !== undefined || transferred.b !== undefined || params.get("b") !== null;
     if (restoredView === "compare" || hasCompareTransfer) setView("compare");
@@ -216,8 +154,9 @@ export default function SalaryPage() {
         monthlyTaxFree,
         familyCount,
         childrenCount,
+        salaryPeriod,
       ),
-    [annualSalary, monthlyTaxFree, familyCount, childrenCount],
+    [annualSalary, monthlyTaxFree, familyCount, childrenCount, salaryPeriod],
   );
 
   const compareResult = useMemo(
@@ -227,8 +166,9 @@ export default function SalaryPage() {
         monthlyTaxFree,
         familyCount,
         childrenCount,
+        salaryPeriod,
       ),
-    [compareSalary, monthlyTaxFree, familyCount, childrenCount],
+    [compareSalary, monthlyTaxFree, familyCount, childrenCount, salaryPeriod],
   );
 
   const monthlyGrossDifference =
@@ -243,8 +183,8 @@ export default function SalaryPage() {
         ? `B 연봉이 월 실수령 기준 ${formatWon(Math.abs(monthlyNetDifference))} 더 유리해요.`
         : `A 연봉이 월 실수령 기준 ${formatWon(Math.abs(monthlyNetDifference))} 더 유리해요.`;
 
-  const savedState = { view: "compare", annualSalary, compareSalary, monthlyTaxFree, familyCount, childrenCount };
-  const singleSavedState = { view: "single", annualSalary, monthlyTaxFree, familyCount, childrenCount };
+  const savedState = { salaryPeriod, view: "compare", annualSalary, compareSalary, monthlyTaxFree, familyCount, childrenCount };
+  const singleSavedState = { salaryPeriod, view: "single", annualSalary, monthlyTaxFree, familyCount, childrenCount };
   const jobChangeState = {
     currentSalary: annualSalary,
     offerSalary: compareSalary,
@@ -267,7 +207,7 @@ export default function SalaryPage() {
         </a>
         <section className="mb-8">
           <div className="mb-3 inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
-            2026년 기준 · 연봉 비교 지원
+            {periodLabel} 기준 · 연봉 비교 지원
           </div>
           <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
             연봉 실수령액 계산기
@@ -297,6 +237,19 @@ export default function SalaryPage() {
           >
             연봉 비교
           </button>
+        </div>
+
+        <div className="mb-5 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-sm text-blue-900">
+          <label className="block font-bold">
+            급여 계산 기준 기간
+            <select aria-label="급여 계산 기준 기간" data-calculation-control="true" value={salaryPeriod}
+              onChange={e => { setSelectedPeriod(e.target.value as SalaryPeriod); setIsExample(false); }}
+              className="mt-2 block w-full max-w-xs rounded-xl border border-blue-200 bg-white px-3 py-2.5 text-slate-900">
+              <option value="2026H2">2026년 7~12월 (기존 계산)</option>
+              <option value="2027H1">2027년 1~6월</option>
+            </select>
+          </label>
+          <p className="mt-2 leading-6">2027년은 1~6월 보험료 기준입니다. 7월 이후 국민연금 기준소득월액 상·하한은 별도 변경될 수 있어 연간 환산은 참고용입니다.</p>
         </div>
 
         <MobileCalculatorNav korean inputs={{ id: "salary-inputs", label: "조건 입력" }} results={{ id: "salary-results", label: "결과 보기" }} />
@@ -400,7 +353,7 @@ export default function SalaryPage() {
           </section>
 
           <section id="salary-results" data-mobile-target tabIndex={-1} className="rounded-3xl bg-slate-950 p-6 text-white shadow-sm sm:p-8">
-            <p className="text-sm font-semibold text-slate-500">월 급여 공제 내역</p>
+            <p className="text-sm font-semibold text-slate-500">월 급여 공제 내역 · {periodLabel}</p>
 
             <div className="mt-4 flex items-end justify-between gap-4">
               <span className="text-sm font-bold text-slate-300">월 세전 급여</span>
@@ -445,10 +398,10 @@ export default function SalaryPage() {
             {view === "single" ? (
             <ResultActionBar
               calculatorPath="/salary"
-              shareTitle="2026 연봉 실수령액 계산 결과"
-              shareText={`💰 2026 연봉 실수령액 계산\n연봉: ${(annualSalary * 10_000).toLocaleString("ko-KR")}원\n월 세전 급여: ${formatWon(result.monthlyGross)}\n월 총 공제액: ${formatWon(result.totalDeduction)}\n예상 월 실수령액: ${formatWon(result.netSalary)}`}
+              shareTitle={`${periodLabel} 연봉 실수령액 계산 결과`}
+              shareText={`💰 ${periodLabel} 연봉 실수령액 계산\n연봉: ${(annualSalary * 10_000).toLocaleString("ko-KR")}원\n월 세전 급여: ${formatWon(result.monthlyGross)}\n월 총 공제액: ${formatWon(result.totalDeduction)}\n예상 월 실수령액: ${formatWon(result.netSalary)}`}
               image={{
-                eyebrow: "몇이지? · 2026 연봉",
+                eyebrow: `몇이지? · ${periodLabel} 연봉`,
                 title: "내 월 실수령액은?",
                 tone: "blue",
                 filename: "myeotiji-salary-net.png",
@@ -458,11 +411,11 @@ export default function SalaryPage() {
                   { label: "월 총 공제", value: formatWon(result.totalDeduction) },
                   { label: "월 실수령", value: formatWon(result.netSalary), strong: true },
                 ],
-                caption: "2026년 간이세액표와 4대보험 근로자 부담분을 반영한 예상값입니다.",
+                caption: `${periodLabel} 보험료와 2026.03.01 간이세액표를 반영한 예상값입니다.`,
               }}
             >
               <SaveCalculationButton
-                title={`연봉 ${annualSalary.toLocaleString("ko-KR")}만원 실수령`}
+                title={`${periodLabel} · 연봉 ${annualSalary.toLocaleString("ko-KR")}만원 실수령`}
                 href="/salary"
                 state={singleSavedState}
                 primaryValue={`월 ${formatWon(result.netSalary)}`}
@@ -480,7 +433,7 @@ export default function SalaryPage() {
             <div>
               <p className="text-xs font-semibold text-blue-600">두 연봉 바로 비교</p>
               <h2 className="mt-1 text-xl font-bold">A와 B를 먼저 나란히 볼게요</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">같은 공제 조건을 적용해 월 실수령액과 1년 차이를 바로 비교합니다.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-500">{periodLabel}의 같은 공제 조건을 적용해 월 실수령액과 1년 단순 환산 차이를 비교합니다.</p>
             </div>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -548,7 +501,7 @@ export default function SalaryPage() {
 
             <DecisionSummaryCard
               title={salaryConclusion}
-              description={`1년으로 단순 환산하면 실수령 차이는 ${formatSignedWon(annualNetDifference)}예요. 성과급·연말정산은 제외한 비교값입니다.`}
+              description={`1년으로 단순 환산하면 실수령 차이는 ${formatSignedWon(annualNetDifference)}예요. 동일 기간 요율을 12개월 적용한 참고치이며 성과급·연말정산 및 향후 요율 변경은 제외합니다.`}
               tone="violet"
               metrics={[
                 { label: "월 세전 차이", value: formatSignedWon(monthlyGrossDifference) },
@@ -557,16 +510,16 @@ export default function SalaryPage() {
               ]}
               actionHref="/job-change"
               actionState={jobChangeState}
-              actionLabel="이 연봉으로 이직 마지노선 계산 →"
+              actionLabel="이 연봉으로 이직 마지노선 계산 (2026 기준) →"
               analyticsId="salary"
             />
 
             <ResultActionBar
               calculatorPath="/salary"
-              shareTitle="연봉 비교 계산 결과"
-              shareText={`💼 연봉 비교\nA 연봉: ${annualSalary.toLocaleString("ko-KR")}만원 → 월 실수령 ${formatWon(result.netSalary)}\nB 연봉: ${compareSalary.toLocaleString("ko-KR")}만원 → 월 실수령 ${formatWon(compareResult.netSalary)}\n월 실수령 차이: ${formatSignedWon(monthlyNetDifference)}\n연간 환산 차이: ${formatSignedWon(annualNetDifference)}`}
+              shareTitle={`${periodLabel} 연봉 비교 계산 결과`}
+              shareText={`💼 ${periodLabel} 연봉 비교\nA 연봉: ${annualSalary.toLocaleString("ko-KR")}만원 → 월 실수령 ${formatWon(result.netSalary)}\nB 연봉: ${compareSalary.toLocaleString("ko-KR")}만원 → 월 실수령 ${formatWon(compareResult.netSalary)}\n월 실수령 차이: ${formatSignedWon(monthlyNetDifference)}\n연간 환산 차이: ${formatSignedWon(annualNetDifference)}`}
               image={{
-                eyebrow: "몇이지? · 2026 연봉 비교",
+                eyebrow: `몇이지? · ${periodLabel} 연봉 비교`,
                 title: "이직하면 통장에 얼마 더?",
                 tone: "violet",
                 filename: "myeotiji-salary-compare.png",
@@ -578,16 +531,16 @@ export default function SalaryPage() {
                   { label: "월 실수령 차이", value: formatSignedWon(monthlyNetDifference), strong: true },
                   { label: "연간 환산 차이", value: formatSignedWon(annualNetDifference), strong: true },
                 ],
-                caption: "비과세액·공제대상가족 조건을 동일하게 적용한 예상 비교값입니다.",
+                caption: `${periodLabel} 보험료 기준 · 동일 공제 조건의 예상 비교값입니다.`,
               }}
             >
-              <SaveCalculationButton title={`연봉 ${annualSalary.toLocaleString("ko-KR")} vs ${compareSalary.toLocaleString("ko-KR")}만원`} href="/salary" state={savedState} primaryValue={`월 실수령 ${formatSignedWon(monthlyNetDifference)}`} summary={`연간 환산 차이 ${formatSignedWon(annualNetDifference)}`} />
+              <SaveCalculationButton title={`${periodLabel} · 연봉 ${annualSalary.toLocaleString("ko-KR")} vs ${compareSalary.toLocaleString("ko-KR")}만원`} href="/salary" state={savedState} primaryValue={`월 실수령 ${formatSignedWon(monthlyNetDifference)}`} summary={`연간 환산 차이 ${formatSignedWon(annualNetDifference)}`} />
             </ResultActionBar>
           </section>
         ) : null}
 
         <TrustStrip
-          items={["2026년 세율 기준", "국세청 간이세액표 반영", "4대보험 공제 반영", "2026.09 확인"]}
+          items={[`${periodLabel} 보험료 기준`, "국세청 2026.03.01 간이세액표", "4대보험 공제 반영", salaryPeriod === "2027H1" ? "2026.12.31 확인" : "기존 2026 계산 유지"]}
           note="실제 급여명세서는 회사의 비과세 항목, 연말정산, 보험료 정산 등에 따라 달라질 수 있어요."
         />
 
@@ -595,9 +548,13 @@ export default function SalaryPage() {
           <h2 className="text-lg font-extrabold">계산 기준</h2>
           <div className="mt-4 space-y-2 text-sm leading-6 text-slate-500">
             <p>
-              • 소득세는 업로드한 「근로소득 간이세액표_2026.03.01」의
+              • 소득세는 2026년 12월 31일 확인한 현행 「근로소득 간이세액표_2026.03.01」의
               월급여액·공제대상가족 수 기준을 그대로 적용합니다.
             </p>
+            <p>• 2027년 1~6월 근로자 부담: 국민연금 5%, 건강보험 3.595%, 장기요양보험은 건강보험료 × (0.9994 ÷ 7.19), 고용보험 1%. 국민연금 기준소득월액은 41만~659만원이며 천원 미만을 버립니다. 건강보험 근로자 월 부담 상·하한은 4,715,790원과 10,080원입니다.</p>
+            <p>• 2027년 보험료는 10원 미만을 버린 추정치입니다. 월 과세급여를 보험 보수·기준소득월액으로 추정하고 각 보험에 가입한 일반 근로자를 가정하므로 실제 공단 신고 금액이나 가입 제외·감면과 다를 수 있습니다.</p>
+            <p>• 2026년 7~12월은 기존 계산 결과를 유지합니다. 2027년 7월 이후 국민연금 상·하한은 추후 고시 확인이 필요합니다.</p>
+            <p>• 출처: <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do" className="text-blue-700 underline">국민연금공단 기준소득월액</a>, <a href="https://edi.nhis.or.kr/portal/images/popup/20261208_pop01longdesc.html" className="text-blue-700 underline">국민건강보험공단 요율</a>, <a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=39&SEQ_HISTORY=615879" className="text-blue-700 underline">건강보험료 상·하한 고시</a>, <a href="https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=009842&lsRvsGubun=all" className="text-blue-700 underline">고용보험료 시행령 제37053호</a>.</p>
             <p>
               • 8세 이상 20세 이하 자녀는 간이세액표에서 정한 자녀 수별
               세액공제를 추가 반영합니다.
@@ -624,7 +581,7 @@ export default function SalaryPage() {
 
         <RelatedCalculators currentHref="/salary" />
         <AccessibleResultStatus
-          signature={`${view}|${annualSalary}|${compareSalary}|${monthlyTaxFree}|${familyCount}|${childrenCount}`}
+          signature={`${salaryPeriod}|${view}|${annualSalary}|${compareSalary}|${monthlyTaxFree}|${familyCount}|${childrenCount}`}
           message={view === "compare"
             ? `계산 결과가 업데이트되었습니다. 비교 연봉의 월 실수령 차이는 ${formatSignedWon(monthlyNetDifference)}입니다.`
             : `계산 결과가 업데이트되었습니다. 예상 월 실수령액은 ${formatWon(result.netSalary)}입니다.`}
