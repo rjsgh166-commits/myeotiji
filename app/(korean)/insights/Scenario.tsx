@@ -110,7 +110,9 @@ export default function Scenario({ id }: { id: string }) {
           )}
         </div>
       </section>
-      {valid && id === "workdays" && values[0]+values[1]>19 ? (
+      {valid && id === "birthdaySaturday" && new Date(Date.UTC(values[0],values[1]-1,values[2])).getUTCMonth()!==values[1]-1 ? (
+        <p role="status">해당 월에 없는 날짜입니다. 양력 일자를 확인해 주세요.</p>
+      ) : valid && id === "workdays" && values[0]+values[1]>19 ? (
         <p role="status">9월 휴무와 연차 합계는 최대 19일입니다. 중복 날짜를 빼 주세요.</p>
       ) : !valid ? (
         <p role="status">
@@ -161,13 +163,14 @@ export default function Scenario({ id }: { id: string }) {
                     style={{
                       width:
                         (100 * value) /
-                          Math.max(1, ...bars.map((b) => b.value)) +
+                          (id==="birthdaySaturday"?6:Math.max(1, ...bars.map((b) => b.value))) +
                         "%",
                     }}
                   />
                 </div>
               </div>
             ))}
+            {id==="birthdaySaturday" && <div style={{display:"flex",justifyContent:"space-between"}}>{[0,1,2,3,4,5,6].map(n=><span key={n}>{n}</span>)}</div>}
             <p>{desc}</p>
           </section>
           <details>

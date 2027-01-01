@@ -41,6 +41,11 @@ const snippetUpdates = require('./fixtures/search-snippet-updates.json');
 // Rendered separately from main a2d70cd before the couple-pension article.
 // Compare the full current head for pages whose old snippet fixtures expired.
 const decemberReview = {
+  // Published 2027 calculator updates verified against unmodified main 1f31bb9.
+  "unemployment.html": {head: "ca16b2e7ea92e97a714c4eac6d6b9879de2fc04770672d595148a10c4e9143bc", body: "8176dd512661d99dfd5fe789bf71daf078f4b6838aa8f0ed9839129d5b2b682d"},
+  "weekly-pay.html": {head: "de4c0ab1afd5c89a3ed64d8b75c8e18e924f25242418f9cd961d913f9c197308", body: "0072a9a6c8421d852dc1787b5f0ff58eee8e781f6652e6d15d434da60afc4853"},
+  "salary.html": {head: "55cc61d68acf87c305e2e94b44a97cd84d3baf859aae4703fa04fc8995dc0290", body: "ba65b4576a0b134cdbfc7c357ed93b924ebda730ad9dc465f17fed5445d9ad56"},
+
   "guides.html": {
     "body": "bb6d24bc21220bce342141be62c384207f6b111a766735895f22f25d768f99f1"
   },

@@ -128,6 +128,7 @@ export function Article({ slug }: { slug: string }) {
             ))}
           </section>
         ))}
+        {slug === "lunar-saturday" && <p><Link style={{color:"#164ea0",textDecoration:"underline"}} href="/lunar">음력 생신을 양력으로 바꾼 뒤 아래에서 토요일 비교하기</Link></p>}
         {slug === "repay-or-deposit" && <p><Link href="/loan" style={{color:"#164ea0",textDecoration:"underline"}}>분할상환 대출의 월별 원금과 이자 계산하기</Link></p>}
         {slug === "annual-prepayment" && <p><Link href="/insights/repay-or-deposit" style={{color:"#164ea0",textDecoration:"underline"}}>1천만 원을 한 번 갚을 때 예금보다 유리한 기간 비교하기</Link></p>}
         {slug === "january-leave" && <p><Link href="/annual-leave" style={{color:"#164ea0",textDecoration:"underline"}}>입사일과 기준일을 넣어 개근분 확인하기</Link></p>}
@@ -184,7 +185,7 @@ export function Article({ slug }: { slug: string }) {
         <section>
           <h2>관련 계산기로 이동</h2>
           <p>계산기는 기본값으로 열립니다. 비교할 조건을 직접 입력해 주세요.</p>
-          {p.links.filter(([href]) => (slug !== "repay-or-deposit" || href !== "loan") && (slug !== "january-leave" || href !== "annual-leave") && (slug !== "couple-pension" || href !== "pension-age") && (slug !== "deposit-payday" || href !== "deposit-monthly")).map(([href, label]) => (
+          {p.links.filter(([href]) => (slug !== "lunar-saturday" || href !== "lunar") && (slug !== "repay-or-deposit" || href !== "loan") && (slug !== "january-leave" || href !== "annual-leave") && (slug !== "couple-pension" || href !== "pension-age") && (slug !== "deposit-payday" || href !== "deposit-monthly")).map(([href, label]) => (
             <Link key={href} className={css.cta} href={"/" + href}>
               {label} →
             </Link>

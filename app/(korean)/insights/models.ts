@@ -110,6 +110,27 @@ const current = [
   2736042, 4480645, 5718091, 6929885, 8063019, 9129201, 10152665,
 ];
 export const models: Record<string, Model> = {
+  birthdaySaturday:{
+    base:"음력을 양력으로 바꾼 뒤 양력 생신을 입력하세요. 당일 모임도 허용합니다.",
+    fields:[["양력 연도",1901,2099,1,2027,"년"],["양력 월",1,12,1,4,"월"],["양력 일",1,31,1,16,"일"]],
+    calc:([y,m,d])=>{
+      const day=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+      const back=(day+1)%7, forward=back===0?0:7-back;
+      const near=back<forward?-back:forward;
+      const date=(offset:number)=>{
+        const t=new Date(Date.UTC(y,m-1,d+offset));
+        return (t.getUTCFullYear()===y?"":String(t.getUTCFullYear()).slice(-2)+".")+(t.getUTCMonth()+1)+"/"+t.getUTCDate();
+      };
+      const diff=(x:number)=>x===0?"당일":Math.abs(x)+"일 "+(x<0?"전":"후");
+      return ["가장 가까운 토요일 (월/일)",date(near),
+        "생신은 "+"일월화수목금토"[day]+"요일입니다. "+(near>0?"넘기지 않으려면 "+date(-back)+"에 모이세요.":"두 기준이 같습니다."),
+        "모임 날짜 비교",table(["조건","월/일","차이"],[[false,"당일·이전",date(-back),diff(-back)],[true,"가까운 날",date(near),diff(near)]]),
+        "다른 해는 연도 끝 두 자리와 점을 앞에 붙입니다.",
+        "생신과의 거리 (일)",bars([["당일·이전",back],["가까운 날",Math.abs(near)]],v=>v+"일"),
+        "0일부터 6일까지 한 눈금은 하루입니다. 짧을수록 생신에 가깝습니다.",
+        "직전 토요일부터 지난 일수와 다음 토요일까지 남은 일수를 비교합니다. 토요일이면 두 결과 모두 당일입니다."];
+    }
+  },
   leavePay:{
     base:"정산할 수 있는 연차를 모두 쓰는 경우와 모두 수당으로 받는 경우를 비교합니다. 퇴사일과 급여가 같으면 추가 급여는 0원으로 두세요.",
     fields:[["남은 연차",1,40,1,5,"일"],["하루 세전 수당",1,1000000,1,120000,"원"],["모두 쓸 때 추가 급여",0,40000000,1,0,"원"]],
